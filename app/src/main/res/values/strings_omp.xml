@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="omp_app_title">OMP Calendar</string>
+    <string name="omp_login_subtitle">Calendar companion for omp-web</string>
+    <string name="omp_login_url_hint">omp-web address</string>
+    <string name="omp_login_username_hint">Username (optional)</string>
+    <string name="omp_login_password_hint">Password</string>
+    <string name="omp_login_submit">Sign in</string>
+    <string name="omp_login_http_warning">Unencrypted connection (http)</string>
+    <string name="omp_login_progress">Signing in…</string>
+    <string name="omp_calendar_name">OMP Calendar</string>
+    <string name="omp_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="omp_logout">Sign out</string>
+    <string name="omp_error_unauthorized">Please sign in again.</string>
+    <string name="omp_error_forbidden">Access to the calendar was denied.</string>
+    <string name="omp_error_bad_request">omp-web rejected the request.</string>
+    <string name="omp_error_too_large">The file is too large (maximum 2 MiB).</string>
+    <string name="omp_error_not_found">The event was not found on omp-web.</string>
+    <string name="omp_error_server">omp-web reported a server error.</string>
+    <string name="omp_error_network">omp-web is not reachable. Please check the address and connection.</string>
+    <string name="omp_error_local_only">The event is not linked to omp-web. Please refresh the calendar first.</string>
+    <string name="omp_sync_failed">Could not load the calendar from omp-web.</string>
+    <string name="omp_validation_empty_title">Please enter a title.</string>
+    <string name="omp_validation_invalid_start">The start is invalid.</string>
+    <string name="omp_validation_invalid_end">The end is invalid.</string>
+    <string name="omp_validation_end_before_start">The end cannot be before the start.</string>
+    <string name="omp_validation_end_not_after_start">The end must be after the start.</string>
+</resources>

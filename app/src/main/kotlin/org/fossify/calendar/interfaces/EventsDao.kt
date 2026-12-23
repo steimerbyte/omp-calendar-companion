@@ -38,6 +38,9 @@ interface EventsDao {
     @Query("SELECT * FROM events WHERE id = :id AND type = $TYPE_EVENT")
     fun getEventWithId(id: Long): Event?
 
+    @Query("SELECT * FROM events WHERE remote_id = :remoteId AND type = $TYPE_EVENT LIMIT 1")
+    fun getEventByRemoteId(remoteId: String): Event?
+
     @Query("SELECT * FROM events WHERE id = :id AND type = $TYPE_TASK")
     fun getTaskWithId(id: Long): Event?
 

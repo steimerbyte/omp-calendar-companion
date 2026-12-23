@@ -2,7 +2,6 @@ package org.fossify.calendar.helpers
 
 import android.provider.CalendarContract.Events
 import org.fossify.calendar.activities.EventActivity
-import org.fossify.calendar.activities.TaskActivity
 import org.fossify.commons.helpers.MONTH_SECONDS
 import org.joda.time.DateTime
 import org.joda.time.DateTimeConstants
@@ -305,11 +304,7 @@ fun isWeekend(dayOfWeek: Int): Boolean {
     return dayOfWeek in weekendDays
 }
 
-fun getActivityToOpen(isTask: Boolean) = if (isTask) {
-    TaskActivity::class.java
-} else {
-    EventActivity::class.java
-}
+fun getActivityToOpen(isTask: Boolean) = EventActivity::class.java
 
 fun generateImportId(): String {
     return UUID.randomUUID().toString().replace("-", "") + System.currentTimeMillis().toString()

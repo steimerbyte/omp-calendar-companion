@@ -3,50 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="auto">
 
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <uses-permission
-        android:name="android.permission.SCHEDULE_EXACT_ALARM"
-        android:maxSdkVersion="32" />
-
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
-
-    <uses-permission
-        android:name="android.permission.USE_FINGERPRINT"
-        tools:node="remove" />
-
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"
-        tools:node="remove" />
-
-    <uses-permission
-        android:name="android.permission.FOREGROUND_SERVICE"
-        android:maxSdkVersion="32" />
-
-    <queries>
-        <intent>
-            <action android:name="android.content.SyncAdapter" />
-        </intent>
-    </queries>
-
-    <queries>
-        <package android:name="org.fossify.contacts.debug" />
-        <package android:name="org.fossify.contacts" />
-    </queries>
-
-    <queries>
-        <package android:name="org.fossify.calendar.debug" />
-        <package android:name="org.fossify.calendar" />
-    </queries>
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <uses-feature
         android:name="android.hardware.faketouch"
@@ -54,13 +11,14 @@
 
     <application
         android:name=".App"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".activities.SplashActivity"
@@ -68,66 +26,59 @@
             android:theme="@style/SplashTheme" />
 
         <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false"
+            android:label="@string/omp_app_title"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".activities.MainActivity"
             android:configChanges="orientation"
             android:exported="true"
-            android:launchMode="singleTask">
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="text/x-vcalendar" />
-                <data android:mimeType="text/calendar" />
-                <data android:mimeType="application/ics" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data android:mimeType="time/epoch" />
-                <data android:host="com.android.calendar" />
-                <data android:scheme="content" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="vnd.android.cursor.item/event" />
-            </intent-filter>
-        </activity>
+            android:launchMode="singleTask" />
 
         <activity
-            android:name=".activities.WidgetMonthlyConfigureActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/MyWidgetConfigTheme">
-
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
+            android:name=".activities.EventActivity"
+            android:exported="false"
+            android:label="@string/new_event"
+            android:launchMode="singleTask"
+            android:parentActivityName=".activities.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.WidgetListConfigureActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/MyWidgetConfigTheme">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
+            android:name=".activities.SettingsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/settings"
+            android:parentActivityName=".activities.MainActivity" />
 
         <activity
-            android:name=".activities.WidgetDateConfigureActivity"
+            android:name=".activities.IcsImportActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/MyWidgetConfigTheme">
+            android:parentActivityName=".activities.MainActivity">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data
+                    android:mimeType="text/calendar"
+                    android:scheme="content" />
+                <data
+                    android:mimeType="text/x-vcalendar"
+                    android:scheme="content" />
+                <data
+                    android:mimeType="application/ics"
+                    android:scheme="content" />
+                <data
+                    android:mimeType="text/calendar"
+                    android:scheme="file" />
+                <data
+                    android:mimeType="text/x-vcalendar"
+                    android:scheme="file" />
+                <data
+                    android:mimeType="application/ics"
+                    android:scheme="file" />
             </intent-filter>
         </activity>
 
@@ -144,177 +95,6 @@
             android:exported="false"
             android:label="@string/customize_colors"
             android:parentActivityName=".activities.SettingsActivity" />
-
-        <activity
-            android:name="org.fossify.calendar.activities.EventActivity"
-            android:exported="true"
-            android:label="@string/new_event"
-            android:launchMode="singleTask"
-            android:parentActivityName=".activities.MainActivity"
-            android:windowSoftInputMode="adjustResize">
-
-            <intent-filter>
-                <action android:name="android.intent.action.EDIT" />
-                <action android:name="android.intent.action.INSERT" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="vnd.android.cursor.item/event" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.EDIT" />
-                <action android:name="android.intent.action.INSERT" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="vnd.android.cursor.dir/event" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".activities.TaskActivity"
-            android:exported="false"
-            android:label="@string/new_task"
-            android:launchMode="singleTask"
-            android:parentActivityName=".activities.MainActivity"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".activities.SelectTimeZoneActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:parentActivityName="org.fossify.calendar.activities.EventActivity">
-            <meta-data
-                android:name="android.app.default_searchable"
-                android:resource="@xml/searchable" />
-
-            <intent-filter>
-                <action android:name="android.intent.action.SEARCH" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:configChanges="orientation"
-            android:exported="true"
-            android:label="@string/settings"
-            android:parentActivityName=".activities.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".activities.ManageCalendarsActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/event_types"
-            android:parentActivityName=".activities.SettingsActivity" />
-
-        <activity
-            android:name=".activities.SnoozeReminderActivity"
-            android:configChanges="orientation"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:theme="@style/Theme.Transparent" />
-
-        <activity
-            android:name=".activities.CalendarPickerActivity"
-            android:configChanges="orientation"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:theme="@style/Theme.Transparent" />
-
-        <receiver
-            android:name=".helpers.MyWidgetMonthlyProvider"
-            android:exported="true"
-            android:icon="@drawable/img_widget_monthly_preview"
-            android:label="@string/widget_monthly">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_monthly_info" />
-        </receiver>
-
-        <receiver
-            android:name=".helpers.MyWidgetListProvider"
-            android:exported="true"
-            android:icon="@drawable/img_widget_list_preview"
-            android:label="@string/widget_list">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_list_info" />
-        </receiver>
-
-        <receiver
-            android:name=".helpers.MyWidgetDateProvider"
-            android:exported="true"
-            android:icon="@drawable/img_widget_date_preview"
-            android:label="@string/widget_todays_date">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_date_info" />
-        </receiver>
-
-        <service
-            android:name=".services.WidgetService"
-            android:exported="true"
-            android:permission="android.permission.BIND_REMOTEVIEWS" />
-
-        <service
-            android:name=".services.WidgetServiceEmpty"
-            android:exported="true"
-            android:permission="android.permission.BIND_REMOTEVIEWS" />
-
-        <service android:name=".services.SnoozeService" />
-        <service android:name=".services.MarkCompletedService" />
-
-        <service
-            android:name=".jobs.CalDAVUpdateListener"
-            android:exported="true"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
-
-        <receiver
-            android:name=".receivers.NotificationReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".receivers.CalDAVSyncReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".receivers.RescheduleEventsReceiver"
-            android:exported="true">
-
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name=".receivers.AutomaticBackupReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".receivers.DummyAlarmReceiver"
-            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -557,6 +337,7 @@
             android:icon="@mipmap/ic_launcher_orange"
             android:roundIcon="@mipmap/ic_launcher_orange"
             android:targetActivity=".activities.SplashActivity">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

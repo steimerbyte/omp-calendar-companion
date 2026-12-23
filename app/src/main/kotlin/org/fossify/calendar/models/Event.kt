@@ -67,6 +67,7 @@ data class Event(
     @ColumnInfo(name = "color") var color: Int = 0,
     @ColumnInfo(name = "type") var type: Int = TYPE_EVENT,
     @ColumnInfo(name = "status") var status: Int = CalendarContract.Events.STATUS_CONFIRMED,
+    @ColumnInfo(name = "remote_id", defaultValue = "''") var remoteId: String = ""
 ) : Serializable {
 
     companion object {

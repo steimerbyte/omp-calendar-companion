@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="omp_app_title">OMP Kalender</string>
+    <string name="omp_login_subtitle">Kalender-Companion für omp-web</string>
+    <string name="omp_login_url_hint">omp-web-Adresse</string>
+    <string name="omp_login_username_hint">Benutzername (optional)</string>
+    <string name="omp_login_password_hint">Passwort</string>
+    <string name="omp_login_submit">Anmelden</string>
+    <string name="omp_login_http_warning">Unverschlüsselte Verbindung (http)</string>
+    <string name="omp_login_progress">Anmeldung läuft…</string>
+    <string name="omp_calendar_name">OMP Kalender</string>
+    <string name="omp_session_expired">Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.</string>
+    <string name="omp_logout">Abmelden</string>
+    <string name="omp_error_unauthorized">Bitte melden Sie sich erneut an.</string>
+    <string name="omp_error_forbidden">Zugriff auf den Kalender verweigert.</string>
+    <string name="omp_error_bad_request">omp-web hat die Anfrage abgelehnt.</string>
+    <string name="omp_error_too_large">Die Datei ist zu groß (höchstens 2 MiB).</string>
+    <string name="omp_error_not_found">Der Termin wurde auf omp-web nicht gefunden.</string>
+    <string name="omp_error_server">omp-web hat einen Serverfehler gemeldet.</string>
+    <string name="omp_error_network">omp-web ist nicht erreichbar. Bitte Adresse und Verbindung prüfen.</string>
+    <string name="omp_error_local_only">Der Termin ist nicht mit omp-web verknüpft. Bitte den Kalender zuerst aktualisieren.</string>
+    <string name="omp_sync_failed">Der Kalender konnte nicht von omp-web geladen werden.</string>
+    <string name="omp_validation_empty_title">Bitte geben Sie einen Titel ein.</string>
+    <string name="omp_validation_invalid_start">Der Beginn ist ungültig.</string>
+    <string name="omp_validation_invalid_end">Das Ende ist ungültig.</string>
+    <string name="omp_validation_end_before_start">Das Ende darf nicht vor dem Beginn liegen.</string>
+    <string name="omp_validation_end_not_after_start">Das Ende muss nach dem Beginn liegen.</string>
+</resources>

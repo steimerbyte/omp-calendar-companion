@@ -5,7 +5,6 @@ import android.media.AudioManager
 import android.media.RingtoneManager
 import org.fossify.calendar.R
 import org.fossify.calendar.extensions.config
-import org.fossify.calendar.extensions.scheduleCalDAVSync
 import org.fossify.commons.extensions.getDefaultAlarmTitle
 import org.fossify.commons.helpers.BaseConfig
 import org.fossify.commons.helpers.DAY_MINUTES
@@ -146,7 +145,6 @@ class Config(context: Context) : BaseConfig(context) {
     var caldavSync: Boolean
         get() = prefs.getBoolean(CALDAV_SYNC, false)
         set(caldavSync) {
-            context.scheduleCalDAVSync(caldavSync)
             prefs.edit().putBoolean(CALDAV_SYNC, caldavSync).apply()
         }
 

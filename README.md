@@ -1,59 +1,93 @@
-# Fossify Calendar
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+# OMP Kalender (omp-web Companion)
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.calendar'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.calendar/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.calendar"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+Basiert auf **Fossify Calendar** (GPL-3.0, [FossifyOrg/Calendar](https://github.com/FossifyOrg/Calendar)) – angepasst für **omp-web**.
 
-Your Private & Powerful Schedule Planner
+Dieses Repository ist ein Fork: Der Quellcode steht vollständig hier im Repo und unterliegt weiterhin der **GPL-3.0** (siehe [`LICENSE`](LICENSE)). Die Copyright- und Lizenzheader der Fossify-Quellen bleiben unverändert.
 
-Tired of cluttered calendars and privacy concerns?
+Der OMP Kalender ist der Android-Begleiter für den Kalender von omp-web. omp-web ist die einzige Datenquelle; die lokale Room-Datenbank dient nur noch als Cache, damit die Fossify-Ansichten und der Termin-Editor unverändert funktionieren.
 
-Fossify Calendar is here to change that. Your open-source powerhouse for managing life, designed with privacy as its core and packed with powerful features to keep you organized.
+## Funktionen
 
-Here's what makes Fossify Calendar different:
+- Anmeldung an omp-web (Adresse, optionaler Benutzername, Passwort) mit Cookie `omp_session`
+- Kalenderansichten: Monat, Woche, Tag, Jahr und Agenda-Liste
+- Termine anlegen, bearbeiten und löschen über die omp-web-API (`GET/POST/PATCH/DELETE /api/calendar`)
+- ICS-Import über die Server-Route `/api/calendar/import` (Vorschau mit `apply: false`, Import mit `apply: true`; die Datei wird nicht lokal geparst)
+- Farben als Preset (`accent`, `success`, `warning`, `danger`, `violet`) oder Hex-Code (`#rrggbb`)
+- Titel, Ort und Notiz (Beschreibung)
 
-**🚫 AD-FREE AND PRIVATE:**  
-Your events remain yours. No ads, no tracking, no intrusive permissions.
+## Voraussetzungen
 
-**⏰ FLEXIBLE AND CUSTOMIZABLE:**  
-Craft events precisely with times, durations, reminders, and advanced repetition rules.
+- JDK 21 (z. B. `/pfad/zu/.local/opt/jdk-21`)
+- Android SDK mit Plattform 36 (`platforms/android-36`, Build-Tools 35/36)
 
-**🔄 SEAMLESS SYNCING:**  
-Sync effortlessly with Google Calendar, Outlook, Nextcloud, Exchange, and more.
+## Build
 
-**🎨 PERSONALIZE YOUR PLANNER:**  
-Set custom sounds, looping audio streams, vibrations, and themes to match your preferences.
+Alle Gradle-Läufe nutzen höchstens 2 Jobs/Threads und den globalen Build-Lock:
 
-**🌈 VIBRANT WIDGETS:**  
-Brighten your day with beautiful calendar widgets and themes for your home screen.
+```bash
+flock -w 1800 /tmp/omp-global-build.lock -c 'cd /pfad/zu/workspace/omp-calendar-companion && \
+  JAVA_HOME=/pfad/zu/.local/opt/jdk-21 \
+  ANDROID_HOME=/pfad/zu/.local/share/android-sdk \
+  ANDROID_SDK_ROOT=/pfad/zu/.local/share/android-sdk \
+  ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 \
+    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:assembleFossDebug'
+```
 
-**📅 EFFORTLESS DAY MANAGEMENT:**  
-Plan your day with ease, whether you're a busy professional or a family organizer.
+Unit-Tests:
 
-**🎉 IMPORT CELEBRATIONS:**  
-Never miss a birthday or anniversary! Easily import holidays and special dates.
+```bash
+flock -w 1800 /tmp/omp-global-build.lock -c 'cd /pfad/zu/workspace/omp-calendar-companion && \
+  JAVA_HOME=/pfad/zu/.local/opt/jdk-21 \
+  ANDROID_HOME=/pfad/zu/.local/share/android-sdk \
+  ANDROID_SDK_ROOT=/pfad/zu/.local/share/android-sdk \
+  ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 \
+    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:testFossDebugUnitTest'
+```
 
-**🔍 FILTER VIEWS:**  
-Quickly find what you're looking for with event filters.
+- `applicationId`: `com.steimerbyte.ompcalendar` (Debug-Suffix `.debug`)
+- `namespace`: `org.fossify.calendar`
+- Ziel-Build: `fossDebug`
+- Version: `1.12.2-omp.1`
 
-**📆 MULTIPLE VIEWS:**  
-Switch between daily, weekly, monthly, yearly, and event views effortlessly.
+## Einrichtung
 
-**✨ MATERIAL DESIGN ELEGANCE:**  
-Enjoy an intuitive and user-friendly interface with dynamic themes.
+1. App starten; beim ersten Start erscheint die Anmeldung.
+2. omp-web-Adresse eingeben (mit Schema, z. B. `https://kalender.example.com` oder `http://192.0.2.10:3000`; Schema ist Pflicht, Pfad/Query/Fragment sind nicht erlaubt).
+3. Optional Benutzername (leer = konfigurierter Einzelbenutzer von omp-web) und Passwort eingeben.
+4. Nach erfolgreicher Anmeldung speichert die App Basis-URL, Benutzername und das `omp_session`-Cookie. Der Cookie wird bei jeder Antwort mit `Set-Cookie` gleitend erneuert.
+5. Bei abgelaufener Sitzung (HTTP 401) wird der Cookie verworfen und die Login-Ansicht mit Hinweis geöffnet; Basis-URL und Benutzername bleiben für die Vorbelegung erhalten.
 
-**Plus, Fossify Calendar is open-source!**
+`http://` wird unterstützt (Cleartext ist im Manifest erlaubt), die Login-Ansicht weist aber auf die unverschlüsselte Verbindung hin. Für den Betrieb über das Internet ist `https://` gedacht.
 
-Join the vibrant community on GitHub, contribute to the project, and make it uniquely yours.
+## Synchronisation
 
-Download Fossify Calendar now and experience the power of a private and customizable schedule.
+- Kein SSE-Stream: Der Kalender wird beim Zurückkehren in die App (onResume), beim manuellen Aktualisieren und nach Änderungen über die omp-web-API synchronisiert. Es gibt keine Offline-Bearbeitung und keine Hintergrund-Synchronisation.
+- `EventsHelper.syncFromServer()` lädt `GET /api/calendar`, aktualisiert den Room-Cache (Upsert über `remote_id`, lokale IDs bleiben erhalten) und entfernt Einträge, die auf dem Server nicht mehr existieren oder keine `remote_id` haben.
+- Es gibt genau einen lokalen Kalender (`LOCAL_CALENDAR_ID = 1`), der in der Konfiguration sichtbar geschaltet wird.
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+## API- und Feldgrenzen
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png" width="30%">
-</div>
+- Zeitform: lokale Wandzeit ohne Zone. Mit Uhrzeit: `YYYY-MM-DDTHH:mm`; ganztägig: `YYYY-MM-DD`.
+- Ganztägige Termine: `end` ist der **letzte Tag einschließlich**. Im lokalen Cache gilt die Fossify-Konvention: Beginn 00:00 des Starttages, Ende 12:00 (noon) des letzten Tages.
+- Titel: maximal 300 Zeichen; Beschreibung und Ort: maximal 4000 Zeichen (werden an den Rändern getrimmt; leere Angaben werden nicht gesendet bzw. per `null` gelöscht).
+- Farben: Preset-Name oder `#rrggbb` (auch `#rgb` wird akzeptiert und zu `#rrggbb` normalisiert). Der Server kann Farben nicht auf den Default zurücksetzen; die App sendet daher immer einen gültigen Farbwert (Default `accent`).
+- ICS-Import: maximal 2 MiB (Server-Limit `/api/calendar/import`), Antwort enthält Bericht mit übersprungenen Einträgen, ignorierten ICS-Eigenschaften und Warnungen.
+- Fehlerabbildung: 401 `UNAUTHORIZED`, 403 `FORBIDDEN`, 400 `BAD_REQUEST`, 404 `NOT_FOUND`, 413 `TOO_LARGE`, 5xx `SERVER`, Netzwerk-/Timeout-Fehler `NETWORK`.
+
+## Bekannte Grenzen
+
+- Keine Wiederholungstermine, keine Erinnerungen/Benachrichtigungen, keine Teilnehmer, keine Zeitzonenverwaltung, keine Kalenderauswahl (nur der omp-web-Kalender).
+- Keine Offline-Bearbeitung: Änderungen und Löschungen benötigen eine erreichbare omp-web-Instanz; die lokale Room-Datenbank ist nur Cache, keine Datenquelle.
+- Zeitzone = Geräte-Wandzeit; omp-web speichert keine Zonen.
+- ICS-Import max. 2 MiB, Verarbeitung serverseitig (kein lokaler Parser, keine lokale Exportfunktion).
+- Keine Tasks, keine Kontakt-/Geburtstags-/Feiertagsfunktionen, keine Widgets, kein CalDAV.
+- Keine Backup-Sicherung des Session-Cookies (`android:allowBackup="false"`).
+
+## Berechtigungen
+
+Die App fordert ausschließlich `android.permission.INTERNET` an.
+
+## Vorschauen und Lizenz
+
+- UI-Vorschauen: siehe [`docs/previews/`](docs/previews/)
+- Lizenz: GPL-3.0, vollständiger Text in [`LICENSE`](LICENSE). Dieses Projekt ist ein Fork von Fossify Calendar; die Quellen liegen in diesem Repository.
