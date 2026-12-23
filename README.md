@@ -86,7 +86,15 @@ flock -w 1800 /tmp/omp-global-build.lock -c \
 
 Die App fordert ausschließlich `android.permission.INTERNET` an.
 
-## Vorschauen und Lizenz
+## Vorschauen
 
 - UI-Vorschauen: siehe [`docs/previews/`](docs/previews/)
-- Lizenz: GPL-3.0, vollständiger Text in [`LICENSE`](LICENSE). Dieses Projekt ist ein Fork von Fossify Calendar; die Quellen liegen in diesem Repository.
+
+## Lizenz
+
+Dieses Projekt steht unter der **GNU General Public License v3.0 (GPL-3.0)** – siehe [`LICENSE`](LICENSE).
+
+Es ist ein Fork von [Fossify Calendar](https://github.com/FossifyOrg/Calendar) (GPL-3.0). Die Copyright- und Lizenzhinweise der Upstream-Quellen bleiben unverändert; der vollständige Quellcode liegt in diesem Repository.
+
+- SPDX: `GPL-3.0-only`
+- Source-available/Open Source unter GPL-3.0; keine Umstellung auf MITNC.
