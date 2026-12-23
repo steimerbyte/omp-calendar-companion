@@ -79,7 +79,7 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
             underlineText()
             setOnClickListener {
                 activity?.hideKeyboard()
-                val startTS = getNewEventTimestampFromCode(getNewEventDayCode())
+                val startTS = requireContext().getNewEventTimestampFromCode(getNewEventDayCode())
                 startActivity(Intent(requireContext(), EventActivity::class.java).apply {
                     putExtra(NEW_EVENT_START_TS, startTS)
                 })

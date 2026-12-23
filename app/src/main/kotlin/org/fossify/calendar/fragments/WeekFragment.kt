@@ -21,6 +21,7 @@ import androidx.collection.LongSparseArray
 import androidx.fragment.app.Fragment
 import org.fossify.calendar.R
 import org.fossify.calendar.activities.EventActivity
+import org.fossify.calendar.activities.MainActivity
 import org.fossify.calendar.databinding.AllDayEventsHolderLineBinding
 import org.fossify.calendar.databinding.FragmentWeekBinding
 import org.fossify.calendar.databinding.WeekAllDayEventMarkerBinding

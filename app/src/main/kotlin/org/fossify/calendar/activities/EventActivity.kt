@@ -45,7 +45,7 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkAppSideloading
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getDatePickerDialogTheme
-import org.fossify.commons.extensions.getJavaDayOfWeekFromISO
+import org.fossify.commons.helpers.getJavaDayOfWeekFromISO
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTimePickerDialogTheme
