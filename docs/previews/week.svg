@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="915" viewBox="0 0 412 915" font-family="Roboto, 'Noto Sans', 'Inter', Arial, sans-serif">
+<defs><filter id="fabShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feOffset in="b" dx="0" dy="2" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.32"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="dialogShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset in="b" dx="0" dy="5" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0" y="0" width="412" height="915" fill="#FFFFFF"/>
+<rect x="0" y="0" width="412" height="24" fill="#FFFFFF"/>
+<text x="16" y="16.6" font-size="13" font-weight="500" fill="#2D2D2D">9:41</text><rect x="326" y="13.5" width="2.6" height="4" rx="0.8" fill="#2D2D2D"/><rect x="330.2" y="11.5" width="2.6" height="6" rx="0.8" fill="#2D2D2D"/><rect x="334.4" y="9" width="2.6" height="8.5" rx="0.8" fill="#2D2D2D"/><rect x="338.6" y="6.5" width="2.6" height="11" rx="0.8" fill="#2D2D2D"/><path d="M346.5 11.4a9.2 9.2 0 0 1 13 0" fill="none" stroke="#2D2D2D" stroke-width="1.8" stroke-linecap="round"/><path d="M349.3 14.2a5.2 5.2 0 0 1 7.4 0" fill="none" stroke="#2D2D2D" stroke-width="1.8" stroke-linecap="round"/><circle cx="353" cy="16.8" r="1.35" fill="#2D2D2D"/><rect x="372" y="7.2" width="20" height="10.2" rx="2.6" fill="none" stroke="#2D2D2D" stroke-width="1.2"/><rect x="374" y="9.2" width="14.5" height="6.2" rx="1.2" fill="#2D2D2D"/><rect x="393" y="10.2" width="2" height="4.2" rx="1" fill="#2D2D2D"/>
+<rect x="16" y="30" width="380" height="44" rx="22" fill="#BCE7D8"/><g transform="translate(28 40) scale(1)"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#2B2B2B"/></g><text x="62" y="58.2" font-size="17" font-weight="400" fill="#54605B">Suchen</text><g transform="translate(278 40) scale(1)"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" fill="#2B2B2B"/></g><g transform="translate(320 40) scale(1)"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" fill="#2B2B2B"/></g><g transform="translate(362 40) scale(1)"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="#2B2B2B"/></g>
+<text x="22" y="100" font-size="12" font-weight="400" fill="#2D2D2D" text-anchor="middle">Dez.</text>
+<text x="22" y="117" font-size="11" font-weight="400" fill="#2D2D2D" text-anchor="middle">KW 50</text>
+<text x="70.29" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">Mo</text>
+<text x="70.29" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">7</text>
+<text x="122.86" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">Di</text>
+<text x="122.86" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">8</text>
+<text x="175.43" y="100" font-size="13" font-weight="500" fill="#00A572" text-anchor="middle">Mi</text>
+<text x="175.43" y="121" font-size="14" font-weight="500" fill="#00A572" text-anchor="middle">9</text>
+<text x="228" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">Do</text>
+<text x="228" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">10</text>
+<text x="280.57" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">Fr</text>
+<text x="280.57" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">11</text>
+<text x="333.14" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">Sa</text>
+<text x="333.14" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">12</text>
+<text x="385.71" y="100" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="middle">So</text>
+<text x="385.71" y="121" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">13</text>
+<line x1="0" y1="132" x2="412" y2="132" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="0" y1="168" x2="412" y2="168" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="44" y1="80" x2="44" y2="867" stroke="#D5D5D5" stroke-width="1"/>
+<rect x="46" y="138" width="48.57" height="24" rx="2" fill="#E37400"/>
+<text x="48" y="153.6" font-size="9" font-weight="400" fill="#FFFFFF">Wartung…</text>
+<line x1="44" y1="168" x2="412" y2="168" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="183" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">07:00</text>
+<line x1="44" y1="228" x2="412" y2="228" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="243" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">08:00</text>
+<line x1="44" y1="288" x2="412" y2="288" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="303" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">09:00</text>
+<line x1="44" y1="348" x2="412" y2="348" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="363" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">10:00</text>
+<line x1="44" y1="408" x2="412" y2="408" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="423" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">11:00</text>
+<line x1="44" y1="468" x2="412" y2="468" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="483" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">12:00</text>
+<line x1="44" y1="528" x2="412" y2="528" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="543" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">13:00</text>
+<line x1="44" y1="588" x2="412" y2="588" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="603" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">14:00</text>
+<line x1="44" y1="648" x2="412" y2="648" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="663" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">15:00</text>
+<line x1="44" y1="708" x2="412" y2="708" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="723" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">16:00</text>
+<line x1="44" y1="768" x2="412" y2="768" stroke="#D5D5D5" stroke-width="1"/>
+<text x="22" y="783" font-size="12.5" font-weight="400" fill="#2D2D2D" text-anchor="middle">17:00</text>
+<line x1="44" y1="168" x2="44" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="96.57" y1="168" x2="96.57" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="149.14" y1="168" x2="149.14" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="201.71" y1="168" x2="201.71" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="254.29" y1="168" x2="254.29" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="306.86" y1="168" x2="306.86" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="359.43" y1="168" x2="359.43" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="412" y1="168" x2="412" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<line x1="0" y1="823" x2="412" y2="823" stroke="#D5D5D5" stroke-width="1"/>
+<rect x="149.64" y="348" width="51.57" height="60" rx="4" fill="#1A73E8"/>
+<text x="151.64" y="360.5" font-size="9.5" font-weight="500" fill="#FFFFFF">Design</text>
+<text x="151.64" y="373" font-size="9.5" font-weight="500" fill="#FFFFFF">review</text>
+<rect x="149.64" y="588" width="51.57" height="60" rx="4" fill="#E37400"/>
+<text x="151.64" y="600.5" font-size="9.5" font-weight="500" fill="#FFFFFF">Weekly</text>
+<text x="151.64" y="613" font-size="9.5" font-weight="500" fill="#FFFFFF">sync</text>
+<rect x="149.64" y="708" width="51.57" height="90" rx="4" fill="#9334E6"/>
+<text x="151.64" y="720.5" font-size="9.5" font-weight="500" fill="#FFFFFF">OpenScale</text>
+<text x="151.64" y="733" font-size="9.5" font-weight="500" fill="#FFFFFF">Rollout</text>
+<rect x="202.21" y="318" width="51.57" height="60" rx="4" fill="#188038"/>
+<text x="204.21" y="330.5" font-size="9.5" font-weight="500" fill="#FFFFFF">Abstim…</text>
+<text x="204.21" y="343" font-size="9.5" font-weight="500" fill="#FFFFFF">Kalender</text>
+<rect x="254.79" y="648" width="51.57" height="60" rx="4" fill="#1A73E8"/>
+<text x="256.79" y="660.5" font-size="9.5" font-weight="500" fill="#FFFFFF">Release</text>
+<text x="256.79" y="673" font-size="9.5" font-weight="500" fill="#FFFFFF">v0.32</text>
+<line x1="149.14" y1="329" x2="200.21" y2="329" stroke="#2D2D2D" stroke-width="1.5"/>
+<circle cx="149.14" cy="329" r="4.5" fill="#2D2D2D"/>
+<rect x="0" y="823" width="412" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="845" x2="316" y2="845" stroke="#D5D5D5" stroke-width="2.5"/>
+<line x1="16" y1="845" x2="166" y2="845" stroke="#00A572" stroke-width="2.5"/>
+<circle cx="166" cy="845" r="6.5" fill="#00A572"/>
+<text x="396" y="849.5" font-size="13" font-weight="400" fill="#2D2D2D" text-anchor="end">7 Tage</text>
+<rect x="0" y="867" width="412" height="48" fill="#FFFFFF"/><text x="206" y="896" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">Kalender</text><rect x="0" y="909" width="412" height="6" fill="#00A572"/>
+</svg>

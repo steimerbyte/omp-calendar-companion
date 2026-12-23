@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="915" viewBox="0 0 412 915" font-family="Roboto, 'Noto Sans', 'Inter', Arial, sans-serif">
+<defs><filter id="fabShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feOffset in="b" dx="0" dy="2" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.32"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="dialogShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset in="b" dx="0" dy="5" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0" y="0" width="412" height="915" fill="#FFFFFF"/>
+<rect x="0" y="0" width="412" height="24" fill="#FFFFFF"/>
+<text x="16" y="16.6" font-size="13" font-weight="500" fill="#2D2D2D">9:41</text><rect x="326" y="13.5" width="2.6" height="4" rx="0.8" fill="#2D2D2D"/><rect x="330.2" y="11.5" width="2.6" height="6" rx="0.8" fill="#2D2D2D"/><rect x="334.4" y="9" width="2.6" height="8.5" rx="0.8" fill="#2D2D2D"/><rect x="338.6" y="6.5" width="2.6" height="11" rx="0.8" fill="#2D2D2D"/><path d="M346.5 11.4a9.2 9.2 0 0 1 13 0" fill="none" stroke="#2D2D2D" stroke-width="1.8" stroke-linecap="round"/><path d="M349.3 14.2a5.2 5.2 0 0 1 7.4 0" fill="none" stroke="#2D2D2D" stroke-width="1.8" stroke-linecap="round"/><circle cx="353" cy="16.8" r="1.35" fill="#2D2D2D"/><rect x="372" y="7.2" width="20" height="10.2" rx="2.6" fill="none" stroke="#2D2D2D" stroke-width="1.2"/><rect x="374" y="9.2" width="14.5" height="6.2" rx="1.2" fill="#2D2D2D"/><rect x="393" y="10.2" width="2" height="4.2" rx="1" fill="#2D2D2D"/>
+<rect x="16" y="30" width="380" height="44" rx="22" fill="#BCE7D8"/><g transform="translate(28 40) scale(1)"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#2B2B2B"/></g><text x="62" y="58.2" font-size="17" font-weight="400" fill="#54605B">Suchen</text><g transform="translate(278 40) scale(1)"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" fill="#2B2B2B"/></g><g transform="translate(320 40) scale(1)"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" fill="#2B2B2B"/></g><g transform="translate(362 40) scale(1)"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="#2B2B2B"/></g>
+<g transform="translate(15 89) scale(1.08)"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="#2D2D2D"/></g>
+<text x="206" y="110" font-size="22" font-weight="400" fill="#2D2D2D" text-anchor="middle">Dezember 2026</text>
+<g transform="translate(371 89) scale(1.08)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="#2D2D2D"/></g>
+<text x="29.43" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">Mo</text>
+<text x="88.29" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">Di</text>
+<text x="147.14" y="143.5" font-size="14" font-weight="500" fill="#00A572" text-anchor="middle">Mi</text>
+<text x="206" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">Do</text>
+<text x="264.86" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">Fr</text>
+<text x="323.71" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">Sa</text>
+<text x="382.57" y="143.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">So</text>
+<text x="29.43" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">30</text>
+<text x="88.29" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">1</text>
+<text x="147.14" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">2</text>
+<text x="206" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">3</text>
+<text x="264.86" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">4</text>
+<text x="323.71" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">5</text>
+<text x="382.57" y="169" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">6</text>
+<text x="29.43" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">7</text>
+<rect x="1" y="296.17" width="56.86" height="13" rx="3.5" fill="#E37400"/>
+<text x="2" y="306.37" font-size="12" font-weight="400" fill="#FFFFFF">Wartun…</text>
+<text x="88.29" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">8</text>
+<circle cx="147.14" cy="283.17" r="11.2" fill="#00A572"/>
+<text x="147.14" y="288.17" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="middle">9</text>
+<rect x="118.71" y="296.17" width="56.86" height="13" rx="3.5" fill="#1A73E8"/>
+<text x="119.71" y="306.37" font-size="12" font-weight="400" fill="#FFFFFF">Design…</text>
+<rect x="118.71" y="310.17" width="56.86" height="13" rx="3.5" fill="#E37400"/>
+<text x="119.71" y="320.37" font-size="12" font-weight="400" fill="#FFFFFF">Weekly…</text>
+<rect x="118.71" y="324.17" width="56.86" height="13" rx="3.5" fill="#9334E6"/>
+<text x="119.71" y="334.37" font-size="12" font-weight="400" fill="#FFFFFF">OpenSc…</text>
+<text x="206" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">10</text>
+<rect x="177.57" y="296.17" width="56.86" height="13" rx="3.5" fill="#188038"/>
+<text x="178.57" y="306.37" font-size="12" font-weight="400" fill="#FFFFFF">Abstim…</text>
+<text x="264.86" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">11</text>
+<rect x="236.43" y="296.17" width="56.86" height="13" rx="3.5" fill="#1A73E8"/>
+<text x="237.43" y="306.37" font-size="12" font-weight="400" fill="#FFFFFF">Release…</text>
+<text x="323.71" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">12</text>
+<rect x="295.29" y="296.17" width="56.86" height="13" rx="3.5" fill="#9334E6"/>
+<text x="296.29" y="306.37" font-size="12" font-weight="400" fill="#FFFFFF">Weihna…</text>
+<text x="382.57" y="288.17" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">13</text>
+<text x="29.43" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">14</text>
+<text x="88.29" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">15</text>
+<text x="147.14" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">16</text>
+<text x="206" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">17</text>
+<text x="264.86" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">18</text>
+<text x="323.71" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">19</text>
+<text x="382.57" y="407.33" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">20</text>
+<text x="29.43" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">21</text>
+<text x="88.29" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">22</text>
+<text x="147.14" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">23</text>
+<text x="206" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">24</text>
+<rect x="177.57" y="534.5" width="56.86" height="13" rx="3.5" fill="#E37400"/>
+<text x="178.57" y="544.7" font-size="12" font-weight="400" fill="#FFFFFF">Deploy…</text>
+<text x="264.86" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">25</text>
+<text x="323.71" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">26</text>
+<text x="382.57" y="526.5" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">27</text>
+<text x="29.43" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">28</text>
+<text x="88.29" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">29</text>
+<text x="147.14" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">30</text>
+<text x="206" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle">31</text>
+<rect x="177.57" y="653.67" width="56.86" height="13" rx="3.5" fill="#1A73E8"/>
+<text x="178.57" y="663.87" font-size="12" font-weight="400" fill="#FFFFFF">Jahresa…</text>
+<text x="264.86" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">1</text>
+<text x="323.71" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">2</text>
+<text x="382.57" y="645.67" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">3</text>
+<text x="29.43" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">4</text>
+<text x="88.29" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">5</text>
+<text x="147.14" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">6</text>
+<text x="206" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">7</text>
+<text x="264.86" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">8</text>
+<text x="323.71" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">9</text>
+<text x="382.57" y="764.83" font-size="14" font-weight="400" fill="#2D2D2D" text-anchor="middle" fill-opacity="0.38">10</text>
+<rect x="340" y="795" width="56" height="56" rx="16" fill="#00A572" filter="url(#fabShadow)"/><g transform="translate(355 810) scale(1.08)"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="#FFFFFF"/></g>
+<rect x="0" y="867" width="412" height="48" fill="#FFFFFF"/><text x="206" y="896" font-size="14" font-weight="500" fill="#2D2D2D" text-anchor="middle">Kalender</text><rect x="0" y="909" width="412" height="6" fill="#00A572"/>
+</svg>
