@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Calendar</string>
+    <string name="app_launcher_name">OMP Calendar</string>
     <string name="change_view">Change view</string>
     <string name="daily_view">Daily view</string>
     <string name="weekly_view">Weekly view</string>
@@ -321,6 +321,84 @@
     <string name="faq_5_text">Check your device battery and notification settings, if there is nothing blocking the reminders, or killing the app in the background. You might also want to take a look at &lt;a href=https://dontkillmyapp.com&gt;https://dontkillmyapp.com&lt;/a&gt;, it has some useful tips.</string>
     <string name="faq_6_title">How can I modify or delete an existing calendar?</string>
     <string name="faq_6_text">You can do both of those in the app Settings - Manage calendars. Just click on the wanted one for changing the label and color, or select the wanted one by long pressing it and use the trashbin at the top menu for deleting.</string>
+    <!-- OMP Calendar -->
+    <string name="event_color_accent">Accent</string>
+    <string name="event_color_success">Success</string>
+    <string name="event_color_warning">Warning</string>
+    <string name="event_color_danger">Danger</string>
+    <string name="event_color_violet">Violet</string>
+    <string name="event_color_custom">Custom</string>
+    <string name="event_color_hex_title">Custom color</string>
+    <string name="current_color">Current color</string>
+    <string name="color_hex_hint">#RRGGBB</string>
+    <string name="color_hex_invalid">Invalid hex color (e.g. #1A73E8)</string>
+    <string name="delete_event">Delete event</string>
+    <string name="delete_event_confirmation">Really delete \"%1$s\"?</string>
+    <string name="delete_event_confirm">Delete event</string>
+    <plurals name="delete_events_confirmation">
+        <item quantity="one">Really delete %d event?</item>
+        <item quantity="other">Really delete %d events?</item>
+    </plurals>
+    <string name="event_delete_failed">The event could not be deleted</string>
+    <string name="ics_import">Import ICS</string>
+    <string name="ics_import_cancel">Cancel</string>
+    <string name="ics_import_close">Close</string>
+    <string name="ics_import_apply">Import</string>
+    <string name="ics_import_busy_reading">Reading file …</string>
+    <string name="ics_import_busy_checking">Checking file …</string>
+    <string name="ics_import_busy_applying">Importing events …</string>
+    <plurals name="ics_import_preview_count">
+        <item quantity="one">%d event would be imported</item>
+        <item quantity="other">%d events would be imported</item>
+    </plurals>
+    <string name="ics_import_no_events">No events found to import.</string>
+    <plurals name="ics_import_done_count">
+        <item quantity="one">%d event imported</item>
+        <item quantity="other">%d events imported</item>
+    </plurals>
+    <string name="ics_import_done_none">No event was imported.</string>
+    <plurals name="ics_import_skipped_title">
+        <item quantity="one">%d entry skipped</item>
+        <item quantity="other">%d entries skipped</item>
+    </plurals>
+    <string name="ics_import_skipped_reason_no_start_date">No start date</string>
+    <string name="ics_import_skipped_reason_duplicate">Duplicate</string>
+    <string name="ics_import_skipped_reason_unexpanded_recurrence">Unexpanded recurrence</string>
+    <string name="ics_import_skipped_reason_invalid_event">Invalid event</string>
+    <string name="ics_import_ignored_title">Data not imported</string>
+    <string name="ics_import_ignored_alarms">Reminders</string>
+    <string name="ics_import_ignored_attendees">Attendees</string>
+    <string name="ics_import_ignored_categories">Categories</string>
+    <string name="ics_import_ignored_organizers">Organizers</string>
+    <string name="ics_import_ignored_urls">Links</string>
+    <string name="ics_import_ignored_statuses">Status values</string>
+    <string name="ics_import_ignored_transparencies">Transparency</string>
+    <string name="ics_import_ignored_timezones">Time zones</string>
+    <string name="ics_import_ignored_other_components">Other components</string>
+    <string name="ics_import_warnings_title">Warnings</string>
+    <plurals name="ics_import_unexpanded_count">
+        <item quantity="one">%d recurrence rule not evaluated</item>
+        <item quantity="other">%d recurrence rules not evaluated</item>
+    </plurals>
+    <string name="ics_import_error_unauthorized">Session expired</string>
+    <string name="ics_import_error_forbidden">Access to the calendar denied</string>
+    <string name="ics_import_error_bad_request">The file is not a valid ICS calendar</string>
+    <string name="ics_import_error_too_large">The file is too large (max. 2 MB)</string>
+    <string name="ics_import_error_network">omp-web not reachable</string>
+    <string name="ics_import_error_failed">The import failed</string>
+    <string name="ics_import_error_read">The file could not be read</string>
+    <string name="omp_web_section">omp-web</string>
+    <string name="omp_server_url">Server URL</string>
+    <string name="omp_username">Username</string>
+    <string name="omp_sync_now">Sync now</string>
+    <string name="omp_sync_success">Synced</string>
+    <string name="omp_change_connection">Change connection</string>
+    <string name="omp_appearance_section">Appearance</string>
+    <string name="omp_about_section">About</string>
+    <string name="omp_about_version">Version %1$s</string>
+    <string name="omp_about_based_on">Based on Fossify Calendar · GPL-3.0 · FossifyOrg/Calendar</string>
+    <string name="omp_about_source">Source code: github.com/steimerbyte/omp-calendar-companion</string>
+
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res

@@ -20,8 +20,7 @@ import android.widget.RelativeLayout
 import androidx.collection.LongSparseArray
 import androidx.fragment.app.Fragment
 import org.fossify.calendar.R
-import org.fossify.calendar.activities.MainActivity
-import org.fossify.calendar.activities.SimpleActivity
+import org.fossify.calendar.activities.EventActivity
 import org.fossify.calendar.databinding.AllDayEventsHolderLineBinding
 import org.fossify.calendar.databinding.FragmentWeekBinding
 import org.fossify.calendar.databinding.WeekAllDayEventMarkerBinding
@@ -30,7 +29,6 @@ import org.fossify.calendar.databinding.WeekGridItemBinding
 import org.fossify.calendar.databinding.WeekNowMarkerBinding
 import org.fossify.calendar.databinding.WeeklyViewDayColumnBinding
 import org.fossify.calendar.databinding.WeeklyViewDayLetterBinding
-import org.fossify.calendar.dialogs.EditRepeatingEventDialog
 import org.fossify.calendar.extensions.checkViewStrikeThrough
 import org.fossify.calendar.extensions.config
 import org.fossify.calendar.extensions.eventsDB
@@ -40,21 +38,14 @@ import org.fossify.calendar.extensions.intersects
 import org.fossify.calendar.extensions.seconds
 import org.fossify.calendar.extensions.shouldStrikeThrough
 import org.fossify.calendar.helpers.Config
-import org.fossify.calendar.helpers.EDIT_ALL_OCCURRENCES
-import org.fossify.calendar.helpers.EDIT_FUTURE_OCCURRENCES
-import org.fossify.calendar.helpers.EDIT_SELECTED_OCCURRENCE
 import org.fossify.calendar.helpers.EVENT_ID
 import org.fossify.calendar.helpers.EVENT_OCCURRENCE_TS
 import org.fossify.calendar.helpers.FLAG_ALL_DAY
 import org.fossify.calendar.helpers.Formatter
-import org.fossify.calendar.helpers.IS_TASK_COMPLETED
 import org.fossify.calendar.helpers.NEW_EVENT_SET_HOUR_DURATION
 import org.fossify.calendar.helpers.NEW_EVENT_START_TS
-import org.fossify.calendar.helpers.TYPE_EVENT
-import org.fossify.calendar.helpers.TYPE_TASK
 import org.fossify.calendar.helpers.WEEK_START_TIMESTAMP
 import org.fossify.calendar.helpers.WeeklyCalendarImpl
-import org.fossify.calendar.helpers.getActivityToOpen
 import org.fossify.calendar.helpers.isWeekend
 import org.fossify.calendar.interfaces.WeekFragmentListener
 import org.fossify.calendar.interfaces.WeeklyCalendar
@@ -62,7 +53,6 @@ import org.fossify.calendar.models.Event
 import org.fossify.calendar.models.EventWeeklyView
 import org.fossify.calendar.views.CurrentTimeIndicatorView
 import org.fossify.calendar.views.MyScrollView
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
@@ -84,7 +74,6 @@ import org.fossify.commons.helpers.MEDIUM_ALPHA
 import org.fossify.commons.helpers.WEEK_SECONDS
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isNougatPlus
-import org.fossify.commons.models.RadioItem
 import org.joda.time.DateTime
 import org.joda.time.Days
 import java.util.Calendar
@@ -119,7 +108,6 @@ class WeekFragment : Fragment(), WeeklyCalendar {
     private var wasFragmentInit = false
     private var wasExtraHeightAdded = false
     private var dimPastEvents = true
-    private var dimCompletedTasks = true
     private var highlightWeekends = false
     private var wasScaled = false
     private var isPrintVersion = false
@@ -150,7 +138,6 @@ class WeekFragment : Fragment(), WeeklyCalendar {
         weekTimestamp = requireArguments().getLong(WEEK_START_TIMESTAMP)
         weekDateTime = Formatter.getDateTimeFromTS(weekTimestamp)
         dimPastEvents = config.dimPastEvents
-        dimCompletedTasks = config.dimCompletedTasks
         highlightWeekends = config.highlightWeekends
         primaryColor = requireContext().getProperPrimaryColor()
         allDayRows.add(HashSet())
@@ -340,9 +327,8 @@ class WeekFragment : Fragment(), WeeklyCalendar {
 
                         DragEvent.ACTION_DROP -> {
                             try {
-                                val (eventId, originalStartTS, originalEndTS) = dragEvent.clipData.getItemAt(
-                                    0
-                                ).text.toString().split(";").map { it.toLong() }
+                                val eventId = dragEvent.clipData.getItemAt(0).text.toString()
+                                    .split(";").first().toLong()
                                 val startHour = (dragEvent.y / rowHeight).toInt()
                                 ensureBackgroundThread {
                                     val event = context?.eventsDB?.getEventOrTaskWithId(eventId)
@@ -363,61 +349,15 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                                             endTS = endTime,
                                             flags = event.flags.removeBit(FLAG_ALL_DAY)
                                         )
-                                        if (event.repeatInterval > 0) {
-                                            val activity = this.activity as SimpleActivity
-                                            activity.runOnUiThread {
-                                                EditRepeatingEventDialog(activity) {
-                                                    activity.hideKeyboard()
-                                                    when (it) {
-                                                        null -> {
-                                                            revertDraggedEvent()
-                                                        }
-
-                                                        EDIT_SELECTED_OCCURRENCE -> {
-                                                            context?.eventsHelper?.editSelectedOccurrence(
-                                                                newEvent,
-                                                                originalStartTS,
-                                                                false
-                                                            ) {
-                                                                updateCalendar()
-                                                            }
-                                                        }
-
-                                                        EDIT_FUTURE_OCCURRENCES -> {
-                                                            context?.eventsHelper?.editFutureOccurrences(
-                                                                newEvent,
-                                                                originalStartTS,
-                                                                false
-                                                            ) {
-                                                                // we need to refresh all fragments because they can contain future occurrences
-                                                                (activity as MainActivity).refreshItems()
-                                                            }
-                                                        }
-
-                                                        EDIT_ALL_OCCURRENCES -> {
-                                                            context?.eventsHelper?.editAllOccurrences(
-                                                                newEvent,
-                                                                originalStartTS,
-                                                                originalEndTS,
-                                                                false
-                                                            ) {
-                                                                (activity as MainActivity).refreshItems()
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
+                                        if (event.startTS == newEvent.startTS && event.endTS == newEvent.endTS) {
+                                            revertDraggedEvent()
                                         } else {
-                                            if (event.startTS == newEvent.startTS && event.endTS == newEvent.endTS) {
-                                                revertDraggedEvent()
-                                            } else {
-                                                context?.eventsHelper?.updateEvent(
-                                                    newEvent,
-                                                    updateAtCalDAV = true,
-                                                    showToasts = false
-                                                ) {
-                                                    updateCalendar()
-                                                }
+                                            context?.eventsHelper?.updateEvent(
+                                                newEvent,
+                                                updateAtCalDAV = false,
+                                                showToasts = false
+                                            ) {
+                                                activity?.runOnUiThread { updateCalendar() }
                                             }
                                         }
                                     }
@@ -469,18 +409,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                     setOnClickListener {
                         val timestamp =
                             weekDateTime.plusDays(index).withTime(hour, 0, 0, 0).seconds()
-                        if (config.allowCreatingTasks) {
-                            val items = arrayListOf(
-                                RadioItem(TYPE_EVENT, getString(R.string.event)),
-                                RadioItem(TYPE_TASK, getString(R.string.task))
-                            )
-
-                            RadioGroupDialog(activity!!, items) {
-                                launchNewEventIntent(timestamp, it as Int == TYPE_TASK)
-                            }
-                        } else {
-                            launchNewEventIntent(timestamp, false)
-                        }
+                        launchNewEventIntent(timestamp)
                     }
 
                     // do not use setStartDelay, it will trigger instantly if the device has disabled animations
@@ -496,12 +425,11 @@ class WeekFragment : Fragment(), WeeklyCalendar {
         })
     }
 
-    private fun launchNewEventIntent(timestamp: Long, isTask: Boolean) {
-        Intent(context, getActivityToOpen(isTask)).apply {
+    private fun launchNewEventIntent(timestamp: Long) {
+        startActivity(Intent(requireContext(), EventActivity::class.java).apply {
             putExtra(NEW_EVENT_START_TS, timestamp)
             putExtra(NEW_EVENT_SET_HOUR_DURATION, true)
-            startActivity(this)
-        }
+        })
     }
 
     private fun handleScaleTouch(motionEvent: MotionEvent): Boolean {
@@ -767,12 +695,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                         var textColor = backgroundColor.getContrastColor()
                         val currentEventWeeklyView = eventTimeRanges[currentDayCode]!![event.id]
 
-                        val adjustAlpha = if (event.isTask()) {
-                            dimCompletedTasks && event.isTaskCompleted()
-                        } else {
-                            dimPastEvents && event.isPastEvent && !isPrintVersion
-                        }
-
+                        val adjustAlpha = dimPastEvents && event.isPastEvent && !isPrintVersion
                         if (adjustAlpha) {
                             backgroundColor = backgroundColor.adjustAlpha(MEDIUM_ALPHA)
                             textColor = textColor.adjustAlpha(HIGHER_ALPHA)
@@ -785,14 +708,9 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                         // compensate grid offset
                         root.y -= (currentEventWeeklyView.range.lower / 60) / 2
 
-                        weekEventTaskImage.beVisibleIf(event.isTask())
-                        if (event.isTask()) {
-                            weekEventTaskImage.applyColorFilter(textColor)
-                        }
-
                         weekEventLabel.apply {
                             setTextColor(textColor)
-                            maxLines = if (event.isTask() || event.startTS == event.endTS) {
+                            maxLines = if (event.startTS == event.endTS) {
                                 1
                             } else {
                                 3
@@ -819,12 +737,10 @@ class WeekFragment : Fragment(), WeeklyCalendar {
                         }
 
                         root.setOnClickListener {
-                            Intent(context, getActivityToOpen(event.isTask())).apply {
+                            startActivity(Intent(requireContext(), EventActivity::class.java).apply {
                                 putExtra(EVENT_ID, event.id!!)
                                 putExtra(EVENT_OCCURRENCE_TS, event.startTS)
-                                putExtra(IS_TASK_COMPLETED, event.isTaskCompleted())
-                                startActivity(this)
-                            }
+                            })
                         }
 
                         attachEventScaleTouchListener(root)
@@ -933,12 +849,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
             }
             var textColor = backgroundColor.getContrastColor()
 
-            val adjustAlpha = if (event.isTask()) {
-                dimCompletedTasks && event.isTaskCompleted()
-            } else {
-                dimPastEvents && event.isPastEvent && !isPrintVersion
-            }
-
+            val adjustAlpha = dimPastEvents && event.isPastEvent && !isPrintVersion
             if (adjustAlpha) {
                 backgroundColor = backgroundColor.adjustAlpha(LOWER_ALPHA)
                 textColor = textColor.adjustAlpha(HIGHER_ALPHA)
@@ -948,15 +859,10 @@ class WeekFragment : Fragment(), WeeklyCalendar {
 
             weekEventLabel.apply {
                 setTextColor(textColor)
-                maxLines = if (event.isTask()) 1 else 2
+                maxLines = 2
                 text = event.title
                 checkViewStrikeThrough(event.shouldStrikeThrough())
                 contentDescription = text
-            }
-
-            weekEventTaskImage.beVisibleIf(event.isTask())
-            if (event.isTask()) {
-                weekEventTaskImage.applyColorFilter(textColor)
             }
 
             val startDateTime = Formatter.getDateTimeFromTS(event.startTS)
@@ -1053,12 +959,10 @@ class WeekFragment : Fragment(), WeeklyCalendar {
             calculateExtraHeight()
 
             root.setOnClickListener {
-                Intent(context, getActivityToOpen(event.isTask())).apply {
+                startActivity(Intent(requireContext(), EventActivity::class.java).apply {
                     putExtra(EVENT_ID, event.id)
                     putExtra(EVENT_OCCURRENCE_TS, event.startTS)
-                    putExtra(IS_TASK_COMPLETED, event.isTaskCompleted())
-                    startActivity(this)
-                }
+                })
             }
         }
     }

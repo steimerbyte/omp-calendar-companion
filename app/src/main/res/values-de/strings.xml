@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Kalender</string>
+    <string name="app_launcher_name">OMP Kalender</string>
+    <string name="app_name">OMP Kalender</string>
     <string name="change_view">Ansicht ändern</string>
     <string name="daily_view">Tagesansicht</string>
     <string name="weekly_view">Wochenansicht</string>
@@ -269,4 +270,82 @@
     <string name="manage_holidays">Feiertage verwalten</string>
     <string name="holidays_updated">Feiertage aktualisiert</string>
     <string name="holiday_management_notice">Die App aktualisiert Feiertage nun automatisch. Wähle deine Länder erneut aus, um diese Funktion zu aktivieren. Zuvor importierte Feiertage müssen möglicherweise manuell entfernt werden.</string>
+
+    <!-- OMP Calendar -->
+    <string name="event_color_accent">Akzent</string>
+    <string name="event_color_success">Erfolg</string>
+    <string name="event_color_warning">Warnung</string>
+    <string name="event_color_danger">Gefahr</string>
+    <string name="event_color_violet">Violett</string>
+    <string name="event_color_custom">Benutzerdefiniert</string>
+    <string name="event_color_hex_title">Benutzerdefinierte Farbe</string>
+    <string name="current_color">Aktuelle Farbe</string>
+    <string name="color_hex_hint">#RRGGBB</string>
+    <string name="color_hex_invalid">Ungültiger Hex-Farbwert (z. B. #1A73E8)</string>
+    <string name="delete_event">Termin löschen</string>
+    <string name="delete_event_confirmation">„%1$s“ wirklich löschen?</string>
+    <string name="delete_event_confirm">Termin löschen</string>
+    <plurals name="delete_events_confirmation">
+        <item quantity="one">%d Termin wirklich löschen?</item>
+        <item quantity="other">%d Termine wirklich löschen?</item>
+    </plurals>
+    <string name="event_delete_failed">Der Termin konnte nicht gelöscht werden</string>
+    <string name="ics_import">ICS importieren</string>
+    <string name="ics_import_cancel">Abbrechen</string>
+    <string name="ics_import_close">Schließen</string>
+    <string name="ics_import_apply">Importieren</string>
+    <string name="ics_import_busy_reading">Datei wird gelesen …</string>
+    <string name="ics_import_busy_checking">Datei wird geprüft …</string>
+    <string name="ics_import_busy_applying">Termine werden importiert …</string>
+    <plurals name="ics_import_preview_count">
+        <item quantity="one">%d Termin würde importiert</item>
+        <item quantity="other">%d Termine würden importiert</item>
+    </plurals>
+    <string name="ics_import_no_events">Keine Termine zum Importieren gefunden.</string>
+    <plurals name="ics_import_done_count">
+        <item quantity="one">%d Termin importiert</item>
+        <item quantity="other">%d Termine importiert</item>
+    </plurals>
+    <string name="ics_import_done_none">Es wurde kein Termin importiert.</string>
+    <plurals name="ics_import_skipped_title">
+        <item quantity="one">%d Eintrag übersprungen</item>
+        <item quantity="other">%d Einträge übersprungen</item>
+    </plurals>
+    <string name="ics_import_skipped_reason_no_start_date">Kein Startdatum</string>
+    <string name="ics_import_skipped_reason_duplicate">Doppelt</string>
+    <string name="ics_import_skipped_reason_unexpanded_recurrence">Nicht ausgewertete Wiederholung</string>
+    <string name="ics_import_skipped_reason_invalid_event">Ungültiger Termin</string>
+    <string name="ics_import_ignored_title">Nicht übernommene Angaben</string>
+    <string name="ics_import_ignored_alarms">Erinnerungen</string>
+    <string name="ics_import_ignored_attendees">Teilnehmer</string>
+    <string name="ics_import_ignored_categories">Kategorien</string>
+    <string name="ics_import_ignored_organizers">Organisatoren</string>
+    <string name="ics_import_ignored_urls">Links</string>
+    <string name="ics_import_ignored_statuses">Statusangaben</string>
+    <string name="ics_import_ignored_transparencies">Transparenz</string>
+    <string name="ics_import_ignored_timezones">Zeitzonen</string>
+    <string name="ics_import_ignored_other_components">Weitere Komponenten</string>
+    <string name="ics_import_warnings_title">Warnungen</string>
+    <plurals name="ics_import_unexpanded_count">
+        <item quantity="one">%d Wiederholungsregel nicht ausgewertet</item>
+        <item quantity="other">%d Wiederholungsregeln nicht ausgewertet</item>
+    </plurals>
+    <string name="ics_import_error_unauthorized">Sitzung abgelaufen</string>
+    <string name="ics_import_error_forbidden">Zugriff auf den Kalender verweigert</string>
+    <string name="ics_import_error_bad_request">Die Datei ist kein gültiger ICS-Kalender</string>
+    <string name="ics_import_error_too_large">Die Datei ist zu groß (max. 2 MB)</string>
+    <string name="ics_import_error_network">omp-web nicht erreichbar</string>
+    <string name="ics_import_error_failed">Der Import ist fehlgeschlagen</string>
+    <string name="ics_import_error_read">Die Datei konnte nicht gelesen werden</string>
+    <string name="omp_web_section">omp-web</string>
+    <string name="omp_server_url">Server-URL</string>
+    <string name="omp_username">Benutzername</string>
+    <string name="omp_sync_now">Jetzt synchronisieren</string>
+    <string name="omp_sync_success">Synchronisiert</string>
+    <string name="omp_change_connection">Verbindung ändern</string>
+    <string name="omp_appearance_section">Darstellung</string>
+    <string name="omp_about_section">Über</string>
+    <string name="omp_about_version">Version %1$s</string>
+    <string name="omp_about_based_on">Basiert auf Fossify Calendar · GPL-3.0 · FossifyOrg/Calendar</string>
+    <string name="omp_about_source">Quellcode: github.com/steimerbyte/omp-calendar-companion</string>
 </resources>

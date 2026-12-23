@@ -53,7 +53,6 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
     private var horizontalOffset = 0
     private var showWeekNumbers = false
     private var dimPastEvents = true
-    private var dimCompletedTasks = true
     private var highlightWeekends = false
     private var isPrintVersion = false
     private var isMonthDayView = false
@@ -73,7 +72,6 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         weekendsTextColor = config.highlightWeekendsColor
         showWeekNumbers = config.showWeekNumbers
         dimPastEvents = config.dimPastEvents
-        dimCompletedTasks = config.dimCompletedTasks
         highlightWeekends = config.highlightWeekends
 
         smallPadding = resources.displayMetrics.density.toInt()
@@ -135,16 +133,12 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
             val dayIndexOnMonthView = day.indexOnMonthView
 
             day.dayEvents.forEach { event ->
-                // make sure we properly handle events lasting multiple days and repeating ones
+                // make sure we properly handle events lasting multiple days
                 val validDayEvent = isDayValid(event, day.code)
                 val lastEvent = allEvents.lastOrNull { it.id == event.id }
-                val notYetAddedOrIsRepeatingEvent = lastEvent == null || lastEvent.endTS <= event.startTS
+                val notYetAdded = lastEvent == null || lastEvent.endTS <= event.startTS
 
-                // handle overlapping repeating events e.g. an event that lasts 3 days, but repeats every 2 days has a one day overlap
-                val canOverlap = event.endTS - event.startTS > event.repeatInterval
-                val shouldAddEvent = notYetAddedOrIsRepeatingEvent || canOverlap && (lastEvent.startTS < event.startTS)
-
-                if (shouldAddEvent && !validDayEvent) {
+                if (notYetAdded && !validDayEvent) {
                     val daysCnt = getEventLastingDaysCount(event)
 
                     val monthViewEvent = MonthViewEvent(
@@ -369,16 +363,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         canvas.drawRoundRect(bgRectF, BG_CORNER_RADIUS, BG_CORNER_RADIUS, getEventBackgroundColor(event))
 
         val specificEventTitlePaint = getEventTitlePaint(event)
-        var taskIconWidth = 0
-        if (event.isTask) {
-            val taskIcon = resources.getColoredDrawableWithColor(R.drawable.ic_task_vector, specificEventTitlePaint.color).mutate()
-            val taskIconY = yPos.toInt() + verticalOffset - eventTitleHeight + smallPadding * 2
-            taskIcon.setBounds(xPos.toInt() + smallPadding * 2, taskIconY, xPos.toInt() + eventTitleHeight + smallPadding * 2, taskIconY + eventTitleHeight)
-            taskIcon.draw(canvas)
-            taskIconWidth += eventTitleHeight + smallPadding
-        }
-
-        drawEventTitle(event, canvas, xPos + taskIconWidth, yPos + verticalOffset, bgRight - bgLeft - smallPadding - taskIconWidth, specificEventTitlePaint)
+        drawEventTitle(event, canvas, xPos, yPos + verticalOffset, bgRight - bgLeft - smallPadding, specificEventTitlePaint)
 
         for (i in 0 until min(event.daysCnt, 7 - event.startDayIndex % 7)) {
             dayVerticalOffsets.put(event.startDayIndex + i, verticalOffset + eventTitleHeight + smallPadding * 2)
@@ -413,11 +398,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
     private fun getEventBackgroundColor(event: MonthViewEvent): Paint {
         var paintColor = event.color
 
-        val adjustAlpha = when {
-            event.isTask -> dimCompletedTasks && event.isTaskCompleted
-            else -> dimPastEvents && event.isPastEvent && !isPrintVersion
-        }
-
+        val adjustAlpha = dimPastEvents && event.isPastEvent && !isPrintVersion
         if (adjustAlpha) {
             paintColor = paintColor.adjustAlpha(MEDIUM_ALPHA)
         }
@@ -427,11 +408,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
 
     private fun getEventTitlePaint(event: MonthViewEvent): Paint {
         var paintColor = event.color.getContrastColor()
-        val adjustAlpha = when {
-            event.isTask -> dimCompletedTasks && event.isTaskCompleted
-            else -> dimPastEvents && event.isPastEvent && !isPrintVersion
-        }
-
+        val adjustAlpha = dimPastEvents && event.isPastEvent && !isPrintVersion
         if (adjustAlpha) {
             paintColor = paintColor.adjustAlpha(HIGHER_ALPHA)
         }
