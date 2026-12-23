@@ -27,7 +27,6 @@ class DayEventsAdapter(activity: SimpleActivity, val events: ArrayList<Event>, r
     private val displayDescription = activity.config.displayDescription
     private val replaceDescriptionWithLocation = activity.config.replaceDescription
     private val dimPastEvents = activity.config.dimPastEvents
-    private val dimCompletedTasks = activity.config.dimCompletedTasks
     private var isPrintVersion = false
     private val mediumMargin = activity.resources.getDimension(org.fossify.commons.R.dimen.medium_margin).toInt()
 
@@ -41,7 +40,6 @@ class DayEventsAdapter(activity: SimpleActivity, val events: ArrayList<Event>, r
 
     override fun actionItemPressed(id: Int) {
         when (id) {
-            R.id.cab_share -> shareEvents()
             R.id.cab_delete -> askConfirmDelete()
         }
     }
@@ -114,12 +112,7 @@ class DayEventsAdapter(activity: SimpleActivity, val events: ArrayList<Event>, r
 
             var newTextColor = textColor
 
-            val adjustAlpha = if (event.isTask()) {
-                dimCompletedTasks && event.isTaskCompleted()
-            } else {
-                dimPastEvents && event.isPastEvent && !isPrintVersion
-            }
-
+            val adjustAlpha = dimPastEvents && event.isPastEvent && !isPrintVersion
             if (adjustAlpha) {
                 newTextColor = newTextColor.adjustAlpha(MEDIUM_ALPHA)
             }
@@ -127,37 +120,24 @@ class DayEventsAdapter(activity: SimpleActivity, val events: ArrayList<Event>, r
             eventItemTime.setTextColor(newTextColor)
             eventItemTitle.setTextColor(newTextColor)
             eventItemDescription.setTextColor(newTextColor)
-            eventItemTaskImage.applyColorFilter(newTextColor)
-            eventItemTaskImage.beVisibleIf(event.isTask())
 
-            val startMargin = if (event.isTask()) {
-                0
-            } else {
-                mediumMargin
-            }
-
-            (eventItemTitle.layoutParams as ConstraintLayout.LayoutParams).marginStart = startMargin
+            (eventItemTitle.layoutParams as ConstraintLayout.LayoutParams).marginStart = mediumMargin
         }
     }
 
-    private fun shareEvents() = activity.shareEvents(selectedKeys.distinct().map { it.toLong() })
-
     private fun askConfirmDelete() {
-        val eventIds = selectedKeys.map { it.toLong() }.toMutableList()
         val eventsToDelete = events.filter { selectedKeys.contains(it.id?.toInt()) }
-        val timestamps = eventsToDelete.map { it.startTS }
+        val eventIds = eventsToDelete.mapNotNull { it.id }.toMutableList()
         val positions = getSelectedItemPositions()
+        if (eventIds.isEmpty()) {
+            return
+        }
 
-        val hasRepeatableEvent = eventsToDelete.any { it.repeatInterval > 0 }
-        DeleteEventDialog(activity, eventIds, hasRepeatableEvent) { it ->
+        DeleteEventDialog(activity, eventIds.size) {
             events.removeAll(eventsToDelete)
 
             ensureBackgroundThread {
-                val nonRepeatingEventIDs = eventsToDelete.asSequence().filter { it.repeatInterval == 0 }.mapNotNull { it.id }.toMutableList()
-                activity.eventsHelper.deleteEvents(nonRepeatingEventIDs, true)
-
-                val repeatingEventIDs = eventsToDelete.asSequence().filter { it.repeatInterval != 0 }.mapNotNull { it.id }.toList()
-                activity.handleEventDeleting(repeatingEventIDs, timestamps, it)
+                activity.eventsHelper.deleteEvents(eventIds, true)
                 activity.runOnUiThread {
                     removeSelectedItems(positions)
                 }

@@ -1,5 +1,6 @@
 package org.fossify.calendar.fragments
 
+import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
@@ -9,21 +10,24 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.fossify.calendar.R
+import org.fossify.calendar.activities.EventActivity
 import org.fossify.calendar.activities.MainActivity
 import org.fossify.calendar.activities.SimpleActivity
 import org.fossify.calendar.adapters.EventListAdapter
 import org.fossify.calendar.databinding.FragmentEventListBinding
 import org.fossify.calendar.extensions.config
-import org.fossify.calendar.extensions.editEvent
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.extensions.getEventListItems
+import org.fossify.calendar.extensions.getNewEventTimestampFromCode
 import org.fossify.calendar.extensions.getViewBitmap
-import org.fossify.calendar.extensions.launchNewEventIntent
 import org.fossify.calendar.extensions.printBitmap
 import org.fossify.calendar.extensions.seconds
+import org.fossify.calendar.helpers.EVENT_ID
+import org.fossify.calendar.helpers.EVENT_OCCURRENCE_TS
 import org.fossify.calendar.helpers.EVENTS_LIST_VIEW
 import org.fossify.calendar.helpers.FETCH_INTERVAL
 import org.fossify.calendar.helpers.Formatter
+import org.fossify.calendar.helpers.NEW_EVENT_START_TS
 import org.fossify.calendar.helpers.INITIAL_EVENTS
 import org.fossify.calendar.helpers.MIN_EVENTS_TRESHOLD
 import org.fossify.calendar.helpers.UPDATE_BOTTOM
@@ -75,7 +79,10 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
             underlineText()
             setOnClickListener {
                 activity?.hideKeyboard()
-                context.launchNewEventIntent(getNewEventDayCode())
+                val startTS = getNewEventTimestampFromCode(getNewEventDayCode())
+                startActivity(Intent(requireContext(), EventActivity::class.java).apply {
+                    putExtra(NEW_EVENT_START_TS, startTS)
+                })
             }
         }
 
@@ -151,7 +158,10 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
                     binding.calendarEventsList
                 ) {
                     if (it is ListEvent) {
-                        context?.editEvent(it)
+                        startActivity(Intent(requireContext(), EventActivity::class.java).apply {
+                            putExtra(EVENT_ID, it.id)
+                            putExtra(EVENT_OCCURRENCE_TS, it.startTS)
+                        })
                     }
                 }.apply {
                     binding.calendarEventsList.adapter = this
@@ -209,13 +219,7 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
         if (activity != null) {
             binding.calendarEmptyListPlaceholder.setTextColor(requireActivity().getProperTextColor())
             if (mEvents.isEmpty()) {
-                val placeholderTextId = if (requireActivity().config.displayCalendars.isEmpty()) {
-                    R.string.everything_filtered_out
-                } else {
-                    R.string.no_upcoming_events
-                }
-
-                binding.calendarEmptyListPlaceholder.setText(placeholderTextId)
+                binding.calendarEmptyListPlaceholder.setText(R.string.no_upcoming_events)
             }
         }
     }

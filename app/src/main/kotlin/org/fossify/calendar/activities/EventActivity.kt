@@ -3,203 +3,75 @@ package org.fossify.calendar.activities
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
-import android.graphics.drawable.Drawable
-import android.graphics.drawable.LayerDrawable
-import android.net.Uri
 import android.os.Bundle
-import android.provider.CalendarContract.Attendees
-import android.provider.CalendarContract.Colors
-import android.provider.CalendarContract.Events
-import android.provider.ContactsContract.CommonDataKinds
-import android.provider.ContactsContract.CommonDataKinds.StructuredName
-import android.provider.ContactsContract.Data
-import android.text.TextUtils
-import android.text.method.LinkMovementMethod
-import android.view.View
 import android.view.WindowManager
-import android.view.inputmethod.EditorInfo
-import android.widget.ArrayAdapter
-import android.widget.ImageView
-import android.widget.RelativeLayout
-import androidx.core.graphics.drawable.toDrawable
-import androidx.core.net.toUri
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.MaterialTimePicker.INPUT_MODE_CLOCK
 import com.google.android.material.timepicker.TimeFormat
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import org.fossify.calendar.R
-import org.fossify.calendar.adapters.AutoCompleteTextViewAdapter
 import org.fossify.calendar.databinding.ActivityEventBinding
-import org.fossify.calendar.databinding.ItemAttendeeBinding
-import org.fossify.calendar.dialogs.DeleteEventDialog
-import org.fossify.calendar.dialogs.EditRepeatingEventDialog
-import org.fossify.calendar.dialogs.ReminderWarningDialog
-import org.fossify.calendar.dialogs.RepeatLimitTypePickerDialog
-import org.fossify.calendar.dialogs.RepeatRuleWeeklyDialog
-import org.fossify.calendar.dialogs.SelectCalendarDialog
-import org.fossify.calendar.dialogs.SelectEventColorDialog
-import org.fossify.calendar.extensions.calDAVHelper
-import org.fossify.calendar.extensions.calendarsDB
-import org.fossify.calendar.extensions.cancelNotification
+import org.fossify.calendar.databinding.DialogEventColorBinding
+import org.fossify.calendar.databinding.DialogEventColorHexBinding
+import org.fossify.calendar.databinding.ItemColorChoiceBinding
 import org.fossify.calendar.extensions.config
 import org.fossify.calendar.extensions.eventsDB
 import org.fossify.calendar.extensions.eventsHelper
 import org.fossify.calendar.extensions.getNewEventTimestampFromCode
-import org.fossify.calendar.extensions.getRepetitionText
-import org.fossify.calendar.extensions.getShortDaysFromBitmask
-import org.fossify.calendar.extensions.isXMonthlyRepetition
-import org.fossify.calendar.extensions.isXWeeklyRepetition
-import org.fossify.calendar.extensions.isXYearlyRepetition
-import org.fossify.calendar.extensions.notifyEvent
 import org.fossify.calendar.extensions.seconds
-import org.fossify.calendar.extensions.shareEvents
-import org.fossify.calendar.extensions.showEventRepeatIntervalDialog
-import org.fossify.calendar.helpers.ATTENDEES
-import org.fossify.calendar.helpers.AVAILABILITY
-import org.fossify.calendar.helpers.CALDAV
-import org.fossify.calendar.helpers.CALENDAR_ID
-import org.fossify.calendar.helpers.CLASS
-import org.fossify.calendar.helpers.CURRENT_TIME_ZONE
-import org.fossify.calendar.helpers.DELETE_ALL_OCCURRENCES
-import org.fossify.calendar.helpers.DELETE_FUTURE_OCCURRENCES
-import org.fossify.calendar.helpers.DELETE_SELECTED_OCCURRENCE
-import org.fossify.calendar.helpers.EDIT_ALL_OCCURRENCES
-import org.fossify.calendar.helpers.EDIT_FUTURE_OCCURRENCES
-import org.fossify.calendar.helpers.EDIT_SELECTED_OCCURRENCE
 import org.fossify.calendar.helpers.END_TS
 import org.fossify.calendar.helpers.EVENT
-import org.fossify.calendar.helpers.EVENT_CALENDAR_ID
 import org.fossify.calendar.helpers.EVENT_COLOR
 import org.fossify.calendar.helpers.EVENT_ID
 import org.fossify.calendar.helpers.EVENT_OCCURRENCE_TS
 import org.fossify.calendar.helpers.FLAG_ALL_DAY
 import org.fossify.calendar.helpers.Formatter
-import org.fossify.calendar.helpers.IS_DUPLICATE_INTENT
 import org.fossify.calendar.helpers.IS_NEW_EVENT
 import org.fossify.calendar.helpers.LOCAL_CALENDAR_ID
 import org.fossify.calendar.helpers.NEW_EVENT_SET_HOUR_DURATION
 import org.fossify.calendar.helpers.NEW_EVENT_START_TS
-import org.fossify.calendar.helpers.ORIGINAL_ATTENDEES
 import org.fossify.calendar.helpers.ORIGINAL_END_TS
 import org.fossify.calendar.helpers.ORIGINAL_START_TS
-import org.fossify.calendar.helpers.REMINDER_1_MINUTES
-import org.fossify.calendar.helpers.REMINDER_1_TYPE
-import org.fossify.calendar.helpers.REMINDER_2_MINUTES
-import org.fossify.calendar.helpers.REMINDER_2_TYPE
-import org.fossify.calendar.helpers.REMINDER_3_MINUTES
-import org.fossify.calendar.helpers.REMINDER_3_TYPE
-import org.fossify.calendar.helpers.REMINDER_EMAIL
-import org.fossify.calendar.helpers.REMINDER_NOTIFICATION
 import org.fossify.calendar.helpers.REMINDER_OFF
-import org.fossify.calendar.helpers.REPEAT_INTERVAL
-import org.fossify.calendar.helpers.REPEAT_LAST_DAY
-import org.fossify.calendar.helpers.REPEAT_LIMIT
-import org.fossify.calendar.helpers.REPEAT_ORDER_WEEKDAY
-import org.fossify.calendar.helpers.REPEAT_ORDER_WEEKDAY_USE_LAST
-import org.fossify.calendar.helpers.REPEAT_RULE
-import org.fossify.calendar.helpers.REPEAT_SAME_DAY
-import org.fossify.calendar.helpers.SOURCE_IMPORTED_ICS
 import org.fossify.calendar.helpers.SOURCE_SIMPLE_CALENDAR
 import org.fossify.calendar.helpers.START_TS
-import org.fossify.calendar.helpers.STATUS
-import org.fossify.calendar.helpers.STORED_LOCALLY_ONLY
-import org.fossify.calendar.helpers.TIME_ZONE
-import org.fossify.calendar.helpers.generateImportId
-import org.fossify.calendar.models.Attendee
-import org.fossify.calendar.models.CalendarEntity
+import org.fossify.calendar.helpers.TYPE_EVENT
 import org.fossify.calendar.models.Event
-import org.fossify.calendar.models.MyTimeZone
-import org.fossify.calendar.models.Reminder
-import org.fossify.commons.dialogs.ColorPickerDialog
+import org.fossify.calendar.ompweb.OmpColors
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
-import org.fossify.commons.dialogs.PermissionRequiredDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.addBitIf
-import org.fossify.commons.extensions.applyColorFilter
-import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beGoneIf
-import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkAppSideloading
-import org.fossify.commons.extensions.getColoredDrawableWithColor
+import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getDatePickerDialogTheme
-import org.fossify.commons.extensions.getFormattedMinutes
-import org.fossify.commons.extensions.getIntValue
+import org.fossify.commons.extensions.getJavaDayOfWeekFromISO
 import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.getStringValue
 import org.fossify.commons.extensions.getTimePickerDialogTheme
-import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.isDynamicTheme
-import org.fossify.commons.extensions.isGone
-import org.fossify.commons.extensions.isVisible
-import org.fossify.commons.extensions.launchActivityIntent
-import org.fossify.commons.extensions.onGlobalLayout
 import org.fossify.commons.extensions.onTextChangeListener
-import org.fossify.commons.extensions.openNotificationSettings
-import org.fossify.commons.extensions.queryCursor
 import org.fossify.commons.extensions.setFillWithStroke
-import org.fossify.commons.extensions.showErrorToast
-import org.fossify.commons.extensions.showPickSecondsDialogHelper
+import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
-import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.EVERY_DAY_BIT
-import org.fossify.commons.helpers.FRIDAY_BIT
-import org.fossify.commons.helpers.MONDAY_BIT
 import org.fossify.commons.helpers.NavigationIcon
-import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
-import org.fossify.commons.helpers.SATURDAY_BIT
 import org.fossify.commons.helpers.SAVE_DISCARD_PROMPT_INTERVAL
-import org.fossify.commons.helpers.SUNDAY_BIT
-import org.fossify.commons.helpers.SimpleContactsHelper
-import org.fossify.commons.helpers.THURSDAY_BIT
-import org.fossify.commons.helpers.TUESDAY_BIT
-import org.fossify.commons.helpers.WEDNESDAY_BIT
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.helpers.getJavaDayOfWeekFromISO
-import org.fossify.commons.models.RadioItem
-import org.fossify.commons.views.MyAutoCompleteTextView
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
-import java.util.TimeZone
-import java.util.regex.Pattern
 
 class EventActivity : SimpleActivity() {
-    private val LAT_LON_PATTERN =
-        "^[-+]?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?)([,;])\\s*[-+]?(180(\\.0+)?|((1[0-7]\\d)|([1-9]?\\d))(\\.\\d+)?)\$"
-    private val SELECT_TIME_ZONE_INTENT = 1
+    companion object {
+        private const val STATE_ALL_DAY = "state_all_day"
+        private const val STATE_CONVERTED = "state_converted"
+    }
 
     private var mIsAllDayEvent = false
-    private var mReminder1Minutes = REMINDER_OFF
-    private var mReminder2Minutes = REMINDER_OFF
-    private var mReminder3Minutes = REMINDER_OFF
-    private var mReminder1Type = REMINDER_NOTIFICATION
-    private var mReminder2Type = REMINDER_NOTIFICATION
-    private var mReminder3Type = REMINDER_NOTIFICATION
-    private var mRepeatInterval = 0
-    private var mRepeatLimit = 0L
-    private var mRepeatRule = 0
-    private var mCalendarId = LOCAL_CALENDAR_ID
     private var mEventOccurrenceTS = 0L
     private var mLastSavePromptTS = 0L
-    private var mEventCalendarId = STORED_LOCALLY_ONLY
-    private var mWasContactsPermissionChecked = false
-    private var mWasCalendarChanged = false
-    private var mAttendees = ArrayList<Attendee>()
-    private var mOriginalAttendees = ArrayList<Attendee>()
-    private var mAttendeeAutoCompleteViews = ArrayList<MyAutoCompleteTextView>()
-    private var mAvailableContacts = ArrayList<Attendee>()
-    private var mSelectedContacts = ArrayList<Attendee>()
-    private var mAvailability = Attendees.AVAILABILITY_BUSY
-    private var mAccessLevel = Events.ACCESS_DEFAULT
-    private var mStatus = Events.STATUS_CONFIRMED
-    private var mStoredCalendars = ArrayList<CalendarEntity>()
-    private var mOriginalTimeZone = DateTimeZone.getDefault().id
     private var mOriginalStartTS = 0L
     private var mOriginalEndTS = 0L
     private var mIsNewEvent = true
@@ -225,33 +97,19 @@ class EventActivity : SimpleActivity() {
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.eventNestedScrollview))
         setupMaterialScrollListener(binding.eventNestedScrollview, binding.eventAppbar)
 
-        val intent = intent ?: return
-        mWasContactsPermissionChecked = hasPermission(PERMISSION_READ_CONTACTS)
-
         val eventId = intent.getLongExtra(EVENT_ID, 0L)
         ensureBackgroundThread {
-            val locations = eventsDB.getAllLocations()
-
-            runOnUiThread {
-                val adapter = ArrayAdapter(this, R.layout.item_dropdown, locations)
-                binding.eventLocation.setAdapter(adapter)
-            }
-
             val event = eventsDB.getEventWithId(eventId)
-            if (eventId != 0L && event == null) {
-                hideKeyboard()
-                finish()
-                return@ensureBackgroundThread
-            }
-
-            mStoredCalendars =
-                calendarsDB.getCalendars().toMutableList() as ArrayList<CalendarEntity>
-            val localCalendar =
-                mStoredCalendars.firstOrNull { it.id == config.lastUsedLocalCalendarId }
             runOnUiThread {
-                if (!isDestroyed && !isFinishing) {
-                    gotEvent(savedInstanceState, localCalendar, event)
+                if (isDestroyed || isFinishing) {
+                    return@runOnUiThread
                 }
+                if (eventId != 0L && event == null) {
+                    hideKeyboard()
+                    finish()
+                    return@runOnUiThread
+                }
+                gotEvent(savedInstanceState, event)
             }
         }
     }
@@ -307,36 +165,15 @@ class EventActivity : SimpleActivity() {
         }
 
         outState.apply {
-            putSerializable(EVENT, mEvent.copy(attendees = emptyList()))
+            putSerializable(EVENT, mEvent)
             putLong(START_TS, mEventStartDateTime.seconds())
             putLong(END_TS, mEventEndDateTime.seconds())
-            putString(TIME_ZONE, mEvent.timeZone)
-
-            putInt(REMINDER_1_MINUTES, mReminder1Minutes)
-            putInt(REMINDER_2_MINUTES, mReminder2Minutes)
-            putInt(REMINDER_3_MINUTES, mReminder3Minutes)
-
-            putInt(REMINDER_1_TYPE, mReminder1Type)
-            putInt(REMINDER_2_TYPE, mReminder2Type)
-            putInt(REMINDER_3_TYPE, mReminder3Type)
-
-            putInt(REPEAT_INTERVAL, mRepeatInterval)
-            putInt(REPEAT_RULE, mRepeatRule)
-            putLong(REPEAT_LIMIT, mRepeatLimit)
-
-            putString(ATTENDEES, Gson().toJson(getAllAttendees(false)))
-            putString(ORIGINAL_ATTENDEES, Gson().toJson(mOriginalAttendees))
-
-            putInt(CLASS, mAccessLevel)
-            putInt(AVAILABILITY, mAvailability)
-            putInt(STATUS, mStatus)
             putInt(EVENT_COLOR, mEventColor)
-
-            putLong(CALENDAR_ID, mCalendarId)
-            putInt(EVENT_CALENDAR_ID, mEventCalendarId)
             putBoolean(IS_NEW_EVENT, mIsNewEvent)
             putLong(ORIGINAL_START_TS, mOriginalStartTS)
             putLong(ORIGINAL_END_TS, mOriginalEndTS)
+            putBoolean(STATE_ALL_DAY, mIsAllDayEvent)
+            putBoolean(STATE_CONVERTED, mConvertedFromOriginalAllDay)
         }
     }
 
@@ -349,242 +186,66 @@ class EventActivity : SimpleActivity() {
         }
 
         savedInstanceState.apply {
+            @Suppress("DEPRECATION")
             mEvent = getSerializable(EVENT) as Event
             mEventStartDateTime = Formatter.getDateTimeFromTS(getLong(START_TS))
             mEventEndDateTime = Formatter.getDateTimeFromTS(getLong(END_TS))
-            mEvent.timeZone = getString(TIME_ZONE) ?: TimeZone.getDefault().id
-
-            mReminder1Minutes = getInt(REMINDER_1_MINUTES)
-            mReminder2Minutes = getInt(REMINDER_2_MINUTES)
-            mReminder3Minutes = getInt(REMINDER_3_MINUTES)
-
-            mReminder1Type = getInt(REMINDER_1_TYPE)
-            mReminder2Type = getInt(REMINDER_2_TYPE)
-            mReminder3Type = getInt(REMINDER_3_TYPE)
-
-            mAccessLevel = getInt(CLASS)
-            mAvailability = getInt(AVAILABILITY)
-            mStatus = getInt(STATUS)
             mEventColor = getInt(EVENT_COLOR)
-
-            mRepeatInterval = getInt(REPEAT_INTERVAL)
-            mRepeatRule = getInt(REPEAT_RULE)
-            mRepeatLimit = getLong(REPEAT_LIMIT)
-
-            val token = object : TypeToken<List<Attendee>>() {}.type
-            mAttendees =
-                Gson().fromJson<ArrayList<Attendee>>(getString(ATTENDEES), token) ?: ArrayList()
-            mOriginalAttendees =
-                Gson().fromJson<ArrayList<Attendee>>(getString(ORIGINAL_ATTENDEES), token)
-                    ?: ArrayList()
-            mEvent.attendees = mAttendees
-
-            mCalendarId = getLong(CALENDAR_ID)
-            mEventCalendarId = getInt(EVENT_CALENDAR_ID)
             mIsNewEvent = getBoolean(IS_NEW_EVENT)
             mOriginalStartTS = getLong(ORIGINAL_START_TS)
             mOriginalEndTS = getLong(ORIGINAL_END_TS)
+            mIsAllDayEvent = getBoolean(STATE_ALL_DAY, mEvent.getIsAllDay())
+            mConvertedFromOriginalAllDay = getBoolean(STATE_CONVERTED)
         }
 
-        checkRepeatTexts(mRepeatInterval)
-        checkRepeatRule()
+        binding.eventAllDay.isChecked = mIsAllDayEvent
+        binding.eventAllDay.jumpDrawablesToCurrentState()
         updateTexts()
-        updateCalendar()
-        checkAttendees()
+        updateEventColorCircle()
         updateActionBarTitle()
+        refreshMenuItems()
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        if (
-            requestCode == SELECT_TIME_ZONE_INTENT
-            && resultCode == RESULT_OK && resultData?.hasExtra(TIME_ZONE) == true
-        ) {
-            val timeZone = resultData.getSerializableExtra(TIME_ZONE) as MyTimeZone
-            mEvent.timeZone = timeZone.zoneName
-            updateTimeZoneText()
-        }
-        super.onActivityResult(requestCode, resultCode, resultData)
-    }
-
-    private fun gotEvent(
-        savedInstanceState: Bundle?,
-        localCalendar: CalendarEntity?,
-        event: Event?,
-    ) = binding.apply {
-        if (localCalendar == null || localCalendar.caldavCalendarId != 0) {
-            config.lastUsedLocalCalendarId = LOCAL_CALENDAR_ID
-        }
-
-        mCalendarId = if (config.defaultCalendarId == -1L) {
-            val lastCaldavId = config.lastUsedCaldavCalendarId
-            val canUseLastCaldav = config.caldavSync
-                && lastCaldavId != STORED_LOCALLY_ONLY
-                && config.getSyncedCalendarIdsAsList().contains(lastCaldavId)
-            if (canUseLastCaldav) {
-                mStoredCalendars.firstOrNull { it.caldavCalendarId == lastCaldavId }?.id
-                    ?: config.lastUsedLocalCalendarId
+    private fun gotEvent(savedInstanceState: Bundle?, event: Event?) = binding.apply {
+        if (savedInstanceState == null || !::mEvent.isInitialized) {
+            if (event != null) {
+                mEvent = event
+                mEventOccurrenceTS = intent.getLongExtra(EVENT_OCCURRENCE_TS, 0L)
+                if (savedInstanceState == null) {
+                    setupEditEvent()
+                }
             } else {
-                config.lastUsedLocalCalendarId
+                mEvent = Event(null)
+                if (savedInstanceState == null) {
+                    setupNewEvent()
+                }
             }
-        } else {
-            mStoredCalendars.firstOrNull { it.id == config.defaultCalendarId }?.id
-                ?: config.lastUsedLocalCalendarId
-        }
-
-        if (event != null) {
-            mEvent = event
-            mEventOccurrenceTS = intent.getLongExtra(EVENT_OCCURRENCE_TS, 0L)
             if (savedInstanceState == null) {
-                setupEditEvent()
-            }
-
-            if (intent.getBooleanExtra(IS_DUPLICATE_INTENT, false)) {
-                mEvent.id = null
-                eventToolbar.title = getString(R.string.new_event)
-            } else {
-                cancelNotification(mEvent.id!!)
-            }
-        } else {
-            mEvent = Event(null)
-            config.apply {
-                mReminder1Minutes =
-                    if (usePreviousEventReminders && lastEventReminderMinutes1 >= -1) {
-                        lastEventReminderMinutes1
-                    } else {
-                        defaultReminder1
-                    }
-
-                mReminder2Minutes =
-                    if (usePreviousEventReminders && lastEventReminderMinutes2 >= -1) {
-                        lastEventReminderMinutes2
-                    } else {
-                        defaultReminder2
-                    }
-
-                mReminder3Minutes =
-                    if (usePreviousEventReminders && lastEventReminderMinutes3 >= -1) {
-                        lastEventReminderMinutes3
-                    } else {
-                        defaultReminder3
-                    }
-            }
-
-            if (savedInstanceState == null) {
-                setupNewEvent()
+                updateTexts()
             }
         }
 
-        if (savedInstanceState == null) {
-            updateCalendar()
-            updateTexts()
-        }
+        eventAllDay.isChecked = mIsAllDayEvent
+        eventAllDay.jumpDrawablesToCurrentState()
 
-        eventShowOnMap.setOnClickListener { showOnMap() }
         eventStartDate.setOnClickListener { setupStartDate() }
         eventStartTime.setOnClickListener { setupStartTime() }
         eventEndDate.setOnClickListener { setupEndDate() }
         eventEndTime.setOnClickListener { setupEndTime() }
-        eventTimeZone.setOnClickListener { setupTimeZone() }
 
+        eventAllDayHolder.setOnClickListener { eventAllDay.toggle() }
         eventAllDay.setOnCheckedChangeListener { _, isChecked -> toggleAllDay(isChecked) }
-        eventRepetition.setOnClickListener { showRepeatIntervalDialog() }
-        eventRepetitionRuleHolder.setOnClickListener { showRepetitionRuleDialog() }
-        eventRepetitionLimitHolder.setOnClickListener { showRepetitionTypePicker() }
-
-        eventReminder1.setOnClickListener {
-            handleNotificationAvailability {
-                if (config.wasAlarmWarningShown) {
-                    showReminder1Dialog()
-                } else {
-                    ReminderWarningDialog(this@EventActivity) {
-                        config.wasAlarmWarningShown = true
-                        showReminder1Dialog()
-                    }
-                }
-            }
-        }
-
-        eventReminder2.setOnClickListener { showReminder2Dialog() }
-        eventReminder3.setOnClickListener { showReminder3Dialog() }
-
-        eventReminder1Type.setOnClickListener {
-            showReminderTypePicker(mReminder1Type) {
-                mReminder1Type = it
-                updateReminderTypeImage(
-                    view = eventReminder1Type,
-                    reminder = Reminder(mReminder1Minutes, mReminder1Type)
-                )
-            }
-        }
-
-        eventReminder2Type.setOnClickListener {
-            showReminderTypePicker(mReminder2Type) {
-                mReminder2Type = it
-                updateReminderTypeImage(
-                    view = eventReminder2Type,
-                    reminder = Reminder(mReminder2Minutes, mReminder2Type)
-                )
-            }
-        }
-
-        eventReminder3Type.setOnClickListener {
-            showReminderTypePicker(mReminder3Type) {
-                mReminder3Type = it
-                updateReminderTypeImage(
-                    view = eventReminder3Type,
-                    reminder = Reminder(mReminder3Minutes, mReminder3Type)
-                )
-            }
-        }
-
-        eventAccessLevel.setOnClickListener {
-            showAccessLevelPicker(mAccessLevel) {
-                mAccessLevel = it
-                updateAccessLevelText()
-            }
-        }
-
-        eventAvailability.setOnClickListener {
-            showAvailabilityPicker(mAvailability) {
-                mAvailability = it
-                updateAvailabilityText()
-            }
-        }
-
-        eventStatus.setOnClickListener {
-            showStatusPicker(mStatus) {
-                mStatus = it
-                updateStatusText()
-            }
-        }
-
-        eventCalendarHolder.setOnClickListener { showCalendarDialog() }
-        eventAllDay.apply {
-            isChecked = mEvent.getIsAllDay()
-            jumpDrawablesToCurrentState()
-        }
-
-        eventAllDayHolder.setOnClickListener {
-            eventAllDay.toggle()
-        }
-
-        eventColorHolder.setOnClickListener {
-            showEventColorDialog()
-        }
+        eventColorHolder.setOnClickListener { showEventColorDialog() }
 
         updateTextColors(eventNestedScrollview)
-        updateIconColors()
+        updateEventColorCircle()
+        updateActionBarTitle()
         refreshMenuItems()
-        showOrHideTimeZone()
     }
 
     private fun refreshMenuItems() {
         if (::mEvent.isInitialized) {
-            binding.eventToolbar.menu.apply {
-                findItem(R.id.delete).isVisible = mEvent.id != null
-                findItem(R.id.share).isVisible = mEvent.id != null
-                findItem(R.id.duplicate).isVisible = mEvent.id != null
-            }
+            binding.eventToolbar.menu.findItem(R.id.delete).isVisible = mEvent.id != null
         }
     }
 
@@ -597,8 +258,6 @@ class EventActivity : SimpleActivity() {
             when (menuItem.itemId) {
                 R.id.save -> saveCurrentEvent()
                 R.id.delete -> deleteEvent()
-                R.id.duplicate -> duplicateEvent()
-                R.id.share -> shareEvent()
                 else -> return@setOnMenuItemClickListener false
             }
             return@setOnMenuItemClickListener true
@@ -606,102 +265,41 @@ class EventActivity : SimpleActivity() {
     }
 
     private fun getStartEndTimes(): Pair<Long, Long> {
-        if (mIsAllDayEvent) {
+        return if (mIsAllDayEvent) {
             val newStartTS = mEventStartDateTime.withTimeAtStartOfDay().seconds()
             val newEndTS = mEventEndDateTime.withTimeAtStartOfDay().withHourOfDay(12).seconds()
-            return Pair(newStartTS, newEndTS)
+            Pair(newStartTS, newEndTS)
         } else {
-            val offset = if (
-                !config.allowChangingTimeZones
-                || mEvent.getTimeZoneString().equals(mOriginalTimeZone, true)
-            ) {
-                0
-            } else {
-                val original = mOriginalTimeZone.ifEmpty { DateTimeZone.getDefault().id }
-                val millis = System.currentTimeMillis()
-                val newOffset = DateTimeZone.forID(mEvent.getTimeZoneString()).getOffset(millis)
-                val oldOffset = DateTimeZone.forID(original).getOffset(millis)
-                (newOffset - oldOffset) / 1000L
-            }
-
-            val newStartTS = mEventStartDateTime.seconds() - offset
-            val newEndTS = mEventEndDateTime.seconds() - offset
-            return Pair(newStartTS, newEndTS)
+            Pair(mEventStartDateTime.seconds(), mEventEndDateTime.seconds())
         }
     }
 
-    private fun getReminders(): ArrayList<Reminder> {
-        return arrayListOf(
-            Reminder(mReminder1Minutes, mReminder1Type),
-            Reminder(mReminder2Minutes, mReminder2Type),
-            Reminder(mReminder3Minutes, mReminder3Type)
-        ).filter { it.minutes != REMINDER_OFF }
-            .sortedBy { it.minutes }
-            .toMutableList() as ArrayList<Reminder>
-    }
+    private fun normalizedColor(color: Int) = if (color == 0) OmpColors.ACCENT else color
 
     private fun isEventChanged(): Boolean {
         if (!::mEvent.isInitialized) {
             return false
         }
 
-        var newStartTS: Long
-        var newEndTS: Long
-        getStartEndTimes().apply {
-            newStartTS = first
-            newEndTS = second
-        }
-
-        val hasTimeChanged = if (mOriginalStartTS == 0L) {
-            mEvent.startTS != newStartTS || mEvent.endTS != newEndTS
-        } else {
-            mOriginalStartTS != newStartTS || mOriginalEndTS != newEndTS
-        }
-
-        val reminders = getReminders()
+        val (newStartTS, newEndTS) = getStartEndTimes()
         return binding.eventTitle.text.toString() != mEvent.title ||
                 binding.eventLocation.text.toString() != mEvent.location ||
                 binding.eventDescription.text.toString() != mEvent.description ||
-                binding.eventTimeZone.text != mEvent.getTimeZoneString() ||
-                reminders != mEvent.getReminders() ||
-                mRepeatInterval != mEvent.repeatInterval ||
-                mRepeatRule != mEvent.repeatRule ||
-                mRepeatLimit != mEvent.repeatLimit ||
-                attendeesChanged() ||
-                mAvailability != mEvent.availability ||
-                mAccessLevel != mEvent.accessLevel ||
-                mStatus != mEvent.status ||
-                mCalendarId != mEvent.calendarId ||
-                mWasCalendarChanged ||
                 mIsAllDayEvent != mEvent.getIsAllDay() ||
-                mEventColor != mEvent.color ||
-                hasTimeChanged
-    }
-
-    private fun attendeesChanged(): Boolean {
-        val currentAttendees = getAllAttendees(false).sortedBy { it.email }
-        val originalAttendees = mOriginalAttendees.sortedBy { it.email }
-        if (currentAttendees.size != originalAttendees.size) {
-            return true
-        }
-
-        return currentAttendees.zip(originalAttendees).any { (first, second) ->
-            first.email != second.email ||
-                    first.status != second.status ||
-                    first.relationship != second.relationship
-        }
+                normalizedColor(mEventColor) != normalizedColor(mEvent.color) ||
+                mOriginalStartTS != newStartTS ||
+                mOriginalEndTS != newEndTS
     }
 
     private fun updateTexts() {
-        updateRepetitionText()
-        checkReminderTexts()
         updateStartTexts()
         updateEndTexts()
-        updateTimeZoneText()
-        updateCalDAVVisibility()
-        updateAvailabilityText()
-        updateStatusText()
-        updateAccessLevelText()
+        updateTimeVisibility()
+    }
+
+    private fun updateTimeVisibility() {
+        binding.eventStartTime.beGoneIf(mIsAllDayEvent)
+        binding.eventEndTime.beGoneIf(mIsAllDayEvent)
     }
 
     private fun setupEditEvent() {
@@ -711,71 +309,25 @@ class EventActivity : SimpleActivity() {
         mOriginalStartTS = realStart
         mOriginalEndTS = realStart + duration
 
+        mEventStartDateTime = Formatter.getDateTimeFromTS(realStart)
+        mEventEndDateTime = Formatter.getDateTimeFromTS(realStart + duration)
+        mEventColor = normalizedColor(mEvent.color)
+        mIsAllDayEvent = mEvent.getIsAllDay()
+
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         binding.eventToolbar.title = getString(R.string.edit_event)
-        mOriginalTimeZone = mEvent.timeZone
-        if (config.allowChangingTimeZones) {
-            try {
-                mEventStartDateTime = Formatter.getDateTimeFromTS(realStart)
-                    .withZone(DateTimeZone.forID(mOriginalTimeZone))
-                mEventEndDateTime = Formatter.getDateTimeFromTS(realStart + duration)
-                    .withZone(DateTimeZone.forID(mOriginalTimeZone))
-            } catch (e: Exception) {
-                showErrorToast(e)
-                mEventStartDateTime = Formatter.getDateTimeFromTS(realStart)
-                mEventEndDateTime = Formatter.getDateTimeFromTS(realStart + duration)
-            }
-        } else {
-            mEventStartDateTime = Formatter.getDateTimeFromTS(realStart)
-            mEventEndDateTime = Formatter.getDateTimeFromTS(realStart + duration)
-        }
-
         binding.eventTitle.setText(mEvent.title)
         binding.eventLocation.setText(mEvent.location)
         binding.eventDescription.setText(mEvent.description)
-
-        mReminder1Minutes = mEvent.reminder1Minutes
-        mReminder2Minutes = mEvent.reminder2Minutes
-        mReminder3Minutes = mEvent.reminder3Minutes
-        mReminder1Type = mEvent.reminder1Type
-        mReminder2Type = mEvent.reminder2Type
-        mReminder3Type = mEvent.reminder3Type
-        mRepeatInterval = mEvent.repeatInterval
-        mRepeatLimit = mEvent.repeatLimit
-        mRepeatRule = mEvent.repeatRule
-        mCalendarId = mEvent.calendarId
-        mEventCalendarId = mEvent.getCalDAVCalendarId()
-        mAvailability = mEvent.availability
-        mAccessLevel = mEvent.accessLevel
-        mStatus = mEvent.status
-        mEventColor = mEvent.color
-
-        mAttendees = mEvent.attendees.toMutableList() as ArrayList<Attendee>
-        mOriginalAttendees = mAttendees.map { it.copy() }.toMutableList() as ArrayList<Attendee>
-
-        checkRepeatTexts(mRepeatInterval)
-        checkAttendees()
     }
 
     private fun setupNewEvent() {
+        mIsNewEvent = true
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         binding.eventTitle.requestFocus()
         binding.eventToolbar.title = getString(R.string.new_event)
-
-        val selectedCalendar = mStoredCalendars.firstOrNull { it.id == mCalendarId }
-        val selectedCaldavId = selectedCalendar?.caldavCalendarId ?: 0
-        val isSelectedCaldavOk =
-            selectedCaldavId != 0 && config.caldavSync && config.getSyncedCalendarIdsAsList()
-                .contains(selectedCaldavId)
-
-        if (isSelectedCaldavOk) {
-            mEventCalendarId = selectedCaldavId
-        } else {
-            mEventCalendarId = STORED_LOCALLY_ONLY
-            if (selectedCalendar == null || selectedCalendar.caldavCalendarId != 0) {
-                mCalendarId = config.lastUsedLocalCalendarId
-            }
-        }
+        mEventColor = OmpColors.ACCENT
+        mIsAllDayEvent = false
 
         if (intent.action == Intent.ACTION_EDIT || intent.action == Intent.ACTION_INSERT) {
             val startTS = intent.getLongExtra("beginTime", System.currentTimeMillis()) / 1000L
@@ -786,16 +338,12 @@ class EventActivity : SimpleActivity() {
 
             if (intent.getBooleanExtra("allDay", false)) {
                 mEvent.flags = mEvent.flags or FLAG_ALL_DAY
-                binding.eventAllDay.isChecked = true
-                toggleAllDay(true)
+                mIsAllDayEvent = true
             }
 
-            binding.eventTitle.setText(intent.getStringExtra("title"))
-            binding.eventLocation.setText(intent.getStringExtra("eventLocation"))
-            binding.eventDescription.setText(intent.getStringExtra("description"))
-            if (binding.eventDescription.value.isNotEmpty()) {
-                binding.eventDescription.movementMethod = LinkMovementMethod.getInstance()
-            }
+            intent.getStringExtra("title")?.let { binding.eventTitle.setText(it) }
+            intent.getStringExtra("eventLocation")?.let { binding.eventLocation.setText(it) }
+            intent.getStringExtra("description")?.let { binding.eventDescription.setText(it) }
         } else {
             val startTS = intent.getLongExtra(NEW_EVENT_START_TS, 0L)
             val dateTime = Formatter.getDateTimeFromTS(startTS)
@@ -811,668 +359,148 @@ class EventActivity : SimpleActivity() {
             mEventEndDateTime = mEventStartDateTime.plusMinutes(addMinutes)
         }
         addDefValuesToNewEvent()
-        checkAttendees()
     }
 
     private fun addDefValuesToNewEvent() {
-        var newStartTS: Long
-        var newEndTS: Long
-        getStartEndTimes().apply {
-            newStartTS = first
-            newEndTS = second
-        }
-
+        val (newStartTS, newEndTS) = getStartEndTimes()
         mEvent.apply {
             startTS = newStartTS
             endTS = newEndTS
-            reminder1Minutes = mReminder1Minutes
-            reminder1Type = mReminder1Type
-            reminder2Minutes = mReminder2Minutes
-            reminder2Type = mReminder2Type
-            reminder3Minutes = mReminder3Minutes
-            reminder3Type = mReminder3Type
-            status = mStatus
-            calendarId = mCalendarId
+            title = binding.eventTitle.text.toString()
+            location = binding.eventLocation.text.toString()
+            description = binding.eventDescription.text.toString()
+            reminder1Minutes = REMINDER_OFF
+            reminder2Minutes = REMINDER_OFF
+            reminder3Minutes = REMINDER_OFF
+            repeatInterval = 0
+            calendarId = LOCAL_CALENDAR_ID
+            type = TYPE_EVENT
+            source = SOURCE_SIMPLE_CALENDAR
+            importId = ""
+            timeZone = DateTimeZone.getDefault().id
+            color = normalizedColor(mEventColor)
+            flags = flags.addBitIf(mIsAllDayEvent, FLAG_ALL_DAY)
         }
-    }
-
-    private fun checkAttendees() {
-        ensureBackgroundThread {
-            fillAvailableContacts()
-            updateAttendees()
-        }
-    }
-
-    private fun showReminder1Dialog() {
-        showPickSecondsDialogHelper(mReminder1Minutes, showDuringDayOption = mIsAllDayEvent) {
-            mReminder1Minutes = if (it == -1 || it == 0) it else it / 60
-            checkReminderTexts()
-        }
-    }
-
-    private fun showReminder2Dialog() {
-        showPickSecondsDialogHelper(mReminder2Minutes, showDuringDayOption = mIsAllDayEvent) {
-            mReminder2Minutes = if (it == -1 || it == 0) it else it / 60
-            checkReminderTexts()
-        }
-    }
-
-    private fun showReminder3Dialog() {
-        showPickSecondsDialogHelper(mReminder3Minutes, showDuringDayOption = mIsAllDayEvent) {
-            mReminder3Minutes = if (it == -1 || it == 0) it else it / 60
-            checkReminderTexts()
-        }
-    }
-
-    private fun showRepeatIntervalDialog() {
-        showEventRepeatIntervalDialog(mRepeatInterval) {
-            setRepeatInterval(it)
-        }
-    }
-
-    private fun setRepeatInterval(interval: Int) {
-        mRepeatInterval = interval
-        updateRepetitionText()
-        checkRepeatTexts(interval)
-
-        when {
-            mRepeatInterval.isXWeeklyRepetition() -> setRepeatRule(1 shl (mEventStartDateTime.dayOfWeek - 1))
-            mRepeatInterval.isXMonthlyRepetition() -> setRepeatRule(REPEAT_SAME_DAY)
-            mRepeatInterval.isXYearlyRepetition() -> setRepeatRule(REPEAT_SAME_DAY)
-        }
-    }
-
-    private fun checkRepeatTexts(limit: Int) {
-        binding.eventRepetitionLimitHolder.beGoneIf(limit == 0)
-        checkRepetitionLimitText()
-
-        binding.eventRepetitionRuleHolder.beVisibleIf(
-            beVisible = mRepeatInterval.isXWeeklyRepetition()
-                    || mRepeatInterval.isXMonthlyRepetition()
-                    || mRepeatInterval.isXYearlyRepetition()
-        )
-        checkRepetitionRuleText()
-    }
-
-    private fun showRepetitionTypePicker() {
-        hideKeyboard()
-        RepeatLimitTypePickerDialog(this, mRepeatLimit, mEventStartDateTime.seconds()) {
-            setRepeatLimit(it)
-        }
-    }
-
-    private fun setRepeatLimit(limit: Long) {
-        mRepeatLimit = limit
-        checkRepetitionLimitText()
-    }
-
-    private fun checkRepetitionLimitText() {
-        binding.eventRepetitionLimit.text = when {
-            mRepeatLimit == 0L -> {
-                binding.eventRepetitionLimitLabel.text = getString(R.string.repeat)
-                resources.getString(R.string.forever)
-            }
-
-            mRepeatLimit > 0 -> {
-                binding.eventRepetitionLimitLabel.text = getString(R.string.repeat_till)
-                val repeatLimitDateTime = Formatter.getDateTimeFromTS(mRepeatLimit)
-                Formatter.getFullDate(this, repeatLimitDateTime)
-            }
-
-            else -> {
-                binding.eventRepetitionLimitLabel.text = getString(R.string.repeat)
-                "${-mRepeatLimit} ${getString(R.string.times)}"
-            }
-        }
-    }
-
-    private fun showRepetitionRuleDialog() {
-        hideKeyboard()
-        when {
-            mRepeatInterval.isXWeeklyRepetition() -> RepeatRuleWeeklyDialog(this, mRepeatRule) {
-                setRepeatRule(it)
-            }
-
-            mRepeatInterval.isXMonthlyRepetition() -> {
-                val items = getAvailableMonthlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
-                    setRepeatRule(it as Int)
-                }
-            }
-
-            mRepeatInterval.isXYearlyRepetition() -> {
-                val items = getAvailableYearlyRepetitionRules()
-                RadioGroupDialog(this, items, mRepeatRule) {
-                    setRepeatRule(it as Int)
-                }
-            }
-        }
-    }
-
-    private fun getAvailableMonthlyRepetitionRules(): ArrayList<RadioItem> {
-        val items = arrayListOf(
-            RadioItem(
-                id = REPEAT_SAME_DAY,
-                title = getString(R.string.repeat_on_the_same_day_monthly)
-            )
-        )
-
-        items.add(
-            RadioItem(
-                id = REPEAT_ORDER_WEEKDAY,
-                title = getRepeatXthDayString(true, REPEAT_ORDER_WEEKDAY)
-            )
-        )
-        if (isLastWeekDayOfMonth()) {
-            items.add(
-                RadioItem(
-                    id = REPEAT_ORDER_WEEKDAY_USE_LAST,
-                    title = getRepeatXthDayString(true, REPEAT_ORDER_WEEKDAY_USE_LAST)
-                )
-            )
-        }
-
-        if (isLastDayOfTheMonth()) {
-            items.add(
-                RadioItem(
-                    id = REPEAT_LAST_DAY,
-                    title = getString(R.string.repeat_on_the_last_day_monthly)
-                )
-            )
-        }
-        return items
-    }
-
-    private fun getAvailableYearlyRepetitionRules(): ArrayList<RadioItem> {
-        val items = arrayListOf(
-            RadioItem(
-                id = REPEAT_SAME_DAY,
-                title = getString(R.string.repeat_on_the_same_day_yearly)
-            )
-        )
-
-        items.add(
-            RadioItem(
-                id = REPEAT_ORDER_WEEKDAY,
-                title = getRepeatXthDayInMonthString(true, REPEAT_ORDER_WEEKDAY)
-            )
-        )
-        if (isLastWeekDayOfMonth()) {
-            items.add(
-                RadioItem(
-                    id = REPEAT_ORDER_WEEKDAY_USE_LAST,
-                    title = getRepeatXthDayInMonthString(true, REPEAT_ORDER_WEEKDAY_USE_LAST)
-                )
-            )
-        }
-
-        return items
-    }
-
-    private fun isLastDayOfTheMonth() =
-        mEventStartDateTime.dayOfMonth == mEventStartDateTime.dayOfMonth()
-            .withMaximumValue().dayOfMonth
-
-    private fun isLastWeekDayOfMonth() =
-        mEventStartDateTime.monthOfYear != mEventStartDateTime.plusDays(7).monthOfYear
-
-    private fun getRepeatXthDayString(includeBase: Boolean, repeatRule: Int): String {
-        val dayOfWeek = mEventStartDateTime.dayOfWeek
-        val base = getBaseString(dayOfWeek)
-        val order = getOrderString(repeatRule)
-        val dayString = getDayString(dayOfWeek)
-        return if (includeBase) {
-            "$base $order $dayString"
-        } else {
-            val everyString = getString(
-                if (isMaleGender(mEventStartDateTime.dayOfWeek)) {
-                    R.string.every_m
-                } else {
-                    R.string.every_f
-                }
-            )
-            "$everyString $order $dayString"
-        }
-    }
-
-    private fun getBaseString(day: Int): String {
-        return getString(
-            if (isMaleGender(day)) {
-                R.string.repeat_every_m
-            } else {
-                R.string.repeat_every_f
-            }
-        )
-    }
-
-    private fun isMaleGender(day: Int) = day == 1 || day == 2 || day == 4 || day == 5
-
-    private fun getOrderString(repeatRule: Int): String {
-        val dayOfMonth = mEventStartDateTime.dayOfMonth
-        var order = (dayOfMonth - 1) / 7 + 1
-        if (isLastWeekDayOfMonth() && repeatRule == REPEAT_ORDER_WEEKDAY_USE_LAST) {
-            order = -1
-        }
-
-        val isMale = isMaleGender(mEventStartDateTime.dayOfWeek)
-        return getString(
-            when (order) {
-                1 -> if (isMale) R.string.first_m else R.string.first_f
-                2 -> if (isMale) R.string.second_m else R.string.second_f
-                3 -> if (isMale) R.string.third_m else R.string.third_f
-                4 -> if (isMale) R.string.fourth_m else R.string.fourth_f
-                5 -> if (isMale) R.string.fifth_m else R.string.fifth_f
-                else -> if (isMale) R.string.last_m else R.string.last_f
-            }
-        )
-    }
-
-    private fun getDayString(day: Int): String {
-        return getString(
-            when (day) {
-                1 -> R.string.monday_alt
-                2 -> R.string.tuesday_alt
-                3 -> R.string.wednesday_alt
-                4 -> R.string.thursday_alt
-                5 -> R.string.friday_alt
-                6 -> R.string.saturday_alt
-                else -> R.string.sunday_alt
-            }
-        )
-    }
-
-    private fun getRepeatXthDayInMonthString(includeBase: Boolean, repeatRule: Int): String {
-        val weekDayString = getRepeatXthDayString(includeBase, repeatRule)
-        val monthString = resources.getStringArray(
-            org.fossify.commons.R.array.in_months
-        )[mEventStartDateTime.monthOfYear - 1]
-        return "$weekDayString $monthString"
-    }
-
-    private fun setRepeatRule(rule: Int) {
-        mRepeatRule = rule
-        checkRepetitionRuleText()
-        if (rule == 0) {
-            setRepeatInterval(0)
-        }
-    }
-
-    private fun checkRepetitionRuleText() {
-        when {
-            mRepeatInterval.isXWeeklyRepetition() -> {
-                binding.eventRepetitionRule.text = if (mRepeatRule == EVERY_DAY_BIT) {
-                    getString(org.fossify.commons.R.string.every_day)
-                } else {
-                    getShortDaysFromBitmask(mRepeatRule)
-                }
-            }
-
-            mRepeatInterval.isXMonthlyRepetition() -> {
-                val repeatString = if (
-                    mRepeatRule == REPEAT_ORDER_WEEKDAY_USE_LAST
-                    || mRepeatRule == REPEAT_ORDER_WEEKDAY
-                ) {
-                    R.string.repeat
-                } else {
-                    R.string.repeat_on
-                }
-
-                binding.eventRepetitionRuleLabel.text = getString(repeatString)
-                binding.eventRepetitionRule.text = getMonthlyRepetitionRuleText()
-            }
-
-            mRepeatInterval.isXYearlyRepetition() -> {
-                val repeatString = if (
-                    mRepeatRule == REPEAT_ORDER_WEEKDAY_USE_LAST
-                    || mRepeatRule == REPEAT_ORDER_WEEKDAY
-                ) {
-                    R.string.repeat
-                } else {
-                    R.string.repeat_on
-                }
-
-                binding.eventRepetitionRuleLabel.text = getString(repeatString)
-                binding.eventRepetitionRule.text = getYearlyRepetitionRuleText()
-            }
-        }
-    }
-
-    private fun getMonthlyRepetitionRuleText() = when (mRepeatRule) {
-        REPEAT_SAME_DAY -> getString(R.string.the_same_day)
-        REPEAT_LAST_DAY -> getString(R.string.the_last_day)
-        else -> getRepeatXthDayString(false, mRepeatRule)
-    }
-
-    private fun getYearlyRepetitionRuleText() = when (mRepeatRule) {
-        REPEAT_SAME_DAY -> getString(R.string.the_same_day)
-        else -> getRepeatXthDayInMonthString(false, mRepeatRule)
-    }
-
-    private fun showCalendarDialog() {
-        hideKeyboard()
-
-        SelectCalendarDialog(
-            activity = this,
-            currCalendar = mCalendarId,
-            showCalDAVCalendars = config.caldavSync,
-            showNewCalendarOption = false,
-            addLastUsedOneAsFirstOption = false,
-            showOnlyWritable = true,
-            showManageCalendars = true
-        ) { calendar ->
-            mWasCalendarChanged = true
-            mCalendarId = calendar.id!!
-
-            if (calendar.caldavCalendarId == 0) {
-                mEventCalendarId = STORED_LOCALLY_ONLY
-                config.lastUsedLocalCalendarId = mCalendarId
-                config.lastUsedCaldavCalendarId = STORED_LOCALLY_ONLY
-            } else {
-                mEventCalendarId = calendar.caldavCalendarId
-                config.lastUsedCaldavCalendarId = calendar.caldavCalendarId
-            }
-
-            updateCalendarInfo(calendar)
-            updateReminderTypeImages()
-            updateCalDAVVisibility()
-            updateAvailabilityText()
-            updateStatusText()
-            updateAccessLevelText()
-        }
+        mOriginalStartTS = mEvent.startTS
+        mOriginalEndTS = mEvent.endTS
     }
 
     private fun showEventColorDialog() {
-        hideKeyboard()
-        ensureBackgroundThread {
-            val isLocalEvent = mEventCalendarId == STORED_LOCALLY_ONLY
-            if (isLocalEvent) {
-                showCustomEventColorDialog()
-            } else {
-                showCalDAVEventColorDialog()
+        val dialogBinding = DialogEventColorBinding.inflate(layoutInflater)
+        val currentColor = normalizedColor(mEventColor)
+        val backgroundColor = getProperBackgroundColor()
+        dialogBinding.eventColorCurrent.setFillWithStroke(currentColor, backgroundColor)
+
+        var dialog: AlertDialog? = null
+        val labels = listOf(
+            R.string.event_color_accent,
+            R.string.event_color_success,
+            R.string.event_color_warning,
+            R.string.event_color_danger,
+            R.string.event_color_violet
+        )
+        val presets = OmpColors.PRESETS
+        labels.forEachIndexed { index, labelId ->
+            val color = presets.getOrNull(index) ?: return@forEachIndexed
+            val itemBinding = ItemColorChoiceBinding.inflate(
+                layoutInflater,
+                dialogBinding.eventColorChoices,
+                false
+            )
+            itemBinding.colorChoiceLabel.setText(labelId)
+            itemBinding.colorChoiceDot.setFillWithStroke(color, backgroundColor)
+            itemBinding.colorChoiceHolder.setOnClickListener {
+                mEventColor = color
+                updateEventColorCircle()
+                dialog?.dismiss()
             }
+            dialogBinding.eventColorChoices.addView(itemBinding.root)
         }
+
+        val customBinding = ItemColorChoiceBinding.inflate(
+            layoutInflater,
+            dialogBinding.eventColorChoices,
+            false
+        )
+        customBinding.colorChoiceLabel.setText(R.string.event_color_custom)
+        customBinding.colorChoiceDot.setFillWithStroke(currentColor, backgroundColor)
+        customBinding.colorChoiceHolder.setOnClickListener {
+            dialog?.dismiss()
+            showCustomEventColorDialog()
+        }
+        dialogBinding.eventColorChoices.addView(customBinding.root)
+
+        getAlertDialogBuilder()
+            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .apply {
+                setupDialogStuff(dialogBinding.root, this, R.string.event_color) { alertDialog ->
+                    dialog = alertDialog
+                }
+            }
     }
 
     private fun showCustomEventColorDialog() {
-        val calendar = calendarsDB.getCalendarWithId(mCalendarId)!!
-        val currentColor = if (mEventColor == 0) {
-            calendar.color
-        } else {
-            mEventColor
-        }
+        val hexBinding = DialogEventColorHexBinding.inflate(layoutInflater)
+        val currentColor = normalizedColor(mEventColor)
+        val backgroundColor = getProperBackgroundColor()
+        val textColor = getProperTextColor()
+        val initialHex = OmpColors.toHex(currentColor).lowercase()
+        hexBinding.eventColorHexInput.setText(initialHex)
+        hexBinding.eventColorHexInput.setSelection(initialHex.length)
 
-        runOnUiThread {
-            ColorPickerDialog(
-                activity = this,
-                color = currentColor,
-                addDefaultColorButton = true
-            ) { wasPositivePressed, newColor ->
-                if (wasPositivePressed) {
-                    gotNewEventColor(newColor, currentColor, calendar.color)
+        getAlertDialogBuilder()
+            .setPositiveButton(org.fossify.commons.R.string.ok, null)
+            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .apply {
+                setupDialogStuff(hexBinding.root, this, R.string.event_color_hex_title) { alertDialog ->
+                    val okButton = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    fun validate() {
+                        val parsed = OmpColors.parseHex(hexBinding.eventColorHexInput.text.toString())
+                        val valid = parsed != null
+                        hexBinding.eventColorHexError.beVisibleIf(!valid)
+                        if (parsed != null) {
+                            hexBinding.eventColorHexPreview.setFillWithStroke(parsed, backgroundColor)
+                        } else {
+                            hexBinding.eventColorHexPreview.setFillWithStroke(backgroundColor, textColor)
+                        }
+                        okButton?.isEnabled = valid
+                    }
+
+                    hexBinding.eventColorHexInput.onTextChangeListener {
+                        validate()
+                    }
+                    validate()
+
+                    okButton?.setOnClickListener {
+                        val parsed = OmpColors.parseHex(
+                            hexBinding.eventColorHexInput.text.toString()
+                        ) ?: return@setOnClickListener
+                        mEventColor = parsed
+                        updateEventColorCircle()
+                        alertDialog.dismiss()
+                    }
                 }
             }
-        }
     }
 
-    private fun showCalDAVEventColorDialog() {
-        val calendar =
-            eventsHelper.getCalendarWithCalDAVCalendarId(calendarId = mEventCalendarId)!!
-        val eventColors = getEventColors(calendar)
-        val currentColor = if (mEventColor == 0) {
-            calendar.color
-        } else {
-            mEventColor
-        }
-
-        runOnUiThread {
-            SelectEventColorDialog(
-                activity = this,
-                colors = eventColors,
-                currentColor = currentColor
-            ) { newColor ->
-                gotNewEventColor(newColor, currentColor, calendar.color)
-            }
-        }
-    }
-
-    private fun gotNewEventColor(newColor: Int, currentColor: Int, defaultColor: Int) {
-        if (newColor != currentColor) {
-            mEventColor = newColor
-            updateEventColorInfo(defaultColor = defaultColor)
-        }
-    }
-
-    private fun checkReminderTexts() {
-        updateReminder1Text()
-        updateReminder2Text()
-        updateReminder3Text()
-        updateReminderTypeImages()
-    }
-
-    private fun updateReminder1Text() {
-        binding.eventReminder1.text = getFormattedMinutes(mReminder1Minutes)
-    }
-
-    private fun updateReminder2Text() {
-        binding.eventReminder2.apply {
-            beGoneIf(isGone() && mReminder1Minutes == REMINDER_OFF)
-            if (mReminder2Minutes == REMINDER_OFF) {
-                text = resources.getString(R.string.add_another_reminder)
-                alpha = 0.4f
-            } else {
-                text = getFormattedMinutes(mReminder2Minutes)
-                alpha = 1f
-            }
-        }
-    }
-
-    private fun updateReminder3Text() {
-        binding.eventReminder3.apply {
-            beGoneIf(
-                isGone() && (mReminder2Minutes == REMINDER_OFF || mReminder1Minutes == REMINDER_OFF)
-            )
-            if (mReminder3Minutes == REMINDER_OFF) {
-                text = resources.getString(R.string.add_another_reminder)
-                alpha = 0.4f
-            } else {
-                text = getFormattedMinutes(mReminder3Minutes)
-                alpha = 1f
-            }
-        }
-    }
-
-    private fun showReminderTypePicker(currentValue: Int, callback: (Int) -> Unit) {
-        val items = arrayListOf(
-            RadioItem(REMINDER_NOTIFICATION, getString(org.fossify.commons.R.string.notification)),
-            RadioItem(REMINDER_EMAIL, getString(org.fossify.commons.R.string.email))
+    private fun updateEventColorCircle() {
+        binding.eventColor.setFillWithStroke(
+            normalizedColor(mEventColor),
+            getProperBackgroundColor()
         )
-        RadioGroupDialog(this, items, currentValue) {
-            callback(it as Int)
-        }
-    }
-
-    private fun showAccessLevelPicker(currentValue: Int, callback: (Int) -> Unit) {
-        val items = arrayListOf(
-            RadioItem(Events.ACCESS_PUBLIC, getString(R.string.access_level_public)),
-            RadioItem(Events.ACCESS_CONFIDENTIAL, getString(R.string.access_level_confidential)),
-            RadioItem(Events.ACCESS_PRIVATE, getString(R.string.access_level_private))
-        )
-
-        val mappedCurrentValue = if (currentValue == Events.ACCESS_DEFAULT) {
-            Events.ACCESS_PUBLIC
-        } else {
-            currentValue
-        }
-
-        RadioGroupDialog(this, items, mappedCurrentValue) {
-            callback(it as Int)
-        }
-    }
-
-    private fun showAvailabilityPicker(currentValue: Int, callback: (Int) -> Unit) {
-        val items = arrayListOf(
-            RadioItem(Attendees.AVAILABILITY_BUSY, getString(R.string.status_busy)),
-            RadioItem(Attendees.AVAILABILITY_FREE, getString(R.string.status_free))
-        )
-        RadioGroupDialog(this, items, currentValue) {
-            callback(it as Int)
-        }
-    }
-
-    private fun showStatusPicker(currentValue: Int, callback: (Int) -> Unit) {
-        val items = arrayListOf(
-            RadioItem(Events.STATUS_TENTATIVE, getString(R.string.status_tentative)),
-            RadioItem(Events.STATUS_CONFIRMED, getString(R.string.status_confirmed)),
-            RadioItem(Events.STATUS_CANCELED, getString(R.string.status_canceled)),
-        )
-        RadioGroupDialog(this, items, currentValue) {
-            callback(it as Int)
-        }
-    }
-
-    private fun updateReminderTypeImages() {
-        updateReminderTypeImage(
-            view = binding.eventReminder1Type,
-            reminder = Reminder(mReminder1Minutes, mReminder1Type)
-        )
-        updateReminderTypeImage(
-            view = binding.eventReminder2Type,
-            reminder = Reminder(mReminder2Minutes, mReminder2Type)
-        )
-        updateReminderTypeImage(
-            view = binding.eventReminder3Type,
-            reminder = Reminder(mReminder3Minutes, mReminder3Type)
-        )
-    }
-
-    private fun updateCalDAVVisibility() {
-        val isSyncedEvent = mEventCalendarId != STORED_LOCALLY_ONLY
-        binding.eventAttendeesImage.beVisibleIf(isSyncedEvent)
-        binding.eventAttendeesHolder.beVisibleIf(isSyncedEvent)
-        binding.eventAttendeesDivider.beVisibleIf(isSyncedEvent)
-        binding.eventAvailabilityDivider.beVisibleIf(isSyncedEvent)
-        binding.eventAvailabilityImage.beVisibleIf(isSyncedEvent)
-        binding.eventAvailability.beVisibleIf(isSyncedEvent)
-        binding.eventAccessLevelImage.beVisibleIf(isSyncedEvent)
-        binding.eventAccessLevelDivider.beVisibleIf(isSyncedEvent)
-        binding.eventAccessLevel.beVisibleIf(isSyncedEvent)
-    }
-
-    private fun updateReminderTypeImage(view: ImageView, reminder: Reminder) {
-        view.beVisibleIf(reminder.minutes != REMINDER_OFF && mEventCalendarId != STORED_LOCALLY_ONLY)
-        val drawable = if (reminder.type == REMINDER_NOTIFICATION) {
-            R.drawable.ic_bell_outline_vector
-        } else {
-            R.drawable.ic_mail_outline_vector
-        }
-
-        val icon = resources.getColoredDrawableWithColor(drawable, getProperTextColor())
-        view.setImageDrawable(icon)
-    }
-
-    private fun updateAvailabilityText() {
-        binding.eventAvailability.text = if (mAvailability == Attendees.AVAILABILITY_FREE) {
-            getString(R.string.status_free)
-        } else {
-            getString(R.string.status_busy)
-        }
-    }
-
-    private fun updateStatusText() {
-        when (mStatus) {
-            Events.STATUS_CONFIRMED -> binding.eventStatus.text =
-                getString(R.string.status_confirmed)
-
-            Events.STATUS_TENTATIVE -> binding.eventStatus.text =
-                getString(R.string.status_tentative)
-
-            Events.STATUS_CANCELED -> binding.eventStatus.text = getString(R.string.status_canceled)
-        }
-    }
-
-    private fun updateAccessLevelText() {
-        when (mAccessLevel) {
-            Events.ACCESS_PRIVATE -> binding.eventAccessLevel.text =
-                getString(R.string.access_level_private)
-
-            Events.ACCESS_CONFIDENTIAL -> binding.eventAccessLevel.text =
-                getString(R.string.access_level_confidential)
-
-            else -> binding.eventAccessLevel.text = getString(R.string.access_level_public)
-        }
-    }
-
-    private fun updateRepetitionText() {
-        binding.eventRepetition.text = getRepetitionText(mRepeatInterval)
-    }
-
-    private fun updateCalendar() {
-        ensureBackgroundThread {
-            val calendar =
-                calendarsDB.getCalendarWithId(mCalendarId) ?: return@ensureBackgroundThread
-            runOnUiThread {
-                updateCalendarInfo(calendar)
-                updateReminderTypeImages()
-                updateCalDAVVisibility()
-            }
-        }
-    }
-
-    private fun updateCalendarInfo(calendar: CalendarEntity) = binding.apply {
-        val isCaldav = calendar.caldavCalendarId != 0
-        mEventCalendarId = if (isCaldav) calendar.caldavCalendarId else STORED_LOCALLY_ONLY
-
-        eventCalendarTitle.text = if (isCaldav) {
-            calendar.caldavDisplayName.ifEmpty { calendar.title }
-        } else {
-            calendar.title
-        }
-
-        eventCalendarSubtitle.beVisibleIf(!isCaldav || calendar.caldavEmail.isNotEmpty())
-        if (isCaldav) {
-            eventCalendarSubtitle.text = calendar.caldavEmail
-        } else {
-            eventCalendarSubtitle.text = getString(R.string.offline_never_synced)
-        }
-
-        val canCustomizeColors = if (isCaldav) {
-            getEventColors(calendar).isNotEmpty()
-        } else {
-            true
-        }
-
-        eventColorImage.beVisibleIf(canCustomizeColors)
-        eventColorHolder.beVisibleIf(canCustomizeColors)
-        eventColorDivider.beVisibleIf(canCustomizeColors)
-        if (canCustomizeColors) {
-            updateEventColorInfo(defaultColor = calendar.color)
-        }
-    }
-
-    private fun updateEventColorInfo(defaultColor: Int) {
-        val eventColor = if (mEventColor == 0) defaultColor else mEventColor
-        binding.eventColor.setFillWithStroke(eventColor, getProperBackgroundColor())
-    }
-
-    private fun getEventColors(calendar: CalendarEntity): IntArray {
-        return calDAVHelper.getAvailableCalDAVCalendarColors(
-            calendar = calendar,
-            colorType = Colors.TYPE_EVENT
-        ).keys.toIntArray()
     }
 
     private fun resetTime() {
-        if (mEventEndDateTime.isBefore(mEventStartDateTime) &&
+        if (!mIsAllDayEvent && mEventEndDateTime.isBefore(mEventStartDateTime) &&
             mEventStartDateTime.dayOfMonth() == mEventEndDateTime.dayOfMonth() &&
             mEventStartDateTime.monthOfYear() == mEventEndDateTime.monthOfYear()
         ) {
-            mEventEndDateTime =
-                mEventEndDateTime.withTime(
-                    mEventStartDateTime.hourOfDay,
-                    mEventStartDateTime.minuteOfHour,
-                    mEventStartDateTime.secondOfMinute,
-                    0
-                )
+            mEventEndDateTime = mEventEndDateTime.withTime(
+                mEventStartDateTime.hourOfDay,
+                mEventStartDateTime.minuteOfHour,
+                mEventStartDateTime.secondOfMinute,
+                0
+            )
             updateEndTimeText()
             checkStartEndValidity()
         }
@@ -1509,290 +537,101 @@ class EventActivity : SimpleActivity() {
         }
 
         mIsAllDayEvent = isAllDay
-        binding.eventStartTime.beGoneIf(isAllDay)
-        binding.eventEndTime.beGoneIf(isAllDay)
-        updateTimeZoneText()
-        showOrHideTimeZone()
+        updateTimeVisibility()
         resetTime()
     }
 
-    private fun showOrHideTimeZone() {
-        val allowChangingTimeZones = config.allowChangingTimeZones && !mIsAllDayEvent
-        binding.eventTimeZoneDivider.beVisibleIf(allowChangingTimeZones)
-        binding.eventTimeZoneImage.beVisibleIf(allowChangingTimeZones)
-        binding.eventTimeZone.beVisibleIf(allowChangingTimeZones)
-    }
-
-    private fun shareEvent() {
-        shareEvents(arrayListOf(mEvent.id!!))
-    }
-
     private fun deleteEvent() {
-        if (mEvent.id == null) {
-            return
-        }
+        val eventId = mEvent.id ?: return
+        val title = mEvent.title.ifEmpty { binding.eventTitle.text.toString() }
+        val dialog = getAlertDialogBuilder()
+            .setTitle(R.string.delete_event)
+            .setMessage(getString(R.string.delete_event_confirmation, title))
+            .setPositiveButton(R.string.delete_event_confirm, null)
+            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .show()
 
-        DeleteEventDialog(this, arrayListOf(mEvent.id!!), mEvent.repeatInterval > 0) {
-            ensureBackgroundThread {
-                when (it) {
-                    DELETE_SELECTED_OCCURRENCE -> eventsHelper.deleteRepeatingEventOccurrence(
-                        parentEventId = mEvent.id!!,
-                        occurrenceTS = mEventOccurrenceTS,
-                        addToCalDAV = true
-                    )
-
-                    DELETE_FUTURE_OCCURRENCES -> eventsHelper.addEventRepeatLimit(
-                        eventId = mEvent.id!!,
-                        occurrenceTS = mEventOccurrenceTS
-                    )
-
-                    DELETE_ALL_OCCURRENCES -> eventsHelper.deleteEvent(
-                        id = mEvent.id!!,
-                        deleteFromCalDAV = true
-                    )
-                }
-
-                runOnUiThread {
-                    hideKeyboard()
-                    finish()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
+            setTextColor(resources.getColor(R.color.red_text))
+            setOnClickListener {
+                dialog.dismiss()
+                ensureBackgroundThread {
+                    val deleted = eventsHelper.deleteEventWithResult(eventId)
+                    runOnUiThread {
+                        if (deleted) {
+                            hideKeyboard()
+                            finish()
+                        } else {
+                            toast(R.string.event_delete_failed)
+                        }
+                    }
                 }
             }
-        }
-    }
-
-    private fun duplicateEvent() {
-        // the activity has the singleTask launchMode to avoid some glitches,
-        // so finish it before relaunching
-        hideKeyboard()
-        finish()
-        Intent(this, EventActivity::class.java).apply {
-            putExtra(EVENT_ID, mEvent.id)
-            putExtra(EVENT_OCCURRENCE_TS, mEventOccurrenceTS)
-            putExtra(IS_DUPLICATE_INTENT, true)
-            startActivity(this)
         }
     }
 
     private fun saveCurrentEvent() {
-        if (config.wasAlarmWarningShown || (mReminder1Minutes == REMINDER_OFF && mReminder2Minutes == REMINDER_OFF && mReminder3Minutes == REMINDER_OFF)) {
-            ensureBackgroundThread {
-                saveEvent()
-            }
-        } else {
-            ReminderWarningDialog(this) {
-                config.wasAlarmWarningShown = true
-                ensureBackgroundThread {
-                    saveEvent()
-                }
-            }
-        }
-    }
-
-    private fun saveEvent() {
-        val newTitle = binding.eventTitle.value
+        val newTitle = binding.eventTitle.text.toString().trim()
         if (newTitle.isEmpty()) {
             toast(R.string.title_empty)
-            runOnUiThread {
-                binding.eventTitle.requestFocus()
-            }
+            binding.eventTitle.requestFocus()
             return
         }
 
-        var newStartTS: Long
-        var newEndTS: Long
-        getStartEndTimes().apply {
-            newStartTS = first
-            newEndTS = second
+        if (mIsAllDayEvent) {
+            val startDay = mEventStartDateTime.withTimeAtStartOfDay()
+            val endDay = mEventEndDateTime.withTimeAtStartOfDay()
+            if (endDay.isBefore(startDay)) {
+                toast(R.string.end_before_start)
+                return
+            }
         }
 
-        if (newStartTS > newEndTS) {
+        val (newStartTS, newEndTS) = getStartEndTimes()
+        if (!mIsAllDayEvent && newEndTS <= newStartTS) {
             toast(R.string.end_before_start)
             return
         }
 
-        val wasRepeatable = mEvent.repeatInterval > 0
-        val oldSource = mEvent.source
-        val newImportId = if (mEvent.id != null) {
-            mEvent.importId
-        } else {
-            generateImportId()
-        }
-
-        val selectedCalendar = calendarsDB.getCalendarWithId(mCalendarId) ?: run {
-            runOnUiThread { toast(org.fossify.commons.R.string.unknown_error_occurred) }
-            return
-        }
-
-        val selectedCaldavId = selectedCalendar.caldavCalendarId
-        if (selectedCaldavId != 0) {
-            val caldavCalendar =
-                calDAVHelper.getCalDAVCalendars("", true).firstOrNull { it.id == selectedCaldavId }
-            if (caldavCalendar == null || !caldavCalendar.canWrite()) {
-                runOnUiThread { toast(R.string.insufficient_permissions) }
-                return
-            }
-            config.lastUsedCaldavCalendarId = selectedCaldavId
-        } else {
-            config.lastUsedLocalCalendarId = mCalendarId
-            config.lastUsedCaldavCalendarId = STORED_LOCALLY_ONLY
-        }
-
-        val newCalendarId = mCalendarId
-        val newSource = if (selectedCaldavId == 0) {
-            SOURCE_SIMPLE_CALENDAR
-        } else {
-            "$CALDAV-$selectedCaldavId"
-        }
-        mEventCalendarId = if (selectedCaldavId == 0) STORED_LOCALLY_ONLY else selectedCaldavId
-
-        val reminders = getReminders()
-        if (!binding.eventAllDay.isChecked) {
-            if ((reminders.getOrNull(2)?.minutes ?: 0) < -1) reminders.removeAt(2)
-            if ((reminders.getOrNull(1)?.minutes ?: 0) < -1) reminders.removeAt(1)
-            if ((reminders.getOrNull(0)?.minutes ?: 0) < -1) reminders.removeAt(0)
-        }
-
-        val reminder1 = reminders.getOrNull(0) ?: Reminder(REMINDER_OFF, REMINDER_NOTIFICATION)
-        val reminder2 = reminders.getOrNull(1) ?: Reminder(REMINDER_OFF, REMINDER_NOTIFICATION)
-        val reminder3 = reminders.getOrNull(2) ?: Reminder(REMINDER_OFF, REMINDER_NOTIFICATION)
-
-        mReminder1Type =
-            if (mEventCalendarId == STORED_LOCALLY_ONLY) REMINDER_NOTIFICATION else reminder1.type
-        mReminder2Type =
-            if (mEventCalendarId == STORED_LOCALLY_ONLY) REMINDER_NOTIFICATION else reminder2.type
-        mReminder3Type =
-            if (mEventCalendarId == STORED_LOCALLY_ONLY) REMINDER_NOTIFICATION else reminder3.type
-
-        config.apply {
-            if (usePreviousEventReminders) {
-                lastEventReminderMinutes1 = reminder1.minutes
-                lastEventReminderMinutes2 = reminder2.minutes
-                lastEventReminderMinutes3 = reminder3.minutes
-            }
-        }
-
+        val newColor = normalizedColor(mEventColor)
         mEvent.apply {
             startTS = newStartTS
             endTS = newEndTS
             title = newTitle
-            description = binding.eventDescription.value
-            reminder1Minutes = reminder1.minutes
-            reminder2Minutes = reminder2.minutes
-            reminder3Minutes = reminder3.minutes
-            reminder1Type = mReminder1Type
-            reminder2Type = mReminder2Type
-            reminder3Type = mReminder3Type
-            repeatInterval = mRepeatInterval
-            importId = newImportId
-            timeZone =
-                if (mIsAllDayEvent || timeZone.isEmpty()) DateTimeZone.getDefault().id else timeZone
-            flags = mEvent.flags.addBitIf(binding.eventAllDay.isChecked, FLAG_ALL_DAY)
-            repeatLimit = if (repeatInterval == 0) 0 else mRepeatLimit
-            repeatRule = mRepeatRule
-            attendees =
-                if (mEventCalendarId == STORED_LOCALLY_ONLY) emptyList() else getAllAttendees(true)
-            calendarId = newCalendarId
+            location = binding.eventLocation.text.toString()
+            description = binding.eventDescription.text.toString()
+            reminder1Minutes = REMINDER_OFF
+            reminder2Minutes = REMINDER_OFF
+            reminder3Minutes = REMINDER_OFF
+            repeatInterval = 0
+            repeatRule = 0
+            repeatLimit = 0L
+            repetitionExceptions = emptyList()
+            attendees = emptyList()
+            calendarId = LOCAL_CALENDAR_ID
+            type = TYPE_EVENT
+            source = SOURCE_SIMPLE_CALENDAR
+            importId = if (id == null) "" else importId
+            timeZone = DateTimeZone.getDefault().id
+            flags = flags.addBitIf(mIsAllDayEvent, FLAG_ALL_DAY)
+            color = newColor
             lastUpdated = System.currentTimeMillis()
-            source = newSource
-            location = binding.eventLocation.value
-            accessLevel = mAccessLevel
-            availability = mAvailability
-            status = mStatus
-            color = mEventColor
         }
 
-        // recreate the event if it was moved in a different CalDAV calendar
-        if (mEvent.id != null && oldSource != newSource && oldSource != SOURCE_IMPORTED_ICS) {
-            if (mRepeatInterval > 0 && wasRepeatable) {
-                eventsHelper.applyOriginalStartEndTimes(mEvent, mOriginalStartTS, mOriginalEndTS)
-            }
-            eventsHelper.deleteEvent(mEvent.id!!, true)
-            mEvent.id = null
-        }
-
-        if (mEvent.getReminders().isNotEmpty()) {
-            handleNotificationPermission { granted ->
-                if (granted) {
-                    ensureBackgroundThread {
-                        storeEvent(wasRepeatable)
-                    }
-                } else {
-                    PermissionRequiredDialog(
-                        activity = this,
-                        textId = org.fossify.commons.R.string.allow_notifications_reminders,
-                        positiveActionCallback = { openNotificationSettings() }
-                    )
-                }
-            }
-        } else {
-            storeEvent(wasRepeatable)
-        }
-    }
-
-    private fun storeEvent(wasRepeatable: Boolean) {
         if (mEvent.id == null) {
-            eventsHelper.insertEvent(mEvent, addToCalDAV = true, showToasts = true) {
-                hideKeyboard()
-
-                if (DateTime.now().isAfter(mEventStartDateTime.millis)) {
-                    if (
-                        mEvent.repeatInterval == 0 && mEvent.getReminders()
-                            .any { it.type == REMINDER_NOTIFICATION }
-                    ) {
-                        notifyEvent(mEvent)
+            ensureBackgroundThread {
+                eventsHelper.insertEvent(mEvent, addToCalDAV = false, showToasts = true) {
+                    runOnUiThread {
+                        hideKeyboard()
+                        finish()
                     }
                 }
-
-                finish()
             }
         } else {
-            if (mRepeatInterval > 0 && wasRepeatable) {
-                runOnUiThread {
-                    showEditRepeatingEventDialog()
-                }
-            } else {
-                hideKeyboard()
-                eventsHelper.updateEvent(mEvent, updateAtCalDAV = true, showToasts = true) {
-                    finish()
-                }
-            }
-        }
-    }
-
-    private fun showEditRepeatingEventDialog() {
-        EditRepeatingEventDialog(this) {
-            hideKeyboard()
-            if (it == null) {
-                return@EditRepeatingEventDialog
-            }
-            when (it) {
-                EDIT_SELECTED_OCCURRENCE -> {
-                    eventsHelper.editSelectedOccurrence(
-                        event = mEvent,
-                        eventOccurrenceTS = mEventOccurrenceTS,
-                        showToasts = true
-                    ) {
-                        finish()
-                    }
-                }
-
-                EDIT_FUTURE_OCCURRENCES -> {
-                    eventsHelper.editFutureOccurrences(
-                        event = mEvent,
-                        eventOccurrenceTS = mEventOccurrenceTS,
-                        showToasts = true
-                    ) {
-                        finish()
-                    }
-                }
-
-                EDIT_ALL_OCCURRENCES -> {
-                    eventsHelper.editAllOccurrences(
-                        event = mEvent,
-                        originalStartTS = mOriginalStartTS,
-                        originalEndTS = mOriginalEndTS,
-                        showToasts = true
-                    ) {
+            ensureBackgroundThread {
+                eventsHelper.updateEvent(mEvent, updateAtCalDAV = false, showToasts = true) {
+                    runOnUiThread {
+                        hideKeyboard()
                         finish()
                     }
                 }
@@ -1830,12 +669,14 @@ class EventActivity : SimpleActivity() {
         checkStartEndValidity()
     }
 
-    private fun updateTimeZoneText() {
-        binding.eventTimeZone.text = mEvent.getTimeZoneString()
-    }
-
     private fun checkStartEndValidity() {
-        val textColor = if (mEventStartDateTime.isAfter(mEventEndDateTime)) {
+        val invalid = if (mIsAllDayEvent) {
+            mEventEndDateTime.withTimeAtStartOfDay()
+                .isBefore(mEventStartDateTime.withTimeAtStartOfDay())
+        } else {
+            !mEventEndDateTime.isAfter(mEventStartDateTime)
+        }
+        val textColor = if (invalid) {
             resources.getColor(R.color.red_text)
         } else {
             getProperTextColor()
@@ -1843,29 +684,6 @@ class EventActivity : SimpleActivity() {
 
         binding.eventEndDate.setTextColor(textColor)
         binding.eventEndTime.setTextColor(textColor)
-    }
-
-    private fun showOnMap() {
-        if (binding.eventLocation.value.isEmpty()) {
-            toast(R.string.please_fill_location)
-            return
-        }
-
-        val pattern = Pattern.compile(LAT_LON_PATTERN)
-        val locationValue = binding.eventLocation.value
-        val uri = if (pattern.matcher(locationValue).find()) {
-            val delimiter = if (locationValue.contains(';')) ";" else ","
-            val parts = locationValue.split(delimiter)
-            val latitude = parts.first()
-            val longitude = parts.last()
-            "geo:$latitude,$longitude".toUri()
-        } else {
-            val location = Uri.encode(locationValue)
-            "geo:0,0?q=$location".toUri()
-        }
-
-        val intent = Intent(Intent.ACTION_VIEW, uri)
-        launchActivityIntent(intent)
     }
 
     private fun setupStartDate() {
@@ -1989,7 +807,6 @@ class EventActivity : SimpleActivity() {
 
             mEventStartDateTime = mEventStartDateTime.withDate(year, month + 1, day)
             updateStartDateText()
-            checkRepeatRule()
 
             mEventEndDateTime = mEventStartDateTime.plusSeconds(diff.toInt())
             updateEndTexts()
@@ -2016,407 +833,6 @@ class EventActivity : SimpleActivity() {
             }
         } catch (e: Exception) {
             timeSet(hours + 1, minutes, isStart)
-            return
-        }
-    }
-
-    private fun setupTimeZone() {
-        hideKeyboard()
-        Intent(this, SelectTimeZoneActivity::class.java).apply {
-            putExtra(CURRENT_TIME_ZONE, mEvent.getTimeZoneString())
-            startActivityForResult(this, SELECT_TIME_ZONE_INTENT)
-        }
-    }
-
-    private fun checkRepeatRule() {
-        if (mRepeatInterval.isXWeeklyRepetition()) {
-            val day = mRepeatRule
-            if (
-                day == MONDAY_BIT
-                || day == TUESDAY_BIT
-                || day == WEDNESDAY_BIT
-                || day == THURSDAY_BIT
-                || day == FRIDAY_BIT
-                || day == SATURDAY_BIT
-                || day == SUNDAY_BIT
-            ) {
-                setRepeatRule(1 shl (mEventStartDateTime.dayOfWeek - 1))
-            }
-        } else if (mRepeatInterval.isXMonthlyRepetition() || mRepeatInterval.isXYearlyRepetition()) {
-            if (mRepeatRule == REPEAT_LAST_DAY && !isLastDayOfTheMonth()) {
-                mRepeatRule = REPEAT_SAME_DAY
-            }
-            checkRepetitionRuleText()
-        }
-    }
-
-    private fun fillAvailableContacts() {
-        mAvailableContacts = getEmails()
-
-        val names = getNames()
-        mAvailableContacts.forEach {
-            val contactId = it.contactId
-            val contact = names.firstOrNull { it.contactId == contactId }
-            val name = contact?.name
-            if (name != null) {
-                it.name = name
-            }
-
-            val photoUri = contact?.photoUri
-            if (photoUri != null) {
-                it.photoUri = photoUri
-            }
-        }
-    }
-
-    private fun updateAttendees() {
-        val currentCalendar =
-            calDAVHelper.getCalDAVCalendars("", true).firstOrNull { it.id == mEventCalendarId }
-        mAttendees.forEach {
-            it.isMe = it.email != "" && it.email == currentCalendar?.ownerName
-        }
-
-        mAttendees.sortWith(
-            comparator = compareBy<Attendee> { it.isMe }
-                .thenBy { it.status == Attendees.ATTENDEE_STATUS_ACCEPTED }
-                .thenBy { it.status == Attendees.ATTENDEE_STATUS_DECLINED }
-                .thenBy { it.status == Attendees.ATTENDEE_STATUS_TENTATIVE }
-                .thenBy { it.status }
-        )
-        mAttendees.reverse()
-
-        runOnUiThread {
-            mAttendees.forEach {
-                val attendee = it
-                val deviceContact = mAvailableContacts.firstOrNull {
-                    it.email.isNotEmpty() && it.email == attendee.email && it.photoUri.isNotEmpty()
-                }
-                if (deviceContact != null) {
-                    attendee.photoUri = deviceContact.photoUri
-                }
-                addAttendee(attendee)
-            }
-            addAttendee()
-
-            binding.apply {
-                val imageHeight = eventRepetitionImage.height
-                if (imageHeight > 0) {
-                    eventAttendeesImage.layoutParams.height = imageHeight
-                } else {
-                    eventRepetitionImage.onGlobalLayout {
-                        eventAttendeesImage.layoutParams.height = eventRepetitionImage.height
-                    }
-                }
-            }
-        }
-    }
-
-    private fun addAttendee(attendee: Attendee? = null) {
-        val attendeeHolder =
-            ItemAttendeeBinding.inflate(layoutInflater, binding.eventAttendeesHolder, false)
-        val autoCompleteView = attendeeHolder.eventAttendee
-        val selectedAttendeeDismiss = attendeeHolder.eventContactDismiss
-
-        mAttendeeAutoCompleteViews.add(autoCompleteView)
-        autoCompleteView.onTextChangeListener {
-            if (mWasContactsPermissionChecked) {
-                checkNewAttendeeField()
-            } else {
-                handlePermission(PERMISSION_READ_CONTACTS) {
-                    checkNewAttendeeField()
-                    mWasContactsPermissionChecked = true
-                }
-            }
-        }
-
-        binding.eventAttendeesHolder.addView(attendeeHolder.root)
-
-        val textColor = getProperTextColor()
-        val backgroundColor = getProperBackgroundColor()
-        val primaryColor = getProperPrimaryColor()
-        autoCompleteView.setColors(textColor, primaryColor, backgroundColor)
-        attendeeHolder.eventContactName.setColors(textColor, primaryColor, backgroundColor)
-        attendeeHolder.eventContactMeStatus.setColors(textColor, primaryColor, backgroundColor)
-        selectedAttendeeDismiss.applyColorFilter(textColor)
-
-        selectedAttendeeDismiss.setOnClickListener {
-            attendeeHolder.root.beGone()
-            mSelectedContacts =
-                mSelectedContacts.filter { it.toString() != selectedAttendeeDismiss.tag }
-                    .toMutableList() as ArrayList<Attendee>
-        }
-
-        val adapter = AutoCompleteTextViewAdapter(this, mAvailableContacts)
-        autoCompleteView.setAdapter(adapter)
-        autoCompleteView.imeOptions = EditorInfo.IME_ACTION_NEXT
-        autoCompleteView.setOnItemClickListener { _, _, position, _ ->
-            val currAttendees = (autoCompleteView.adapter as AutoCompleteTextViewAdapter).resultList
-            val selectedAttendee = currAttendees[position]
-            addSelectedAttendee(selectedAttendee, autoCompleteView, attendeeHolder)
-        }
-
-        if (attendee != null) {
-            addSelectedAttendee(attendee, autoCompleteView, attendeeHolder)
-        }
-    }
-
-    private fun addSelectedAttendee(
-        attendee: Attendee,
-        autoCompleteView: MyAutoCompleteTextView,
-        attendeeHolder: ItemAttendeeBinding,
-    ) {
-        mSelectedContacts.add(attendee)
-
-        autoCompleteView.beGone()
-        autoCompleteView.focusSearch(View.FOCUS_DOWN)?.requestFocus()
-
-        attendeeHolder.apply {
-            eventContactAttendee.beVisible()
-
-            val attendeeStatusBackground =
-                resources.getDrawable(R.drawable.attendee_status_circular_background)
-            (attendeeStatusBackground as LayerDrawable).findDrawableByLayerId(
-                R.id.attendee_status_circular_background
-            ).applyColorFilter(getProperBackgroundColor())
-            eventContactStatusImage.apply {
-                background = attendeeStatusBackground
-                setImageDrawable(getAttendeeStatusImage(attendee))
-                beVisibleIf(attendee.showStatusImage())
-            }
-
-            eventContactName.text =
-                if (attendee.isMe) getString(R.string.my_status) else attendee.getPublicName()
-            if (attendee.isMe) {
-                (eventContactName.layoutParams as RelativeLayout.LayoutParams).addRule(
-                    RelativeLayout.START_OF,
-                    eventContactMeStatus.id
-                )
-            }
-
-            val placeholder = SimpleContactsHelper(this@EventActivity)
-                .getContactLetterIcon(eventContactName.value)
-                .toDrawable(resources)
-            eventContactImage.apply {
-                attendee.updateImage(this@EventActivity, this, placeholder)
-                beVisible()
-            }
-
-            eventContactDismiss.apply {
-                tag = attendee.toString()
-                beGoneIf(attendee.isMe)
-            }
-
-            if (attendee.isMe) {
-                updateAttendeeMe(this, attendee)
-            }
-
-            eventContactMeStatus.beVisibleIf(attendee.isMe)
-
-            if (attendee.isMe) {
-                eventContactAttendee.setOnClickListener {
-                    val items = arrayListOf(
-                        RadioItem(Attendees.ATTENDEE_STATUS_ACCEPTED, getString(R.string.going)),
-                        RadioItem(
-                            id = Attendees.ATTENDEE_STATUS_DECLINED,
-                            title = getString(R.string.not_going)
-                        ),
-                        RadioItem(
-                            id = Attendees.ATTENDEE_STATUS_TENTATIVE,
-                            title = getString(R.string.maybe_going)
-                        )
-                    )
-
-                    RadioGroupDialog(this@EventActivity, items, attendee.status) {
-                        attendee.status = it as Int
-                        updateAttendeeMe(this, attendee)
-                    }
-                }
-            }
-        }
-    }
-
-    private fun getAttendeeStatusImage(attendee: Attendee): Drawable {
-        return resources.getDrawable(
-            when (attendee.status) {
-                Attendees.ATTENDEE_STATUS_ACCEPTED -> R.drawable.ic_check_green
-                Attendees.ATTENDEE_STATUS_DECLINED -> R.drawable.ic_cross_red
-                else -> R.drawable.ic_question_yellow
-            }
-        )
-    }
-
-    private fun updateAttendeeMe(holder: ItemAttendeeBinding, attendee: Attendee) {
-        holder.apply {
-            eventContactMeStatus.text = getString(
-                when (attendee.status) {
-                    Attendees.ATTENDEE_STATUS_ACCEPTED -> R.string.going
-                    Attendees.ATTENDEE_STATUS_DECLINED -> R.string.not_going
-                    Attendees.ATTENDEE_STATUS_TENTATIVE -> R.string.maybe_going
-                    else -> R.string.invited
-                }
-            )
-
-            eventContactStatusImage.apply {
-                beVisibleIf(attendee.showStatusImage())
-                setImageDrawable(getAttendeeStatusImage(attendee))
-            }
-
-            mAttendees.firstOrNull { it.isMe }?.status = attendee.status
-        }
-    }
-
-    private fun checkNewAttendeeField() {
-        if (mAttendeeAutoCompleteViews.none { it.isVisible() && it.value.isEmpty() }) {
-            addAttendee()
-        }
-    }
-
-    private fun getAllAttendees(isSavingEvent: Boolean): ArrayList<Attendee> {
-        var attendees = ArrayList<Attendee>()
-        mSelectedContacts.forEach {
-            attendees.add(it)
-        }
-
-        val customEmails = mAttendeeAutoCompleteViews
-            .filter { it.isVisible() }
-            .map { it.value }
-            .filter { it.isNotEmpty() }
-            .toMutableList() as ArrayList<String>
-        customEmails.mapTo(attendees) {
-            Attendee(
-                contactId = 0,
-                name = "",
-                email = it,
-                status = Attendees.ATTENDEE_STATUS_INVITED,
-                photoUri = "",
-                isMe = false,
-                relationship = Attendees.RELATIONSHIP_NONE
-            )
-        }
-        attendees = attendees.distinctBy { it.email }.toMutableList() as ArrayList<Attendee>
-
-        if (mEvent.id == null && isSavingEvent && attendees.isNotEmpty()) {
-            val currentCalendar =
-                calDAVHelper.getCalDAVCalendars("", true).firstOrNull { it.id == mEventCalendarId }
-            val organizerEmail = currentCalendar?.ownerName
-            val organizer = mAvailableContacts.firstOrNull { it.email.equals(organizerEmail, true) }
-            attendees = attendees
-                .filter { !it.email.equals(organizerEmail, true) }
-                .toMutableList() as ArrayList<Attendee>
-            if (organizer != null) {
-                organizer.status = Attendees.ATTENDEE_STATUS_ACCEPTED
-                organizer.relationship = Attendees.RELATIONSHIP_ORGANIZER
-                attendees.add(organizer)
-            } else if (!organizerEmail.isNullOrBlank()) {
-                attendees.add(
-                    Attendee(
-                        contactId = 0,
-                        name = "",
-                        email = organizerEmail,
-                        status = Attendees.ATTENDEE_STATUS_ACCEPTED,
-                        photoUri = "",
-                        isMe = true,
-                        relationship = Attendees.RELATIONSHIP_ORGANIZER
-                    )
-                )
-            }
-        }
-
-        return attendees
-    }
-
-    private fun getNames(): List<Attendee> {
-        val contacts = ArrayList<Attendee>()
-        val uri = Data.CONTENT_URI
-        val projection = arrayOf(
-            Data.CONTACT_ID,
-            StructuredName.PREFIX,
-            StructuredName.GIVEN_NAME,
-            StructuredName.MIDDLE_NAME,
-            StructuredName.FAMILY_NAME,
-            StructuredName.SUFFIX,
-            StructuredName.PHOTO_THUMBNAIL_URI
-        )
-
-        val selection = "${Data.MIMETYPE} = ?"
-        val selectionArgs = arrayOf(StructuredName.CONTENT_ITEM_TYPE)
-
-        queryCursor(uri, projection, selection, selectionArgs) { cursor ->
-            val id = cursor.getIntValue(Data.CONTACT_ID)
-            val prefix = cursor.getStringValue(StructuredName.PREFIX) ?: ""
-            val firstName = cursor.getStringValue(StructuredName.GIVEN_NAME) ?: ""
-            val middleName = cursor.getStringValue(StructuredName.MIDDLE_NAME) ?: ""
-            val surname = cursor.getStringValue(StructuredName.FAMILY_NAME) ?: ""
-            val suffix = cursor.getStringValue(StructuredName.SUFFIX) ?: ""
-            val photoUri = cursor.getStringValue(StructuredName.PHOTO_THUMBNAIL_URI) ?: ""
-
-            val names = arrayListOf(prefix, firstName, middleName, surname, suffix).filter {
-                it.trim().isNotEmpty()
-            }
-            val fullName = TextUtils.join(" ", names).trim()
-            if (fullName.isNotEmpty() || photoUri.isNotEmpty()) {
-                contacts.add(
-                    Attendee(
-                        contactId = id,
-                        name = fullName,
-                        email = "",
-                        status = Attendees.ATTENDEE_STATUS_NONE,
-                        photoUri = photoUri,
-                        isMe = false,
-                        relationship = Attendees.RELATIONSHIP_NONE
-                    )
-                )
-            }
-        }
-        return contacts
-    }
-
-    private fun getEmails(): ArrayList<Attendee> {
-        val contacts = ArrayList<Attendee>()
-        val uri = CommonDataKinds.Email.CONTENT_URI
-        val projection = arrayOf(
-            Data.CONTACT_ID,
-            CommonDataKinds.Email.DATA
-        )
-
-        queryCursor(uri, projection) { cursor ->
-            val id = cursor.getIntValue(Data.CONTACT_ID)
-            val email = cursor.getStringValue(CommonDataKinds.Email.DATA) ?: return@queryCursor
-            contacts.add(
-                Attendee(
-                    contactId = id,
-                    name = "",
-                    email = email,
-                    status = Attendees.ATTENDEE_STATUS_NONE,
-                    photoUri = "",
-                    isMe = false,
-                    relationship = Attendees.RELATIONSHIP_NONE
-                )
-            )
-        }
-
-        return contacts
-    }
-
-    private fun updateIconColors() = binding.apply {
-        eventShowOnMap.applyColorFilter(getProperPrimaryColor())
-        val textColor = getProperTextColor()
-        arrayOf(
-            eventTimeImage,
-            eventTimeZoneImage,
-            eventRepetitionImage,
-            eventReminderImage,
-            eventCalendarImage,
-            eventReminder1Type,
-            eventReminder2Type,
-            eventReminder3Type,
-            eventAttendeesImage,
-            eventStatusImage,
-            eventAccessLevelImage,
-            eventAvailabilityImage,
-            eventColorImage
-        ).forEach {
-            it.applyColorFilter(textColor)
         }
     }
 

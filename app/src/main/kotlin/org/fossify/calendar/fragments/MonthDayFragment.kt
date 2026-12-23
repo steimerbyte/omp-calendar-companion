@@ -1,12 +1,14 @@
 package org.fossify.calendar.fragments
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Resources
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import org.fossify.calendar.activities.EventActivity
 import org.fossify.calendar.activities.MainActivity
 import org.fossify.calendar.activities.SimpleActivity
 import org.fossify.calendar.adapters.EventListAdapter
@@ -14,6 +16,8 @@ import org.fossify.calendar.databinding.FragmentMonthDayBinding
 import org.fossify.calendar.extensions.*
 import org.fossify.calendar.helpers.Config
 import org.fossify.calendar.helpers.DAY_CODE
+import org.fossify.calendar.helpers.EVENT_ID
+import org.fossify.calendar.helpers.EVENT_OCCURRENCE_TS
 import org.fossify.calendar.helpers.Formatter
 import org.fossify.calendar.helpers.Formatter.YEAR_PATTERN
 import org.fossify.calendar.helpers.MonthlyCalendarImpl
@@ -144,7 +148,12 @@ class MonthDayFragment : Fragment(), MonthlyCalendar, RefreshRecyclerViewListene
                 if (currAdapter == null) {
                     EventListAdapter(activity as SimpleActivity, listItems, true, this, binding.monthDayEventsList) {
                         if (it is ListEvent) {
-                            activity?.editEvent(it)
+                            activity?.let { act ->
+                                startActivity(Intent(act, EventActivity::class.java).apply {
+                                    putExtra(EVENT_ID, it.id)
+                                    putExtra(EVENT_OCCURRENCE_TS, it.startTS)
+                                })
+                            }
                         }
                     }.apply {
                         binding.monthDayEventsList.adapter = this

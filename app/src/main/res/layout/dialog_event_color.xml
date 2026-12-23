@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/activity_margin"
+        android:paddingTop="@dimen/small_margin"
+        android:paddingEnd="@dimen/activity_margin"
+        android:paddingBottom="@dimen/small_margin">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/event_color_current_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="@string/current_color"
+            android:textSize="@dimen/day_text_size" />
+
+        <ImageView
+            android:id="@+id/event_color_current"
+            android:layout_width="@dimen/smaller_icon_size"
+            android:layout_height="@dimen/smaller_icon_size"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no" />
+
+    </RelativeLayout>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_height"
+        android:background="@color/divider_grey"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/event_color_choices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/tiny_margin"
+        android:paddingBottom="@dimen/small_margin" />
+
+</LinearLayout>

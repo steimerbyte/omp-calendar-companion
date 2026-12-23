@@ -35,7 +35,6 @@ class EventListAdapter(
     private val displayDescription = activity.config.displayDescription
     private val replaceDescription = activity.config.replaceDescription
     private val dimPastEvents = activity.config.dimPastEvents
-    private val dimCompletedTasks = activity.config.dimCompletedTasks
     private val now = getNowSeconds()
     private var use24HourFormat = activity.config.use24HourFormat
     private var currentItemsHash = listItems.hashCode()
@@ -58,7 +57,6 @@ class EventListAdapter(
 
     override fun actionItemPressed(id: Int) {
         when (id) {
-            R.id.cab_share -> shareEvents()
             R.id.cab_delete -> askConfirmDelete()
         }
     }
@@ -160,11 +158,7 @@ class EventListAdapter(
                     newTextColor = properPrimaryColor
                 }
 
-                val adjustAlpha = if (listEvent.isTask) {
-                    dimCompletedTasks && listEvent.isTaskCompleted
-                } else {
-                    dimPastEvents && listEvent.isPastEvent && !isPrintVersion
-                }
+                val adjustAlpha = dimPastEvents && listEvent.isPastEvent && !isPrintVersion
                 if (adjustAlpha) {
                     newTextColor = newTextColor.adjustAlpha(MEDIUM_ALPHA)
                 }
@@ -175,16 +169,8 @@ class EventListAdapter(
             eventItemTime.setTextColor(newTextColor)
             eventItemTitle.setTextColor(newTextColor)
             eventItemDescription.setTextColor(newTextColor)
-            eventItemTaskImage.applyColorFilter(newTextColor)
-            eventItemTaskImage.beVisibleIf(listEvent.isTask)
 
-            val startMargin = if (listEvent.isTask) {
-                0
-            } else {
-                mediumMargin
-            }
-
-            (eventItemTitle.layoutParams as ConstraintLayout.LayoutParams).marginStart = startMargin
+            (eventItemTitle.layoutParams as ConstraintLayout.LayoutParams).marginStart = mediumMargin
         }
     }
 
@@ -203,26 +189,21 @@ class EventListAdapter(
         }
     }
 
-    private fun shareEvents() = activity.shareEvents(getSelectedEventIds())
-
     private fun getSelectedEventIds() =
         listItems.filter { it is ListEvent && selectedKeys.contains(it.hashCode()) }.map { (it as ListEvent).id }.toMutableList() as ArrayList<Long>
 
     private fun askConfirmDelete() {
         val eventIds = getSelectedEventIds()
-        val eventsToDelete = listItems.filter { selectedKeys.contains((it as? ListEvent)?.hashCode()) } as List<ListEvent>
-        val timestamps = eventsToDelete.mapNotNull { (it as? ListEvent)?.startTS }
+        if (eventIds.isEmpty()) {
+            return
+        }
+        val eventsToDelete = listItems.filter { selectedKeys.contains((it as? ListEvent)?.hashCode()) }
 
-        val hasRepeatableEvent = eventsToDelete.any { it.isRepeatable }
-        DeleteEventDialog(activity, eventIds, hasRepeatableEvent) {
+        DeleteEventDialog(activity, eventIds.size) {
             listItems.removeAll(eventsToDelete)
 
             ensureBackgroundThread {
-                val nonRepeatingEventIDs = eventsToDelete.filter { !it.isRepeatable }.map { it.id }.toMutableList()
-                activity.eventsHelper.deleteEvents(nonRepeatingEventIDs, true)
-
-                val repeatingEventIDs = eventsToDelete.filter { it.isRepeatable }.map { it.id }
-                activity.handleEventDeleting(repeatingEventIDs, timestamps, it)
+                activity.eventsHelper.deleteEvents(eventIds, true)
                 activity.runOnUiThread {
                     listener?.refreshItems()
                     finishActMode()

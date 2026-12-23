@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import org.fossify.calendar.R
+import org.fossify.calendar.activities.EventActivity
 import org.fossify.calendar.activities.MainActivity
 import org.fossify.calendar.activities.SimpleActivity
 import org.fossify.calendar.adapters.DayEventsAdapter
@@ -125,12 +126,10 @@ class DayFragment : Fragment() {
     }
 
     private fun editEvent(event: Event) {
-        Intent(context, getActivityToOpen(event.isTask())).apply {
+        startActivity(Intent(requireContext(), EventActivity::class.java).apply {
             putExtra(EVENT_ID, event.id)
             putExtra(EVENT_OCCURRENCE_TS, event.startTS)
-            putExtra(IS_TASK_COMPLETED, event.isTaskCompleted())
-            startActivity(this)
-        }
+        })
     }
 
     fun printCurrentView() {
