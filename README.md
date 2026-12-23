@@ -1,5 +1,7 @@
 # OMP Kalender (omp-web Companion)
 
+Repository: <https://github.com/steimerbyte/omp-calendar-companion>
+
 Basiert auf **Fossify Calendar** (GPL-3.0, [FossifyOrg/Calendar](https://github.com/FossifyOrg/Calendar)) – angepasst für **omp-web**.
 
 Dieses Repository ist ein Fork: Der Quellcode steht vollständig hier im Repo und unterliegt weiterhin der **GPL-3.0** (siehe [`LICENSE`](LICENSE)). Die Copyright- und Lizenzheader der Fossify-Quellen bleiben unverändert.
@@ -17,31 +19,28 @@ Der OMP Kalender ist der Android-Begleiter für den Kalender von omp-web. omp-we
 
 ## Voraussetzungen
 
-- JDK 21 (z. B. `/pfad/zu/.local/opt/jdk-21`)
-- Android SDK mit Plattform 36 (`platforms/android-36`, Build-Tools 35/36)
+- JDK 21 (z. B. `JAVA_HOME=/pfad/zu/jdk-21`)
+- Android SDK mit Plattform 36 (`platforms/android-36`, Build-Tools 35/36); `ANDROID_HOME` bzw. `ANDROID_SDK_ROOT` muss auf das SDK zeigen
 
 ## Build
 
-Alle Gradle-Läufe nutzen höchstens 2 Jobs/Threads und den globalen Build-Lock:
+Alle Gradle-Läufe nutzen höchstens 2 Jobs/Threads und den globalen Build-Lock. Die Umgebungsvariablen für JDK und Android SDK vorher setzen (die Pfade unten sind Beispiele):
 
 ```bash
-flock -w 1800 /tmp/omp-global-build.lock -c 'cd /pfad/zu/workspace/omp-calendar-companion && \
-  JAVA_HOME=/pfad/zu/.local/opt/jdk-21 \
-  ANDROID_HOME=/pfad/zu/.local/share/android-sdk \
-  ANDROID_SDK_ROOT=/pfad/zu/.local/share/android-sdk \
-  ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 \
-    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:assembleFossDebug'
+export JAVA_HOME=/pfad/zu/jdk-21
+export ANDROID_HOME=/pfad/zu/android-sdk
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+
+cd <repo>
+flock -w 1800 /tmp/omp-global-build.lock -c \
+  './gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:assembleFossDebug'
 ```
 
 Unit-Tests:
 
 ```bash
-flock -w 1800 /tmp/omp-global-build.lock -c 'cd /pfad/zu/workspace/omp-calendar-companion && \
-  JAVA_HOME=/pfad/zu/.local/opt/jdk-21 \
-  ANDROID_HOME=/pfad/zu/.local/share/android-sdk \
-  ANDROID_SDK_ROOT=/pfad/zu/.local/share/android-sdk \
-  ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 \
-    -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:testFossDebugUnitTest'
+flock -w 1800 /tmp/omp-global-build.lock -c \
+  './gradlew --no-daemon --max-workers=2 -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" :app:testFossDebugUnitTest'
 ```
 
 - `applicationId`: `com.steimerbyte.ompcalendar` (Debug-Suffix `.debug`)
@@ -61,7 +60,7 @@ flock -w 1800 /tmp/omp-global-build.lock -c 'cd /pfad/zu/workspace/omp-calendar-
 
 ## Synchronisation
 
-- Kein SSE-Stream: Der Kalender wird beim Zurückkehren in die App (onResume), beim manuellen Aktualisieren und nach Änderungen über die omp-web-API synchronisiert. Es gibt keine Offline-Bearbeitung und keine Hintergrund-Synchronisation.
+- Kein SSE-Stream: Der Kalender wird beim Zurückkehren in die App (onResume, gedrosselt auf höchstens einmal alle 30 Sekunden), beim manuellen Aktualisieren und nach Änderungen über die omp-web-API synchronisiert. Es gibt keine Offline-Bearbeitung und keine Hintergrund-Synchronisation.
 - `EventsHelper.syncFromServer()` lädt `GET /api/calendar`, aktualisiert den Room-Cache (Upsert über `remote_id`, lokale IDs bleiben erhalten) und entfernt Einträge, die auf dem Server nicht mehr existieren oder keine `remote_id` haben.
 - Es gibt genau einen lokalen Kalender (`LOCAL_CALENDAR_ID = 1`), der in der Konfiguration sichtbar geschaltet wird.
 

@@ -88,6 +88,10 @@ import org.fossify.commons.views.MyRecyclerView
 import org.joda.time.DateTime
 
 class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
+    private companion object {
+        const val SYNC_THROTTLE_MS = 30_000L
+    }
+
     override var isSearchBarEnabled = true
 
     private var mLatestSearchQuery = ""
@@ -186,8 +190,9 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
         refreshViewPager()
 
-        if (lastAutoSyncTS == 0L) {
-            lastAutoSyncTS = System.currentTimeMillis()
+        val now = System.currentTimeMillis()
+        if (now - lastAutoSyncTS > SYNC_THROTTLE_MS) {
+            lastAutoSyncTS = now
             syncFromServer(false)
         }
     }
