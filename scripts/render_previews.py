@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt die statischen SVG-Design-Previews für „OMP Kalender“ (omp-web-Companion).
 
-Die App ist ein Fork von Fossify Calendar (FossifyOrg/Calendar, GPL-3.0). Optik, Farben,
-Icons und App-Icon sind an das Original angelehnt; Inhalte sind ausschließlich echte
-omp-web-Termine (keine Feiertage, Geburtstage, Aufgaben, Erinnerungen oder Teilnehmer).
+Eigenständige OMP-Marke: Indigo/Apricot-Palette und eigenes Kalender-App-Icon
+(siehe docs/brand.md). Inhalte sind ausschließlich echte omp-web-Termine (keine
+Feiertage, Geburtstage, Aufgaben, Erinnerungen oder Teilnehmer).
 Reines Python-3-stdlib-Skript, deterministisch und idempotent.
 
 Aufruf:  python3 scripts/render_previews.py
@@ -19,20 +19,21 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "previews"
 
 # ---------------------------------------------------------------------------
-# Farben: Fossify-Calendar-Look (helles dynamisches Grün-Theme der offiziellen
-# Screenshots; Launcher-Icon #106D20). Event-Farben = die 5 omp-web-Presets.
+# Farben: OMP-Kalender-Marke (Indigo + Apricot; siehe docs/brand.md).
+# Event-Farben = die 5 omp-web-Presets (Inhaltsfarben, keine Markenfarben).
 # ---------------------------------------------------------------------------
-PRIMARY = "#00A572"            # FAB, Heute-Kreis, Akzente
-PRIMARY_CONTAINER = "#BCE7D8"  # Suchleiste, Editor-Top-Bar (primary @ ~25 % auf Weiß)
+PRIMARY = "#3D42D9"            # FAB, Heute-Kreis, Akzente
+PRIMARY_CONTAINER = "#E4E5FF"  # Suchleiste, Editor-Top-Bar, Uhrzifferblatt
+PRIMARY_SOFT = "#C9CCFF"       # gewähltes Stundenfeld
 ON_PRIMARY = "#FFFFFF"
-ON_CONTAINER = "#13231D"
+ON_CONTAINER = "#151633"       # OMP Ink
 BACKGROUND = "#FFFFFF"
-TEXT = "#2D2D2D"               # Fossify theme_light_text_color
-TEXT_SECONDARY = "#757575"
-TEXT_MUTED = "#9E9E9E"
-DIVIDER = "#D5D5D5"            # divider_grey (#55808080) auf Weiß
-HAIRLINE = "#E3E3E3"
-CARD_STROKE = "#D2D2D2"
+TEXT = "#151633"               # OMP Ink
+TEXT_SECONDARY = "#5E6086"
+TEXT_MUTED = "#8385AA"
+DIVIDER = "#D5D7EC"
+HAIRLINE = "#E7E8F5"
+CARD_STROKE = "#DCDDF0"
 INPUT_LINE = PRIMARY
 EVENT_ACCENT = "#1A73E8"
 EVENT_SUCCESS = "#188038"
@@ -40,32 +41,36 @@ EVENT_WARNING = "#E37400"
 EVENT_DANGER = "#D93025"
 EVENT_VIOLET = "#9334E6"
 SCRIM = "0.32"
-DIALOG_BG = "#DEF7E6"  # Material-You-Dialogfläche (system_accent2_50, Fossify-Screenshot)
+DIALOG_BG = "#ECEEFF"          # helle Indigo-getönte Dialogfläche
+ON_CONTAINER_MUTED = "#4E5178"
 
-# App-Icon (Fossify Calendar Launcher): Hintergrund #106D20, Glyph aus
-# app/src/main/res/drawable/ic_launcher_foreground.xml (GPL-3.0).
-ICON_BG = "#106D20"
-LAUNCHER_GLYPH_PATH = (
-    "M181.8 362q-8.74 0-14.97-6.23-6.23-6.22-6.23-14.97V192.4q0-8.74 6.23-14.97 "
-    "6.22-6.23 14.97-6.23h10.6v-10.6q0-4.51 3.05-7.55Q198.49 150 203 150t7.55 3.05q"
-    "3.05 3.05 3.05 7.55v10.6h84.8v-10.6q0-4.51 3.05-7.55Q304.49 150 309 150t7.55 3.05q"
-    "3.05 3.05 3.05 7.55v10.6h10.6q8.74 0 14.97 6.23 6.23 6.22 6.23 14.97v148.4q0 8.74"
-    "-6.23 14.97-6.22 6.23-14.97 6.23zm0-21.2h148.4v-106H181.8zm74.2-63.6q-4.51 0-7.55"
-    "-3.05-3.05-3.04-3.05-7.55t3.05-7.55Q251.49 256 256 256t7.55 3.05q3.05 3.05 3.05 7.55"
-    " 0 4.51-3.05 7.55-3.04 3.05-7.55 3.05zm-42.4 0q-4.51 0-7.55-3.05-3.05-3.04-3.05-7.55t"
-    "3.05-7.55q3.05-3.05 7.55-3.05 4.51 0 7.55 3.05 3.05 3.05 3.05 7.55 0 4.51-3.05 7.55"
-    "-3.05 3.05-7.55 3.05zm84.8 0q-4.51 0-7.55-3.05-3.05-3.04-3.05-7.55t3.05-7.55q3.04-3.05"
-    " 7.55-3.05t7.55 3.05q3.05 3.05 3.05 7.55 0 4.51-3.05 7.55-3.05 3.05-7.55 3.05zM256 "
-    "319.6q-4.51 0-7.55-3.05-3.05-3.04-3.05-7.55t3.05-7.55q3.04-3.05 7.55-3.05t7.55 3.05q"
-    "3.05 3.05 3.05 7.55 0 4.51-3.05 7.55-3.04 3.05-7.55 3.05zm-42.4 0q-4.51 0-7.55-3.05"
-    "Q203 313.51 203 309t3.05-7.55q3.05-3.05 7.55-3.05 4.51 0 7.55 3.05 3.05 3.05 3.05 7.55"
-    " 0 4.51-3.05 7.55-3.05 3.05-7.55 3.05zm84.8 0q-4.51 0-7.55-3.05-3.05-3.04-3.05-7.55t"
-    "3.05-7.55q3.05-3.05 7.55-3.05 4.51 0 7.55 3.05Q309 304.49 309 309t-3.05 7.55q-3.05 "
-    "3.05-7.55 3.05z"
+# App-Icon: eigenständiges OMP-Kalenderblatt (Indigo-Verlauf, Papierblatt mit
+# gefalteter Ecke, Apricot-Kopfzeile, 2x2-Tagfelder; docs/brand/omp-calendar-logo.svg).
+ICON_GRADIENT_STOPS = (("0", "#4A50EA"), ("0.55", "#3438C4"), ("1", "#1B1D5E"))
+LAUNCHER_PATHS = (
+    ("#F7F7FF", "M39 28H69Q78 28 78 37V70L68 80H39Q30 80 30 71V37Q30 28 39 28Z"),
+    ("#FF9E55", "M39 28H69Q78 28 78 37V42H30V37Q30 28 39 28Z"),
+    ("#A9ADFF", "M68 80V70H78Z"),
+    (
+        "#FF9E55",
+        "M41.5 47H46.5Q49.5 47 49.5 50V55Q49.5 58 46.5 58H41.5Q38.5 58 38.5 55V50Q38.5 47 41.5 47Z",
+    ),
+    (
+        "#3D42D9",
+        "M57.5 47H62.5Q65.5 47 65.5 50V55Q65.5 58 62.5 58H57.5Q54.5 58 54.5 55V50Q54.5 47 57.5 47Z",
+    ),
+    (
+        "#3D42D9",
+        "M41.5 62H46.5Q49.5 62 49.5 65V70Q49.5 73 46.5 73H41.5Q38.5 73 38.5 70V65Q38.5 62 41.5 62Z",
+    ),
+    (
+        "#3D42D9",
+        "M57.5 62H62.5Q65.5 62 65.5 65V70Q65.5 73 62.5 73H57.5Q54.5 73 54.5 70V65Q54.5 62 57.5 62Z",
+    ),
 )
 
 # ---------------------------------------------------------------------------
-# Material-Icons (Fossify/Commons nutzt ebenfalls Material-Icons, 24dp)
+# Material-Icons (24dp)
 # ---------------------------------------------------------------------------
 ICONS = {
     "search": "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
@@ -206,6 +211,14 @@ def icon(name, cx, cy, size=24, fill=TEXT):
     )
 
 
+def launcher_icon(x, y, size, rx):
+    scale = size / 72.0
+    glyph = "".join(f'<path d="{d}" fill="{fill}"/>' for fill, d in LAUNCHER_PATHS)
+    return rect(x, y, size, size, "url(#ompIconBg)", rx) + (
+        f'<g transform="translate({n(x)} {n(y)}) scale({n(scale)}) translate(-18 -18)">{glyph}</g>'
+    )
+
+
 def text(x, y, s, size=14, fill=TEXT, weight=400, anchor="start", opacity=None, letter_spacing=None):
     attrs = f'x="{n(x)}" y="{n(y)}" font-size="{n(size)}" font-weight="{weight}" fill="{fill}"'
     if anchor != "start":
@@ -238,11 +251,11 @@ def status_bar(fg=TEXT):
 
 def search_pill():
     out = [rect(16, 30, 380, 44, PRIMARY_CONTAINER, 22)]
-    out.append(icon("search", 40, 52, 24, "#2B2B2B"))
-    out.append(text(62, 58.2, "Suchen", 17, "#54605B", 400))
-    out.append(icon("grid_view", 290, 52, 24, "#2B2B2B"))
-    out.append(icon("filter_list", 332, 52, 24, "#2B2B2B"))
-    out.append(icon("more_vert", 374, 52, 24, "#2B2B2B"))
+    out.append(icon("search", 40, 52, 24, ON_CONTAINER))
+    out.append(text(62, 58.2, "Suchen", 17, TEXT_SECONDARY, 400))
+    out.append(icon("grid_view", 290, 52, 24, ON_CONTAINER))
+    out.append(icon("filter_list", 332, 52, 24, ON_CONTAINER))
+    out.append(icon("more_vert", 374, 52, 24, ON_CONTAINER))
     return "".join(out)
 
 
@@ -253,7 +266,7 @@ def fab(x=340, y=795):
 
 
 def quick_filter_bar():
-    """Fossify-Schnellfilter unten: ein omp-web-Kalender, aktive Linie 6dp."""
+    """Schnellfilter unten: ein omp-web-Kalender, aktive Linie 6dp."""
     out = [rect(0, 867, 412, 48, BACKGROUND)]
     out.append(text(206, 896, "Kalender", 14, TEXT, 500, "middle"))
     out.append(rect(0, 909, 412, 6, PRIMARY))
@@ -290,7 +303,7 @@ def december_cells():
 
 
 # ---------------------------------------------------------------------------
-# 1) Monatsansicht (Fossify MonthView: Tageszahlen, Heute-Kreis, solide Chips)
+# 1) Monatsansicht (MonthView: Tageszahlen, Heute-Kreis, solide Chips)
 # ---------------------------------------------------------------------------
 def scene_month_body(include_fab=True):
     out = chrome_top()
@@ -331,7 +344,7 @@ def scene_month_body(include_fab=True):
                 )
             )
         if in_month and day in MONTH_EVENTS:
-            # Kompakte solide Fossify-Chips (13dp hoch, 14dp Zeilenraster, 12sp)
+            # Kompakte solide Event-Chips (13dp hoch, 14dp Zeilenraster, 12sp)
             max_w = col_w - 4.0
             for k, (title, color) in enumerate(MONTH_EVENTS[day]):
                 chip_y = top + 25.0 + k * 14.0
@@ -353,7 +366,7 @@ def scene_month():
 
 
 # ---------------------------------------------------------------------------
-# 2) Wochenansicht (Fossify WeekFragment: Stundenraster, solide Event-Blöcke)
+# 2) Wochenansicht (WeekFragment: Stundenraster, solide Event-Blöcke)
 # ---------------------------------------------------------------------------
 WEEK_AXIS_W = 44.0
 WEEK_GRID_TOP = 168.0
@@ -408,7 +421,7 @@ def scene_week():
         out.append(line(x, 168, x, WEEK_GRID_BOTTOM, DIVIDER, 1))
     out.append(line(0, WEEK_GRID_BOTTOM, 412, WEEK_GRID_BOTTOM, DIVIDER, 1))
 
-    # Termine als solide Blöcke (Fossify WeekEventMarker), Text weiß
+    # Termine als solide Blöcke (WeekEventMarker), Text weiß
     events = [
         (2, 10.0, 11.0, "Design review", EVENT_ACCENT),
         (2, 14.0, 15.0, "Weekly sync", EVENT_WARNING),
@@ -425,7 +438,7 @@ def scene_week():
         for k, ln in enumerate(wrap_lines(title, w - 3.0, 9.5, 500, max_lines=3)):
             out.append(text(x + 2.0, y + 12.5 + k * 12.5, ln, 9.5, ON_PRIMARY, 500))
 
-    # Jetzt-Linie (Fossify CurrentTimeIndicatorView: dunkel, 10dp-Punkt) bei 09:41
+    # Jetzt-Linie (CurrentTimeIndicatorView: dunkel, 10dp-Punkt) bei 09:41
     now_y = week_hour_y(9 + 41.0 / 60.0)
     today_left = WEEK_AXIS_W + 2 * cw
     today_right = WEEK_AXIS_W + 3 * cw
@@ -433,7 +446,7 @@ def scene_week():
     out.append(line(dot_x, now_y, today_right - 1.5, now_y, TEXT, 1.5))
     out.append(circle(dot_x, now_y, 4.5, TEXT))
 
-    # Fossify-Tagesanzahl-Slider („7 Tage“) über der Schnellfilter-Leiste
+    # Tagesanzahl-Slider („7 Tage“) über der Schnellfilter-Leiste
     out.append(rect(0, WEEK_GRID_BOTTOM, 412, 867 - WEEK_GRID_BOTTOM, BACKGROUND))
     track_y = 845.0
     out.append(line(16, track_y, 316, track_y, DIVIDER, 2.5))
@@ -446,7 +459,7 @@ def scene_week():
 
 
 # ---------------------------------------------------------------------------
-# Gemeinsame Termin-Karte (Fossify EventListItem: 16dp-Radius, linker Farbbalken)
+# Gemeinsame Termin-Karte (EventListItem: 16dp-Radius, linker Farbbalken)
 # ---------------------------------------------------------------------------
 def event_card(x, y, w, h, title, time, desc, color):
     out = [rect(x, y, w, h, BACKGROUND, 16, f'stroke="{CARD_STROKE}" stroke-width="1"')]
@@ -456,14 +469,14 @@ def event_card(x, y, w, h, title, time, desc, color):
     )
     max_w = w - 56.0
     out.append(text(x + 40, y + 25, ellipsize(title, max_w, 17, 400), 17, TEXT))
-    out.append(text(x + 40, y + 46, time, 14, "#6B6B6B"))
+    out.append(text(x + 40, y + 46, time, 14, TEXT_SECONDARY))
     if desc:
-        out.append(text(x + 40, y + 65, ellipsize(desc, max_w, 14, 400), 14, "#6B6B6B"))
+        out.append(text(x + 40, y + 65, ellipsize(desc, max_w, 14, 400), 14, TEXT_SECONDARY))
     return "".join(out)
 
 
 # ---------------------------------------------------------------------------
-# 3) Tagesansicht (Fossify DayFragment: Top-Navigation + Terminliste)
+# 3) Tagesansicht (DayFragment: Top-Navigation + Terminliste)
 # ---------------------------------------------------------------------------
 def scene_day():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
@@ -487,7 +500,7 @@ def scene_day():
 
 
 # ---------------------------------------------------------------------------
-# 4) Ereignisliste/Agenda (Fossify EventListFragment: Monats- und Tagesköpfe)
+# 4) Ereignisliste/Agenda (EventListFragment: Monats- und Tagesköpfe)
 # ---------------------------------------------------------------------------
 def scene_agenda():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
@@ -524,7 +537,7 @@ def scene_agenda():
 
 
 # ---------------------------------------------------------------------------
-# 4b) Ansicht wechseln (Fossify RadioGroupDialog über dem Overflow-Menü; ohne Titel)
+# 4b) Ansicht wechseln (RadioGroupDialog über dem Overflow-Menü; ohne Titel)
 # ---------------------------------------------------------------------------
 def scene_view_switch():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
@@ -556,18 +569,18 @@ def scene_view_switch():
 
 
 # ---------------------------------------------------------------------------
-# 5) Termin-Editor (Fossify EventActivity-Stil; nur omp-web-Felder)
+# 5) Termin-Editor (EventActivity-Stil; nur omp-web-Felder)
 # ---------------------------------------------------------------------------
 def editor_body():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
-    # Mintfarbene Status-/Toolbar-Zone wie im Fossify-Editor
+    # Toolbar-Zone im Primary-Container (helle Markenfarbe)
     out.append(rect(0, 0, 412, 80, PRIMARY_CONTAINER))
     out.append(status_bar(ON_CONTAINER))
     out.append(icon("arrow_back", 28, 52, 24, ON_CONTAINER))
     out.append(text(56, 59, "Termin bearbeiten", 20, ON_CONTAINER, 500))
     out.append(icon("check", 382, 52, 24, ON_CONTAINER))
 
-    # Titel (unterstrichenes Fossify-Eingabefeld)
+    # Titel (unterstrichenes Eingabefeld)
     out.append(text(16, 124, "Design review", 17, TEXT))
     out.append(line(16, 136, 396, 136, INPUT_LINE, 1.5))
 
@@ -584,12 +597,12 @@ def editor_body():
 
     out.append(line(0, 290, 412, 290, HAIRLINE, 1))
 
-    # Ganztägig (Checkbox wie in Fossify, aus)
+    # Ganztägig (Checkbox, aus)
     out.append(icon("schedule", 28, 326, 24, TEXT))
     out.append(text(56, 332.5, "Ganztägig", 17, TEXT))
-    out.append(rect(366, 315, 22, 22, "#FFFFFF", 2, 'stroke="#757575" stroke-width="2"'))
+    out.append(rect(366, 315, 22, 22, "#FFFFFF", 2, f'stroke="{TEXT_SECONDARY}" stroke-width="2"'))
 
-    # Beginn / Ende (Fossify: Datum links, Uhrzeit rechts, 24h)
+    # Beginn / Ende (Datum links, Uhrzeit rechts, 24h)
     out.append(text(56, 374, "Beginn", 12, TEXT_SECONDARY))
     out.append(text(56, 400, "09.12.2026", 17, TEXT))
     out.append(text(396, 400, "10:00", 17, TEXT, 400, "end"))
@@ -634,7 +647,7 @@ def scene_event_editor():
 
 
 # ---------------------------------------------------------------------------
-# 6) Löschbestätigung (Fossify-AlertDialog über abgedimmtem Editor)
+# 6) Löschbestätigung (AlertDialog über abgedimmtem Editor)
 # ---------------------------------------------------------------------------
 def scene_delete_confirm():
     out = editor_body()
@@ -650,7 +663,7 @@ def scene_delete_confirm():
     out.append(rect(x, y0, w, h, DIALOG_BG, 28, 'filter="url(#dialogShadow)"'))
     out.append(text(x + pad, y0 + 46, ellipsize(title, w - 2 * pad, 20, 500), 20, TEXT, 500))
     for i, ln in enumerate(body_lines):
-        out.append(text(x + pad, y0 + 75 + i * 20, ln, 14, "#555555"))
+        out.append(text(x + pad, y0 + 75 + i * 20, ln, 14, TEXT_SECONDARY))
     btn_top = y0 + 75 + (len(body_lines) - 1) * 20 + 20
     cy = btn_top + 24
     x_right = x + w - 14
@@ -661,7 +674,7 @@ def scene_delete_confirm():
 
 
 # ---------------------------------------------------------------------------
-# 7) Datums-Picker (Android-Plattform-DatePickerDialog mit Fossify-Grün)
+# 7) Datums-Picker (Android-Plattform-DatePickerDialog im OMP-Look)
 # ---------------------------------------------------------------------------
 def scene_date_picker():
     out = editor_body()
@@ -714,10 +727,10 @@ def scene_time_picker():
 
     # Stunden-/Minutenfelder + Toggle
     fy = dy + 52.0
-    out.append(rect(118, fy, 72, 64, "#A3E1CA", 8))
+    out.append(rect(118, fy, 72, 64, PRIMARY_SOFT, 8))
     out.append(text(154, fy + 46, "10", 40, ON_CONTAINER, 400, "middle"))
     out.append(text(206, fy + 45, ":", 40, TEXT, 400, "middle"))
-    out.append(rect(222, fy, 72, 64, "#EFFAF3", 8))
+    out.append(rect(222, fy, 72, 64, "#F7F8FF", 8))
     out.append(text(258, fy + 46, "00", 40, TEXT, 400, "middle"))
     out.append(text(154, dy + 136, "Stunde", 12, PRIMARY, 500, "middle"))
     out.append(text(258, dy + 136, "Minute", 12, TEXT_SECONDARY, 500, "middle"))
@@ -726,7 +739,7 @@ def scene_time_picker():
     # 2:1-Zifferblatt
 
     cy = dy + 322.0
-    out.append(circle(cx, cy, 108, "#CFEFDF"))
+    out.append(circle(cx, cy, 108, PRIMARY_CONTAINER))
     sel_angle = math.radians(300.0)
     sel_x = cx + 86.0 * math.sin(sel_angle)
     sel_y = cy - 86.0 * math.cos(sel_angle)
@@ -751,7 +764,7 @@ def scene_time_picker():
         py = cy - 49.0 * math.cos(a)
         out.append(
             f'<text x="{n(px)}" y="{n(py + 4.3)}" font-size="12" font-weight="500" fill="{TEXT}" '
-            f'text-anchor="middle" paint-order="stroke" stroke="#CFEFDF" stroke-width="3">'
+            f'text-anchor="middle" paint-order="stroke" stroke="{PRIMARY_CONTAINER}" stroke-width="3">'
             f"{label}</text>"
         )
 
@@ -764,24 +777,17 @@ def scene_time_picker():
 
 
 # ---------------------------------------------------------------------------
-# 9) Anmeldung / Einrichtung für omp-web (Fossify-Stil, App-Icon)
+# 9) Anmeldung / Einrichtung für omp-web (OMP-Stil, App-Icon)
 # ---------------------------------------------------------------------------
 def scene_login():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
     out.append(rect(0, 0, 412, 260, PRIMARY_CONTAINER))
     out.append(status_bar(ON_CONTAINER))
 
-    # Fossify-Launcher-Icon: grüne Fläche + weißes Kalender-Glyph
-    out.append(rect(162, 74, 88, 88, ICON_BG, 22))
-    scale = 0.23
-    tx = 206 - 256 * scale
-    ty = 118 - 256 * scale
-    out.append(
-        f'<path d="{LAUNCHER_GLYPH_PATH}" fill="#FFFFFF" '
-        f'transform="translate({n(tx)} {n(ty)}) scale({scale})"/>'
-    )
+    # OMP-Launcher-Icon: Indigo-Kachel + Kalenderblatt (docs/brand/omp-calendar-logo.svg)
+    out.append(launcher_icon(162, 74, 88, 22))
     out.append(text(206, 204, "OMP Kalender", 26, ON_CONTAINER, 500, "middle"))
-    out.append(text(206, 228, "Companion für omp-web", 14, "#1F4A3C", 400, "middle"))
+    out.append(text(206, 228, "Companion für omp-web", 14, ON_CONTAINER_MUTED, 400, "middle"))
 
     out.append(text(24, 366, "Mit omp-web anmelden", 18, TEXT, 500))
 
@@ -795,7 +801,7 @@ def scene_login():
 
     out.append(text(24, 570, "Passwort", 12, TEXT_SECONDARY))
     out.append(text(24, 598, "••••••••", 17, TEXT, 400, "start", letter_spacing=1.5))
-    out.append(icon("visibility", 370, 592, 24, "#6B6B6B"))
+    out.append(icon("visibility", 370, 592, 24, TEXT_SECONDARY))
     out.append(line(24, 610, 348, 610, INPUT_LINE, 1.5))
 
     out.append(rect(24, 644, 364, 50, PRIMARY, 25))
@@ -814,7 +820,7 @@ def scene_login():
 
 
 # ---------------------------------------------------------------------------
-# 10) ICS-Import (Server-Vorschau als Fossify-AlertDialog)
+# 10) ICS-Import (Server-Vorschau als AlertDialog)
 # ---------------------------------------------------------------------------
 def scene_ics_import():
     out = [rect(0, 0, 412, 915, BACKGROUND)]
@@ -886,6 +892,9 @@ def scene_ics_import():
 # ---------------------------------------------------------------------------
 DEFS = (
     "<defs>"
+    '<linearGradient id="ompIconBg" x1="0" y1="0" x2="1" y2="1">'
+    + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in ICON_GRADIENT_STOPS)
+    + "</linearGradient>"
     '<filter id="fabShadow" x="-40%" y="-40%" width="180%" height="180%">'
     '<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>'
     '<feOffset in="b" dx="0" dy="2" result="o"/>'
@@ -928,13 +937,11 @@ SCENES = [
 INDEX_MD = """# Design-Previews – OMP Kalender
 
 Statische SVG-Vorschaubilder (412 × 915) für die Android-Companion-App **OMP Kalender**
-für omp-web. Die App ist ein Fork von **Fossify Calendar** (`FossifyOrg/Calendar`,
-GPL-3.0) – **UI basiert auf Fossify Calendar, GPL-3.0**. Aufbau, Theme, Icons,
-Termin-Darstellung und App-Icon folgen dem Fossify-Calendar-Original (helles
-Grün-Theme der offiziellen Screenshots, Launcher-Icon `#106D20`, Dialoge in der
-Material-You-Fläche `#DEF7E6`). Inhalte sind ausschließlich echte omp-web-Termine –
-keine Feiertage, Geburtstage, Aufgaben, Erinnerungen, Teilnehmer, Zeitzonen oder
-Kalenderauswahl.
+für omp-web. Die Previews zeigen die eigenständige OMP-Marke mit Indigo/Apricot-Palette
+(Primary `#3D42D9`, Primary Dark `#23267A`, Primary Light `#A9ADFF`, Akzent `#FF9E55`,
+Ink `#151633`) und dem neuen Kalender-App-Icon (siehe [`docs/brand.md`](../brand.md)).
+Inhalte sind ausschließlich echte omp-web-Termine – keine Feiertage, Geburtstage,
+Aufgaben, Erinnerungen, Teilnehmer, Zeitzonen oder Kalenderauswahl.
 
 Datumsbasis aller Szenen: **heute = Mittwoch, 9. Dezember 2026, KW 50**.
 Woche beginnt Montag, 24h-Zeit, Datum `DD.MM.YYYY`, ICS-Import über
@@ -942,17 +949,17 @@ Woche beginnt Montag, 24h-Zeit, Datum `DD.MM.YYYY`, ICS-Import über
 
 | Datei | Szene | Was gezeigt wird |
 |---|---|---|
-| [month.svg](month.svg) | Monatsansicht | Fossify-Monatsraster Mo–So (Dezember 2026) mit Tageszahlen, Heute-Kreis am 9.12., soliden Event-Chips (max. 3 pro Tag) für alle Termine inkl. 24. und 31.12., Suchleiste, Monatsnavigation, FAB und Schnellfilter-Leiste. |
-| [week.svg](week.svg) | Wochenansicht | KW 50 mit 7 Tagesspalten, Stundenraster 07:00–17:xx (scrollbar, 60dp/Stunde) und Ganztägig-Zeile „Wartungsfenster“ (7.12.); Termine als solide Event-Blöcke (Mi drei, Do „Abstimmung Kalender“, Fr „Release v0.32“; „Weihnachtsfeier“ um 19:00 liegt unterhalb des sichtbaren Ausschnitts), Jetzt-Linie bei 09:41 in der Mittwochsspalte, Tagesanzahl-Slider „7 Tage“ (kein FAB, wie in Fossify). |
-| [day.svg](day.svg) | Tagesansicht | Fossify-Tagesansicht mit Top-Navigation „Mittwoch, 9. Dezember“ und Termin-Karten (Farbbalken links, Titel, Zeit, Ort) für 10:00, 14:00 und 16:00 Uhr. |
-| [agenda.svg](agenda.svg) | Ereignisliste (Agenda) | KW 50 als Fossify-Eventliste: Monatskopf „DEZEMBER“, Tagesgruppen (7., 9. mit grünem Heute-Kopf, 10., 11., 12. Dezember), Karten mit Zeit und Ort; tagesfreie Tage fehlen. |
-| [view-switch.svg](view-switch.svg) | Ansicht wechseln | Fossify-`RadioGroupDialog` über der Monatsansicht (ohne Titel): Tagesansicht, Wochenansicht, Monatsansicht (aktiv), Monats- und Tagesansicht, Jahresansicht, Einfache Terminliste – die Fossify-Art, Ansichten ohne Bottom-Navigation zu wechseln. |
-| [event-editor.svg](event-editor.svg) | Termin bearbeiten | Fossify-Editor mit Mint-Top-Bar (Zurück, Titel, Häkchen = Speichern) und ausschließlich omp-web-Feldern: Titel, Ort, Notiz, Ganztägig, Beginn/Ende (Datum + Uhrzeit), 5 Farb-Presets + Benutzerdefiniert mit Hex-Feld (`#rgb`/`#rrggbb`), Hinweis und „Termin löschen“. |
-| [delete-confirm.svg](delete-confirm.svg) | Löschbestätigung | Abgedimmter Editor mit zentriertem Fossify-AlertDialog „„Design review“ löschen?“ inkl. Erklärtext und Aktionen „Abbrechen“ / „Termin löschen“ (zweistufiges Löschen). |
-| [date-picker.svg](date-picker.svg) | Datumsauswahl | Android-/Fossify-DatePickerDialog über dem Editor: „Datum auswählen“, „Dezember 2026“ mit Pfeilen, Wochentagskürzel M D M D F S S, 6-Wochen-Raster mit ausgewähltem 9.12. im grünen Kreis, „Abbrechen“ / „OK“. |
-| [time-picker.svg](time-picker.svg) | Uhrzeitauswahl | Android-/Material-TimePickerDialog im Fossify-Grün: 24h-Anzeige 10:00, Toggle „Stunde“/„Minute“ (Stunde aktiv), 2:1-Zifferblatt (außen 1–12, innen 00/13–23) mit Zeiger auf 10, „Abbrechen“ / „OK“. |
-| [login.svg](login.svg) | Anmeldung / Einrichtung | Einrichtung für omp-web mit Fossify-App-Icon, Titel „OMP Kalender“, Feldern für omp-web-Adresse, Benutzername und Passwort (Augen-Icon), Button „Anmelden“ und Hinweis zur Kontospeicherung. |
-| [ics-import.svg](ics-import.svg) | ICS-Import | Fossify-AlertDialog „Termine importieren“ über abgedimmter Monatsansicht: Dateizeile `urlaub-2027.ics` (12,4 KB), Vorschau „3 Termine würden importiert“, Übersprungen, Verworfene Formate, Warnung zu fremder Zeitzone, „Abbrechen“ / „Importieren“. |
+| [month.svg](month.svg) | Monatsansicht | Monatsraster Mo–So (Dezember 2026) mit Tageszahlen, Heute-Kreis am 9.12., soliden Event-Chips (max. 3 pro Tag) für alle Termine inkl. 24. und 31.12., Suchleiste, Monatsnavigation, FAB und Schnellfilter-Leiste. |
+| [week.svg](week.svg) | Wochenansicht | KW 50 mit 7 Tagesspalten, Stundenraster 07:00–17:xx (scrollbar, 60dp/Stunde) und Ganztägig-Zeile „Wartungsfenster“ (7.12.); Termine als solide Event-Blöcke (Mi drei, Do „Abstimmung Kalender“, Fr „Release v0.32“; „Weihnachtsfeier“ um 19:00 liegt unterhalb des sichtbaren Ausschnitts), Jetzt-Linie bei 09:41 in der Mittwochsspalte, Tagesanzahl-Slider „7 Tage“ (kein FAB). |
+| [day.svg](day.svg) | Tagesansicht | Tagesansicht mit Top-Navigation „Mittwoch, 9. Dezember“ und Termin-Karten (Farbbalken links, Titel, Zeit, Ort) für 10:00, 14:00 und 16:00 Uhr. |
+| [agenda.svg](agenda.svg) | Ereignisliste (Agenda) | KW 50 als Eventliste: Monatskopf „DEZEMBER“, Tagesgruppen (7., 9. mit Heute-Kopf in Markenfarbe, 10., 11., 12. Dezember), Karten mit Zeit und Ort; tagesfreie Tage fehlen. |
+| [view-switch.svg](view-switch.svg) | Ansicht wechseln | `RadioGroupDialog` über der Monatsansicht (ohne Titel): Tagesansicht, Wochenansicht, Monatsansicht (aktiv), Monats- und Tagesansicht, Jahresansicht, Einfache Terminliste – die OMP-Art, Ansichten ohne Bottom-Navigation zu wechseln. |
+| [event-editor.svg](event-editor.svg) | Termin bearbeiten | OMP-Editor mit Top-Bar in hellem Indigo (Zurück, Titel, Häkchen = Speichern) und ausschließlich omp-web-Feldern: Titel, Ort, Notiz, Ganztägig, Beginn/Ende (Datum + Uhrzeit), 5 Farb-Presets + Benutzerdefiniert mit Hex-Feld (`#rgb`/`#rrggbb`), Hinweis und „Termin löschen“. |
+| [delete-confirm.svg](delete-confirm.svg) | Löschbestätigung | Abgedimmter Editor mit zentriertem AlertDialog „„Design review“ löschen?“ inkl. Erklärtext und Aktionen „Abbrechen“ / „Termin löschen“ (zweistufiges Löschen). |
+| [date-picker.svg](date-picker.svg) | Datumsauswahl | Android-DatePickerDialog über dem Editor: „Datum auswählen“, „Dezember 2026“ mit Pfeilen, Wochentagskürzel M D M D F S S, 6-Wochen-Raster mit ausgewähltem 9.12. im Markenkreis, „Abbrechen“ / „OK“. |
+| [time-picker.svg](time-picker.svg) | Uhrzeitauswahl | Android-/Material-TimePickerDialog im OMP-Indigo: 24h-Anzeige 10:00, Toggle „Stunde“/„Minute“ (Stunde aktiv), 2:1-Zifferblatt (außen 1–12, innen 00/13–23) mit Zeiger auf 10, „Abbrechen“ / „OK“. |
+| [login.svg](login.svg) | Anmeldung / Einrichtung | Einrichtung für omp-web mit neuem OMP-App-Icon, Titel „OMP Kalender“, Feldern für omp-web-Adresse, Benutzername und Passwort (Augen-Icon), Button „Anmelden“ und Hinweis zur Kontospeicherung. |
+| [ics-import.svg](ics-import.svg) | ICS-Import | AlertDialog „Termine importieren“ über abgedimmter Monatsansicht: Dateizeile `urlaub-2027.ics` (12,4 KB), Vorschau „3 Termine würden importiert“, Übersprungen, Verworfene Formate, Warnung zu fremder Zeitzone, „Abbrechen“ / „Importieren“. |
 
 ## Vorschauen
 
@@ -982,11 +989,11 @@ Woche beginnt Montag, 24h-Zeit, Datum `DD.MM.YYYY`, ICS-Import über
 
 Alle 11 Dateien werden deterministisch und idempotent von
 `python3 scripts/render_previews.py` erzeugt (nur Python-Standardbibliothek, keine
-externen Schriften, Bilder, Skripte oder Animationen). Wie in Fossify Calendar gibt es
-keine Bottom-Navigation: Die Ansichten werden über das Overflow-Menü und den Dialog
-„Ansicht wechseln“ (bzw. „Ansicht ändern“) umgeschaltet. Nicht aufgenommen wurde eine
-Tagesübersicht als Bottom-Sheet, da Fossify Calendar dafür keine eigene Ansicht nutzt –
-die Tagesansicht dient als Äquivalent. Die Farb-Presets entsprechen den omp-web-Vorgaben
+externen Schriften, Bilder, Skripte oder Animationen). Es gibt keine Bottom-Navigation:
+Die Ansichten werden über das Overflow-Menü und den Dialog „Ansicht wechseln“
+(bzw. „Ansicht ändern“) umgeschaltet. Nicht aufgenommen wurde eine Tagesübersicht als
+Bottom-Sheet, da dafür keine eigene Ansicht genutzt wird – die Tagesansicht dient als
+Äquivalent. Die Farb-Presets entsprechen den omp-web-Vorgaben
 (Akzent `#1A73E8`, Erfolg `#188038`, Warnung `#E37400`, Gefahr `#D93025`, Violett
 `#9334E6`).
 """

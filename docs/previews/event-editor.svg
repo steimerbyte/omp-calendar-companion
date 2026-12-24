@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="412" height="915" viewBox="0 0 412 915" font-family="Roboto, 'Noto Sans', 'Inter', Arial, sans-serif">
-<defs><filter id="fabShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feOffset in="b" dx="0" dy="2" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.32"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="dialogShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset in="b" dx="0" dy="5" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<defs><linearGradient id="ompIconBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A50EA"/><stop offset="0.55" stop-color="#3438C4"/><stop offset="1" stop-color="#1B1D5E"/></linearGradient><filter id="fabShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feOffset in="b" dx="0" dy="2" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.32"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="dialogShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset in="b" dx="0" dy="5" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect x="0" y="0" width="412" height="915" fill="#FFFFFF"/>
-<rect x="0" y="0" width="412" height="80" fill="#BCE7D8"/>
-<text x="16" y="16.6" font-size="13" font-weight="500" fill="#13231D">9:41</text><rect x="326" y="13.5" width="2.6" height="4" rx="0.8" fill="#13231D"/><rect x="330.2" y="11.5" width="2.6" height="6" rx="0.8" fill="#13231D"/><rect x="334.4" y="9" width="2.6" height="8.5" rx="0.8" fill="#13231D"/><rect x="338.6" y="6.5" width="2.6" height="11" rx="0.8" fill="#13231D"/><path d="M346.5 11.4a9.2 9.2 0 0 1 13 0" fill="none" stroke="#13231D" stroke-width="1.8" stroke-linecap="round"/><path d="M349.3 14.2a5.2 5.2 0 0 1 7.4 0" fill="none" stroke="#13231D" stroke-width="1.8" stroke-linecap="round"/><circle cx="353" cy="16.8" r="1.35" fill="#13231D"/><rect x="372" y="7.2" width="20" height="10.2" rx="2.6" fill="none" stroke="#13231D" stroke-width="1.2"/><rect x="374" y="9.2" width="14.5" height="6.2" rx="1.2" fill="#13231D"/><rect x="393" y="10.2" width="2" height="4.2" rx="1" fill="#13231D"/>
-<g transform="translate(16 40) scale(1)"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#13231D"/></g>
-<text x="56" y="59" font-size="20" font-weight="500" fill="#13231D">Termin bearbeiten</text>
-<g transform="translate(370 40) scale(1)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#13231D"/></g>
-<text x="16" y="124" font-size="17" font-weight="400" fill="#2D2D2D">Design review</text>
-<line x1="16" y1="136" x2="396" y2="136" stroke="#00A572" stroke-width="1.5"/>
-<text x="16" y="180" font-size="17" font-weight="400" fill="#2D2D2D">Raum 3.12</text>
-<g transform="translate(360 156) scale(1)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#00A572"/></g>
-<line x1="16" y1="192" x2="348" y2="192" stroke="#00A572" stroke-width="1.5"/>
-<text x="16" y="230" font-size="17" font-weight="400" fill="#2D2D2D">Agenda für den OpenScale-Rollout durchgehen</text>
-<text x="16" y="256" font-size="17" font-weight="400" fill="#2D2D2D">und Termine bestätigen.</text>
-<line x1="16" y1="272" x2="396" y2="272" stroke="#00A572" stroke-width="1.5"/>
-<line x1="0" y1="290" x2="412" y2="290" stroke="#E3E3E3" stroke-width="1"/>
-<g transform="translate(16 314) scale(1)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="#2D2D2D"/></g>
-<text x="56" y="332.5" font-size="17" font-weight="400" fill="#2D2D2D">Ganztägig</text>
-<rect x="366" y="315" width="22" height="22" rx="2" fill="#FFFFFF" stroke="#757575" stroke-width="2"/>
-<text x="56" y="374" font-size="12" font-weight="400" fill="#757575">Beginn</text>
-<text x="56" y="400" font-size="17" font-weight="400" fill="#2D2D2D">09.12.2026</text>
-<text x="396" y="400" font-size="17" font-weight="400" fill="#2D2D2D" text-anchor="end">10:00</text>
-<text x="56" y="456" font-size="12" font-weight="400" fill="#757575">Ende</text>
-<text x="56" y="482" font-size="17" font-weight="400" fill="#2D2D2D">09.12.2026</text>
-<text x="396" y="482" font-size="17" font-weight="400" fill="#2D2D2D" text-anchor="end">11:00</text>
-<line x1="0" y1="504" x2="412" y2="504" stroke="#E3E3E3" stroke-width="1"/>
-<g transform="translate(16 520) scale(1)"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#2D2D2D"/></g>
-<text x="56" y="538.5" font-size="17" font-weight="400" fill="#2D2D2D">Farbe</text>
-<circle cx="66" cy="570" r="19.5" fill="none" stroke="#2D2D2D" stroke-width="2"/>
+<rect x="0" y="0" width="412" height="80" fill="#E4E5FF"/>
+<text x="16" y="16.6" font-size="13" font-weight="500" fill="#151633">9:41</text><rect x="326" y="13.5" width="2.6" height="4" rx="0.8" fill="#151633"/><rect x="330.2" y="11.5" width="2.6" height="6" rx="0.8" fill="#151633"/><rect x="334.4" y="9" width="2.6" height="8.5" rx="0.8" fill="#151633"/><rect x="338.6" y="6.5" width="2.6" height="11" rx="0.8" fill="#151633"/><path d="M346.5 11.4a9.2 9.2 0 0 1 13 0" fill="none" stroke="#151633" stroke-width="1.8" stroke-linecap="round"/><path d="M349.3 14.2a5.2 5.2 0 0 1 7.4 0" fill="none" stroke="#151633" stroke-width="1.8" stroke-linecap="round"/><circle cx="353" cy="16.8" r="1.35" fill="#151633"/><rect x="372" y="7.2" width="20" height="10.2" rx="2.6" fill="none" stroke="#151633" stroke-width="1.2"/><rect x="374" y="9.2" width="14.5" height="6.2" rx="1.2" fill="#151633"/><rect x="393" y="10.2" width="2" height="4.2" rx="1" fill="#151633"/>
+<g transform="translate(16 40) scale(1)"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#151633"/></g>
+<text x="56" y="59" font-size="20" font-weight="500" fill="#151633">Termin bearbeiten</text>
+<g transform="translate(370 40) scale(1)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#151633"/></g>
+<text x="16" y="124" font-size="17" font-weight="400" fill="#151633">Design review</text>
+<line x1="16" y1="136" x2="396" y2="136" stroke="#3D42D9" stroke-width="1.5"/>
+<text x="16" y="180" font-size="17" font-weight="400" fill="#151633">Raum 3.12</text>
+<g transform="translate(360 156) scale(1)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#3D42D9"/></g>
+<line x1="16" y1="192" x2="348" y2="192" stroke="#3D42D9" stroke-width="1.5"/>
+<text x="16" y="230" font-size="17" font-weight="400" fill="#151633">Agenda für den OpenScale-Rollout durchgehen</text>
+<text x="16" y="256" font-size="17" font-weight="400" fill="#151633">und Termine bestätigen.</text>
+<line x1="16" y1="272" x2="396" y2="272" stroke="#3D42D9" stroke-width="1.5"/>
+<line x1="0" y1="290" x2="412" y2="290" stroke="#E7E8F5" stroke-width="1"/>
+<g transform="translate(16 314) scale(1)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="#151633"/></g>
+<text x="56" y="332.5" font-size="17" font-weight="400" fill="#151633">Ganztägig</text>
+<rect x="366" y="315" width="22" height="22" rx="2" fill="#FFFFFF" stroke="#5E6086" stroke-width="2"/>
+<text x="56" y="374" font-size="12" font-weight="400" fill="#5E6086">Beginn</text>
+<text x="56" y="400" font-size="17" font-weight="400" fill="#151633">09.12.2026</text>
+<text x="396" y="400" font-size="17" font-weight="400" fill="#151633" text-anchor="end">10:00</text>
+<text x="56" y="456" font-size="12" font-weight="400" fill="#5E6086">Ende</text>
+<text x="56" y="482" font-size="17" font-weight="400" fill="#151633">09.12.2026</text>
+<text x="396" y="482" font-size="17" font-weight="400" fill="#151633" text-anchor="end">11:00</text>
+<line x1="0" y1="504" x2="412" y2="504" stroke="#E7E8F5" stroke-width="1"/>
+<g transform="translate(16 520) scale(1)"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#151633"/></g>
+<text x="56" y="538.5" font-size="17" font-weight="400" fill="#151633">Farbe</text>
+<circle cx="66" cy="570" r="19.5" fill="none" stroke="#151633" stroke-width="2"/>
 <circle cx="66" cy="570" r="14" fill="#1A73E8"/>
 <circle cx="118" cy="570" r="14" fill="#188038"/>
 <circle cx="170" cy="570" r="14" fill="#E37400"/>
 <circle cx="222" cy="570" r="14" fill="#D93025"/>
 <circle cx="274" cy="570" r="14" fill="#9334E6"/>
-<circle cx="344" cy="570" r="15" fill="#FFFFFF" stroke="#757575" stroke-width="1.6"/>
-<g transform="translate(335 561) scale(0.75)"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="#757575"/></g>
-<text x="344" y="597" font-size="11" font-weight="400" fill="#757575" text-anchor="middle">Benutzerdefiniert</text>
-<text x="56" y="622" font-size="11" font-weight="400" fill="#757575">Benutzerdefinierter Hex-Wert</text>
+<circle cx="344" cy="570" r="15" fill="#FFFFFF" stroke="#5E6086" stroke-width="1.6"/>
+<g transform="translate(335 561) scale(0.75)"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="#5E6086"/></g>
+<text x="344" y="597" font-size="11" font-weight="400" fill="#5E6086" text-anchor="middle">Benutzerdefiniert</text>
+<text x="56" y="622" font-size="11" font-weight="400" fill="#5E6086">Benutzerdefinierter Hex-Wert</text>
 <circle cx="64" cy="641" r="6.5" fill="#1A73E8"/>
-<text x="80" y="646" font-size="16" font-weight="500" fill="#2D2D2D">#1A73E8</text>
-<text x="396" y="646" font-size="11" font-weight="400" fill="#9E9E9E" text-anchor="end">#rgb oder #rrggbb</text>
-<line x1="56" y1="656" x2="396" y2="656" stroke="#00A572" stroke-width="1.5"/>
-<line x1="0" y1="682" x2="412" y2="682" stroke="#E3E3E3" stroke-width="1"/>
-<text x="16" y="714" font-size="12" font-weight="400" fill="#757575">Änderungen werden im Kalender des omp-web-Kontos gespeichert.</text>
+<text x="80" y="646" font-size="16" font-weight="500" fill="#151633">#1A73E8</text>
+<text x="396" y="646" font-size="11" font-weight="400" fill="#8385AA" text-anchor="end">#rgb oder #rrggbb</text>
+<line x1="56" y1="656" x2="396" y2="656" stroke="#3D42D9" stroke-width="1.5"/>
+<line x1="0" y1="682" x2="412" y2="682" stroke="#E7E8F5" stroke-width="1"/>
+<text x="16" y="714" font-size="12" font-weight="400" fill="#5E6086">Änderungen werden im Kalender des omp-web-Kontos gespeichert.</text>
 <g transform="translate(16 776) scale(1)"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="#D93025"/></g>
 <text x="56" y="794" font-size="16" font-weight="500" fill="#D93025">Termin löschen</text>
 </svg>
