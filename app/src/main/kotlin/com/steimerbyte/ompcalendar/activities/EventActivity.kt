@@ -43,11 +43,9 @@ import org.fossify.commons.extensions.addBitIf
 import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getAlertDialogBuilder
-import org.fossify.commons.extensions.getDatePickerDialogTheme
 import org.fossify.commons.helpers.getJavaDayOfWeekFromISO
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.getTimePickerDialogTheme
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.isDynamicTheme
 import org.fossify.commons.extensions.onTextChangeListener
@@ -685,7 +683,7 @@ class EventActivity : SimpleActivity() {
         hideKeyboard()
         val datePicker = DatePickerDialog(
             this,
-            getDatePickerDialogTheme(),
+            R.style.OmpDatePickerTheme,
             startDateSetListener,
             mEventStartDateTime.year,
             mEventStartDateTime.monthOfYear - 1,
@@ -720,7 +718,7 @@ class EventActivity : SimpleActivity() {
         } else {
             TimePickerDialog(
                 this,
-                getTimePickerDialogTheme(),
+                R.style.OmpTimePickerDialogTheme,
                 startTimeSetListener,
                 mEventStartDateTime.hourOfDay,
                 mEventStartDateTime.minuteOfHour,
@@ -733,7 +731,7 @@ class EventActivity : SimpleActivity() {
         hideKeyboard()
         val datePicker = DatePickerDialog(
             this,
-            getDatePickerDialogTheme(),
+            R.style.OmpDatePickerTheme,
             endDateSetListener,
             mEventEndDateTime.year,
             mEventEndDateTime.monthOfYear - 1,
@@ -768,7 +766,7 @@ class EventActivity : SimpleActivity() {
         } else {
             TimePickerDialog(
                 this,
-                getTimePickerDialogTheme(),
+                R.style.OmpTimePickerDialogTheme,
                 endTimeSetListener,
                 mEventEndDateTime.hourOfDay,
                 mEventEndDateTime.minuteOfHour,

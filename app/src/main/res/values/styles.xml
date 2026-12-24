@@ -12,6 +12,7 @@
         <item name="colorOnTertiaryContainer">@color/omp_on_brand</item>
         <item name="colorOnSurface">@color/you_neutral_text_color</item>
         <item name="materialAlertDialogTheme">@style/OmpMaterialAlertDialog</item>
+        <item name="materialTimePickerTheme">@style/OmpMaterialTimePicker</item>
     </style>
 
     <style name="AppTheme.Omp.System.Light" parent="AppTheme.Base.System.Light">
@@ -23,6 +24,7 @@
         <item name="colorOnTertiaryContainer">@color/omp_on_brand</item>
         <item name="colorOnSurface">@color/you_neutral_text_color</item>
         <item name="materialAlertDialogTheme">@style/OmpMaterialAlertDialog</item>
+        <item name="materialTimePickerTheme">@style/OmpMaterialTimePicker</item>
     </style>
 
     <style name="OmpMaterialAlertDialog" parent="ThemeOverlay.App.MaterialAlertDialog">
@@ -42,6 +44,36 @@
 
     <style name="OmpDialogButton" parent="Widget.App.Button">
         <item name="android:textColor">@color/omp_dialog_accent</item>
+    </style>
+
+    <style name="OmpDatePickerTheme" parent="MyDateTimePickerMaterialTheme">
+        <item name="colorAccent">@color/omp_dialog_accent</item>
+        <item name="android:colorAccent">@color/omp_dialog_accent</item>
+        <item name="android:textColor">@color/omp_dialog_accent</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/OmpDialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/OmpDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/OmpDialogButton</item>
+    </style>
+
+    <style name="OmpTimePickerDialogTheme" parent="MyTimePickerMaterialTheme.Dark">
+        <item name="colorAccent">@color/omp_dialog_accent</item>
+        <item name="android:colorAccent">@color/omp_dialog_accent</item>
+        <item name="android:textColor">@color/omp_dialog_accent</item>
+        <item name="android:textColorPrimary">@color/you_neutral_text_color</item>
+        <item name="android:textColorSecondary">@color/you_neutral_text_color</item>
+        <item name="android:windowBackground">@drawable/dialog_you_background</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/OmpDialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/OmpDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/OmpDialogButton</item>
+    </style>
+
+    <style name="OmpMaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorPrimary">@color/omp_dialog_accent</item>
+        <item name="colorOnPrimary">@color/omp_on_brand</item>
+        <item name="colorSurface">@color/you_dialog_background_color</item>
+        <item name="colorOnSurface">@color/you_neutral_text_color</item>
+        <item name="colorSurfaceContainerHigh">@color/you_surface_color</item>
+        <item name="colorSurfaceContainerHighest">@color/you_surface_color</item>
     </style>
 
     <style name="DayView">
