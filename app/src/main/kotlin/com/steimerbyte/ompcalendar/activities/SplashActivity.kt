@@ -6,13 +6,12 @@ import androidx.appcompat.app.AppCompatActivity
 import com.steimerbyte.ompcalendar.extensions.getNewEventTimestampFromCode
 import com.steimerbyte.ompcalendar.helpers.*
 import com.steimerbyte.ompcalendar.ompweb.OmpSession
-import org.fossify.commons.extensions.syncGlobalConfig
 import org.joda.time.DateTime
 
 class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        syncGlobalConfig { initActivity() }
+        initActivity()
     }
 
     private fun initActivity() {

@@ -5,14 +5,13 @@ import android.view.MenuItem
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
 import com.steimerbyte.ompcalendar.R
-import com.steimerbyte.ompcalendar.extensions.config
 import org.fossify.commons.activities.EdgeToEdgeActivity
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getThemeId
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.isDynamicTheme
+import org.fossify.commons.extensions.isSystemInDarkMode
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.views.MyAppBarLayout
 
@@ -32,7 +31,13 @@ open class SimpleActivity : EdgeToEdgeActivity() {
     }
 
     private fun applyTheme() {
-        setTheme(if (isDynamicTheme()) getThemeId(config.primaryColor, true) else R.style.AppTheme)
+        setTheme(
+            when {
+                !isDynamicTheme() -> R.style.AppTheme
+                isSystemInDarkMode() -> R.style.AppTheme_Omp_System
+                else -> R.style.AppTheme_Omp_System_Light
+            }
+        )
     }
 
     protected open fun onBackPressedCompat(): Boolean = false

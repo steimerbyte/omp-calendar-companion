@@ -42,19 +42,20 @@ class LoginActivity : SimpleActivity() {
 
     private fun setupUi() {
         val primary = getProperPrimaryColor()
+        val accent = getColor(R.color.omp_primary_text)
         val textColor = getProperTextColor()
         binding.loginRoot.setBackgroundColor(getProperBackgroundColor())
         binding.loginTitle.setTextColor(textColor)
         binding.loginSubtitle.setTextColor(textColor.adjustAlpha(0.7f))
         listOf(binding.loginUrl, binding.loginUsername, binding.loginPassword).forEach { field ->
             field.setTextColor(textColor)
-            field.backgroundTintList = ColorStateList.valueOf(primary)
+            field.backgroundTintList = ColorStateList.valueOf(accent)
         }
         binding.loginError.setTextColor(OmpColors.DANGER)
         binding.loginHttpWarning.setTextColor(OmpColors.WARNING)
         binding.loginSubmit.backgroundTintList = ColorStateList.valueOf(primary)
         binding.loginSubmit.setTextColor(primary.getContrastColor())
-        binding.loginProgress.indeterminateTintList = ColorStateList.valueOf(primary)
+        binding.loginProgress.indeterminateTintList = ColorStateList.valueOf(accent)
 
         binding.loginUrl.setText(OmpSession.baseUrl(this))
         binding.loginUsername.setText(OmpSession.username(this))

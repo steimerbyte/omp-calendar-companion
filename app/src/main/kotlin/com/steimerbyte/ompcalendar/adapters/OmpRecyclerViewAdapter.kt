@@ -6,7 +6,6 @@ import android.view.MenuItem
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.steimerbyte.ompcalendar.activities.SimpleActivity
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.views.MyRecyclerView
 
@@ -18,7 +17,6 @@ abstract class OmpRecyclerViewAdapter(
     protected val resources = activity.resources
     protected val layoutInflater = activity.layoutInflater
     protected var textColor = activity.getProperTextColor()
-    protected var properPrimaryColor = activity.getProperPrimaryColor()
     protected val selectedKeys = LinkedHashSet<Int>()
     protected var positionOffset = 0
 

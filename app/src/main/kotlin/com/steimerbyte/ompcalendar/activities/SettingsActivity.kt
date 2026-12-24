@@ -7,7 +7,6 @@ import com.steimerbyte.ompcalendar.databinding.ActivitySettingsBinding
 import com.steimerbyte.ompcalendar.extensions.eventsHelper
 import com.steimerbyte.ompcalendar.ompweb.OmpSession
 import com.steimerbyte.ompcalendar.ompweb.ompApi
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -49,7 +48,7 @@ class SettingsActivity : SimpleActivity() {
             binding.settingsOmpWebSectionLabel,
             binding.settingsAboutSectionLabel
         ).forEach {
-            it.setTextColor(getProperPrimaryColor())
+            it.setTextColor(getColor(R.color.omp_primary_text))
         }
     }
 

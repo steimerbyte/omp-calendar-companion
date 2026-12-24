@@ -43,6 +43,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
     private var dayWidth = 0f
     private var dayHeight = 0f
     private var primaryColor = 0
+    private var primaryTextColor = 0
     private var textColor = 0
     private var weekendsTextColor = 0
     private var weekDaysLetterHeight = 0
@@ -68,6 +69,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
 
     init {
         primaryColor = context.getProperPrimaryColor()
+        primaryTextColor = context.getColor(R.color.omp_primary_text)
         textColor = context.getProperTextColor()
         weekendsTextColor = config.highlightWeekendsColor
         showWeekNumbers = config.showWeekNumbers
@@ -101,7 +103,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         circleStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = resources.getDimension(R.dimen.circle_stroke_width)
-            color = primaryColor
+            color = primaryTextColor
         }
 
         val smallerTextSize = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.smaller_text_size)
@@ -296,7 +298,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
             val xPos = horizontalOffset + (i + 1) * dayWidth - dayWidth / 2
             var weekDayLetterPaint = textPaint
             if (i == currDayOfWeek && !isPrintVersion) {
-                weekDayLetterPaint = getColoredPaint(primaryColor)
+                weekDayLetterPaint = getColoredPaint(primaryTextColor)
             } else if (highlightWeekends && context.isWeekendIndex(i)) {
                 weekDayLetterPaint = getColoredPaint(weekendsTextColor)
             }
@@ -309,7 +311,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
 
         for (i in 0 until ROW_COUNT) {
             val weekDays = days.subList(i * 7, i * 7 + 7)
-            weekNumberPaint.color = if (weekDays.any { it.isToday && !isPrintVersion }) primaryColor else textColor
+            weekNumberPaint.color = if (weekDays.any { it.isToday && !isPrintVersion }) primaryTextColor else textColor
 
             // fourth day of the week determines the week of the year number
             val weekOfYear = days.getOrNull(i * 7 + 3)?.weekOfYear ?: 1

@@ -96,6 +96,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
     private var rowHeight = 0f
     private var todayColumnIndex = -1
     private var primaryColor = 0
+    private var primaryTextColor = 0
     private var lastHash = 0
     private var prevScaleSpanY = 0f
     private var scaleCenterPercent = 0f
@@ -141,6 +142,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
         dimPastEvents = config.dimPastEvents
         highlightWeekends = config.highlightWeekends
         primaryColor = requireContext().getProperPrimaryColor()
+        primaryTextColor = requireContext().getColor(R.color.omp_primary_text)
         allDayRows.add(HashSet())
     }
 
@@ -274,7 +276,7 @@ class WeekFragment : Fragment(), WeeklyCalendar {
             val dayLetter = dayLetters[curDay.dayOfWeek - 1]
 
             val textColor = when {
-                !isPrintVersion && todayCode == dayCode -> primaryColor
+                !isPrintVersion && todayCode == dayCode -> primaryTextColor
                 highlightWeekends && isWeekend(curDay.dayOfWeek) -> config.highlightWeekendsColor
                 isPrintVersion -> resources.getColor(org.fossify.commons.R.color.theme_light_text_color)
                 else -> requireContext().getProperTextColor()

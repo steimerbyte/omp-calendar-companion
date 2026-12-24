@@ -40,7 +40,6 @@ import org.fossify.commons.extensions.areSystemAnimationsEnabled
 import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.isGone
@@ -75,7 +74,7 @@ class EventListFragment : MyFragmentHolder(), RefreshRecyclerViewListener {
         binding.root.background = ColorDrawable(requireContext().getProperBackgroundColor())
         binding.calendarEventsListHolder.id = (System.currentTimeMillis() % 100000).toInt()
         binding.calendarEmptyListPlaceholder2.apply {
-            setTextColor(context.getProperPrimaryColor())
+            setTextColor(context.getColor(R.color.omp_primary_text))
             underlineText()
             setOnClickListener {
                 activity?.hideKeyboard()

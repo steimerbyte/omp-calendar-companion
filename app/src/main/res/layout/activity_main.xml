@@ -47,6 +47,7 @@
                 android:contentDescription="@string/new_event"
                 android:src="@drawable/ic_plus_vector"
                 app:backgroundTint="@color/color_primary"
+                app:tint="@color/omp_on_brand"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:rippleColor="@color/pressed_item_foreground" />

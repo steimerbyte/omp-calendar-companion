@@ -2,4 +2,15 @@
 <resources>
     <color name="you_primary_color">@color/color_primary</color>
     <color name="you_primary_dark_color">@color/color_primary_dark</color>
+    <color name="you_background_color">#FFFFFF</color>
+    <color name="you_surface_color">#F2F2F7</color>
+    <color name="you_dialog_background_color">#FFFFFF</color>
+    <color name="you_bottom_bar_color">#F2F2F7</color>
+    <color name="you_neutral_text_color">#2D2D2D</color>
+    <color name="you_status_bar_color">@color/color_primary</color>
+    <color name="you_contextual_status_bar_color">#F2F2F7</color>
+    <color name="you_ripple_color">#1F000000</color>
+    <color name="you_selected_item_background_color">#263D42D9</color>
+    <color name="omp_dialog_accent">@color/color_primary</color>
+    <color name="omp_primary_text">@color/color_primary</color>
 </resources>

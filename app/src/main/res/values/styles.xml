@@ -3,6 +3,47 @@
 
     <style name="AppTheme" parent="AppTheme.Base" />
 
+    <style name="AppTheme.Omp.System" parent="AppTheme.Base.System">
+        <item name="colorOnPrimary">@color/omp_on_brand</item>
+        <item name="colorOnPrimaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnSecondary">@color/omp_on_brand</item>
+        <item name="colorOnSecondaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnTertiary">@color/omp_on_brand</item>
+        <item name="colorOnTertiaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnSurface">@color/you_neutral_text_color</item>
+        <item name="materialAlertDialogTheme">@style/OmpMaterialAlertDialog</item>
+    </style>
+
+    <style name="AppTheme.Omp.System.Light" parent="AppTheme.Base.System.Light">
+        <item name="colorOnPrimary">@color/omp_on_brand</item>
+        <item name="colorOnPrimaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnSecondary">@color/omp_on_brand</item>
+        <item name="colorOnSecondaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnTertiary">@color/omp_on_brand</item>
+        <item name="colorOnTertiaryContainer">@color/omp_on_brand</item>
+        <item name="colorOnSurface">@color/you_neutral_text_color</item>
+        <item name="materialAlertDialogTheme">@style/OmpMaterialAlertDialog</item>
+    </style>
+
+    <style name="OmpMaterialAlertDialog" parent="ThemeOverlay.App.MaterialAlertDialog">
+        <item name="colorPrimary">@color/omp_dialog_accent</item>
+        <item name="colorSecondary">@color/omp_dialog_accent</item>
+        <item name="colorSurface">@color/you_dialog_background_color</item>
+        <item name="colorOnSurface">@color/you_neutral_text_color</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/OmpMaterialAlertDialogTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/OmpDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/OmpDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/OmpDialogButton</item>
+    </style>
+
+    <style name="OmpMaterialAlertDialogTitle" parent="MaterialAlertDialog.App.Title.Text">
+        <item name="android:textColor">@color/omp_dialog_accent</item>
+    </style>
+
+    <style name="OmpDialogButton" parent="Widget.App.Button">
+        <item name="android:textColor">@color/omp_dialog_accent</item>
+    </style>
+
     <style name="DayView">
         <item name="android:gravity">center</item>
         <item name="android:textSize">@dimen/day_text_size</item>

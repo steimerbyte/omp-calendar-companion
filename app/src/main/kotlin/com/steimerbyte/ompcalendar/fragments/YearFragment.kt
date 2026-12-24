@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import com.steimerbyte.ompcalendar.R
 import com.steimerbyte.ompcalendar.activities.MainActivity
 import com.steimerbyte.ompcalendar.databinding.FragmentYearBinding
 import com.steimerbyte.ompcalendar.databinding.SmallMonthViewHolderBinding
@@ -20,7 +21,6 @@ import com.steimerbyte.ompcalendar.interfaces.NavigationListener
 import com.steimerbyte.ompcalendar.interfaces.YearlyCalendar
 import com.steimerbyte.ompcalendar.models.DayYearly
 import org.fossify.commons.extensions.applyColorFilter
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.updateTextColors
 import org.joda.time.DateTime
@@ -157,7 +157,7 @@ class YearFragment : Fragment(), YearlyCalendar {
         if (now.year == mYear) {
             val monthOfYear = now.monthOfYear
             val monthHolder = monthHolders[monthOfYear - 1]
-            monthHolder.monthLabel.setTextColor(requireContext().getProperPrimaryColor())
+            monthHolder.monthLabel.setTextColor(requireContext().getColor(R.color.omp_primary_text))
             monthHolder.smallMonthView.todaysId = now.dayOfMonth
         }
     }

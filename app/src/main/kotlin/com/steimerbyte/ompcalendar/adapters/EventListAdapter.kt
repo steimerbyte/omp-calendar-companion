@@ -31,6 +31,7 @@ class EventListAdapter(
 ) : OmpRecyclerViewAdapter(activity, recyclerView, itemClick) {
 
     private val allDayString = resources.getString(R.string.all_day)
+    private val primaryTextColor = activity.getColor(R.color.omp_primary_text)
     private val displayDescription = activity.config.displayDescription
     private val replaceDescription = activity.config.replaceDescription
     private val dimPastEvents = activity.config.dimPastEvents
@@ -154,7 +155,7 @@ class EventListAdapter(
             var newTextColor = textColor
             if (listEvent.isAllDay || listEvent.startTS <= now && listEvent.endTS <= now) {
                 if (listEvent.isAllDay && Formatter.getDayCodeFromTS(listEvent.startTS) == Formatter.getDayCodeFromTS(now) && !isPrintVersion) {
-                    newTextColor = properPrimaryColor
+                    newTextColor = primaryTextColor
                 }
 
                 val adjustAlpha = dimPastEvents && listEvent.isPastEvent && !isPrintVersion
@@ -162,7 +163,7 @@ class EventListAdapter(
                     newTextColor = newTextColor.adjustAlpha(MEDIUM_ALPHA)
                 }
             } else if (listEvent.startTS <= now && listEvent.endTS >= now && !isPrintVersion) {
-                newTextColor = properPrimaryColor
+                newTextColor = primaryTextColor
             }
 
             eventItemTime.setTextColor(newTextColor)
@@ -176,7 +177,7 @@ class EventListAdapter(
     private fun setupListSectionDay(view: View, listSectionDay: ListSectionDay) {
         EventListSectionDayBinding.bind(view).eventSectionTitle.apply {
             text = listSectionDay.title
-            val dayColor = if (listSectionDay.isToday) properPrimaryColor else textColor
+            val dayColor = if (listSectionDay.isToday) primaryTextColor else textColor
             setTextColor(dayColor)
         }
     }
@@ -184,7 +185,7 @@ class EventListAdapter(
     private fun setupListSectionMonth(view: View, listSectionMonth: ListSectionMonth) {
         EventListSectionMonthBinding.bind(view).eventSectionTitle.apply {
             text = listSectionMonth.title
-            setTextColor(properPrimaryColor)
+            setTextColor(primaryTextColor)
         }
     }
 
