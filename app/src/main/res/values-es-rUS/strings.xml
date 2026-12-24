@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Calendario</string>
     <string name="change_view">­Cambiar vista</string>
     <string name="daily_view">Vista diaria</string>
     <string name="weekly_view">Vista semanal</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">No hay eventos próximos.</string>
     <string name="go_to_today">Ir a hoy</string>
     <string name="go_to_date">Ir a la fecha</string>
-    <string name="widget_monthly">Calendario mensual</string>
-    <string name="widget_list">Lista de eventos del calendario</string>
-    <string name="widget_todays_date">Fecha de hoy del calendario</string>
     <string name="event">Evento</string>
     <string name="edit_event">Editar Evento</string>
     <string name="new_event">Nuevo Evento</string>

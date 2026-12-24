@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Lịch</string>
     <string name="weeks_raw">tuần</string>
     <string name="years_raw">năm</string>
     <string name="repeat_till_date">Lặp cho tới một ngày</string>
@@ -23,9 +22,6 @@
     <string name="no_upcoming_events">Sắp tới không có sự kiện.</string>
     <string name="go_to_today">Đi tới ngày hôm nay</string>
     <string name="go_to_date">Đi tới ngày</string>
-    <string name="widget_monthly">Lịch tháng</string>
-    <string name="widget_list">Danh sách sự kiện trên lịch</string>
-    <string name="widget_todays_date">Lịch ngày của hôm nay</string>
     <string name="event">Sự kiện</string>
     <string name="edit_event">Sửa sự kiện</string>
     <string name="new_event">Sự kiện mới</string>

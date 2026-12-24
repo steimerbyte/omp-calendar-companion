@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Kalendár</string>
     <string name="change_view">Zmeniť pohľad</string>
     <string name="daily_view">Denný</string>
     <string name="weekly_view">Týždenný</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Nemáte žiadne naplánované udalosti.</string>
     <string name="go_to_today">Prejsť na dnešok</string>
     <string name="go_to_date">Prejsť na dátum</string>
-    <string name="widget_monthly">Kalendár mesačný</string>
-    <string name="widget_list">Kalendár so zoznamom</string>
-    <string name="widget_todays_date">Kalendár s dnešným dátumom</string>
     <string name="event">Udalosť</string>
     <string name="edit_event">Upraviť udalosť</string>
     <string name="new_event">Nová udalosť</string>
@@ -175,7 +171,6 @@
     <string name="default_reminder_1">Predvolená pripomienka 1</string>
     <string name="default_reminder_2">Predvolená pripomienka 2</string>
     <string name="default_reminder_3">Predvolená pripomienka 3</string>
-    <string name="view_to_open_from_widget">Otvoriť pohľad po kliknutí na widget so zoznamom udalostí</string>
     <string name="last_view">Posledný pohľad</string>
     <string name="new_events">Nové udalosti</string>
     <string name="default_start_time">Predvolený čas začiatku</string>
@@ -262,7 +257,6 @@
     <string name="access_level_public">Verejné</string>
     <string name="access_level_private">Súkromné</string>
     <string name="access_level_confidential">Tajné</string>
-    <string name="show_widget_header">Ukázať hlavičku</string>
     <string name="accessibility_previous_month">Ísť na predchádzajúci mesiac</string>
     <string name="accessibility_next_month">Ísť na nasledujúci mesiac</string>
     <string name="accessibility_previous_day">Ísť na predchádzajúci deň</string>

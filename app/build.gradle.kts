@@ -116,7 +116,7 @@ android {
         )
     }
 
-    namespace = "org.fossify.calendar"
+    namespace = "com.steimerbyte.ompcalendar"
 
     lint {
         checkReleaseBuilds = false

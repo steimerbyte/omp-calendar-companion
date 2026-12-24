@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Agenda</string>
     <string name="change_view">Weergave</string>
     <string name="daily_view">Dag</string>
     <string name="monthly_view">Maand</string>
@@ -10,9 +9,6 @@
     <string name="no_upcoming_events">Niets gepland.</string>
     <string name="go_to_today">Naar vandaag</string>
     <string name="go_to_date">Naar datum</string>
-    <string name="widget_monthly">Maandweergave</string>
-    <string name="widget_list">Afsprakenlijst</string>
-    <string name="widget_todays_date">Agenda vandaag</string>
     <string name="event">Afspraak</string>
     <string name="edit_event">Afspraak bewerken</string>
     <string name="new_event">Nieuwe afspraak</string>
@@ -171,7 +167,6 @@
     <string name="default_reminder_1">Standaardherinnering 1</string>
     <string name="default_reminder_2">Standaardherinnering 2</string>
     <string name="default_reminder_3">Standaardherinnering 3</string>
-    <string name="view_to_open_from_widget">Weergave bij openen vanuit widget met afsprakenlijst</string>
     <string name="last_view">Laatst gebruikte weergave</string>
     <string name="new_events">Nieuwe afspraken</string>
     <string name="default_start_time">Standaard begintijd</string>
@@ -260,7 +255,6 @@
     <string name="public_holidays">Officiële feestdagen</string>
     <string name="other_holidays">Andere feestdagen en vieringen</string>
     <string name="regional_holidays">Regionale feestdagen</string>
-    <string name="show_widget_header">Koptekst tonen</string>
     <string name="access_level_private">Privé</string>
     <string name="access_level_confidential">Vertrouwelijk</string>
     <string name="access_level_public">Openbaar</string>

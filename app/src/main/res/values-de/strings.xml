@@ -12,9 +12,6 @@
     <string name="no_upcoming_events">Keine anstehenden Termine.</string>
     <string name="go_to_today">Zu heute springen</string>
     <string name="go_to_date">Zu Datum springen</string>
-    <string name="widget_monthly">Monatskalender</string>
-    <string name="widget_list">Terminliste</string>
-    <string name="widget_todays_date">Kalender, heutiges Datum</string>
     <string name="event">Termin</string>
     <string name="edit_event">Termin bearbeiten</string>
     <string name="new_event">Neuer Termin</string>
@@ -176,7 +173,6 @@
     <string name="default_reminder_1">Standarderinnerung 1</string>
     <string name="default_reminder_2">Standarderinnerung 2</string>
     <string name="default_reminder_3">Standarderinnerung 3</string>
-    <string name="view_to_open_from_widget">Ansicht beim Öffnen durch das Terminlisten-Widget</string>
     <string name="last_view">Letzte Ansicht</string>
     <string name="new_events">Neue Termine</string>
     <string name="default_start_time">Standardanfangszeit</string>
@@ -263,7 +259,6 @@
     <string name="public_holidays">Gesetzliche Feiertage</string>
     <string name="other_holidays">Andere Feier- und Gedenktage</string>
     <string name="regional_holidays">Regionale Feiertage</string>
-    <string name="show_widget_header">Kopfzeile anzeigen</string>
     <string name="access_level_public">Öffentlich</string>
     <string name="allow_alarms_reminders">Der App die Planung von Alarmen für Erinnerungen erlauben, damit diese ordnungsgemäß funktionieren.</string>
     <string name="offline_never_synced">Offline (nie synchronisiert)</string>
@@ -343,9 +338,7 @@
     <string name="omp_sync_now">Jetzt synchronisieren</string>
     <string name="omp_sync_success">Synchronisiert</string>
     <string name="omp_change_connection">Verbindung ändern</string>
-    <string name="omp_appearance_section">Darstellung</string>
     <string name="omp_about_section">Über</string>
     <string name="omp_about_version">Version %1$s</string>
-    <string name="omp_about_based_on">Basiert auf Fossify Calendar · GPL-3.0 · FossifyOrg/Calendar</string>
     <string name="omp_about_source">Quellcode: github.com/steimerbyte/omp-calendar-companion</string>
 </resources>

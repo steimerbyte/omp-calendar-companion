@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">ক্যালেন্ডার</string>
     <string name="change_view">দৃশ্য পরিবর্তন করুন</string>
     <string name="daily_view">প্রাত্যহিক ভিউ</string>
     <string name="weekly_view">সাপ্তাহিক ভিউ</string>
@@ -10,8 +9,6 @@
     <string name="simple_event_list">ইভেন্টগুলির সহজ তালিকা</string>
     <string name="go_to_today">আজকের দিনে যাও</string>
     <string name="go_to_date">তারিখে যাও</string>
-    <string name="widget_monthly">মাসিক ক্যালেন্ডার</string>
-    <string name="widget_list">ক্যালেন্ডারের ইভেন্ট তালিকা</string>
     <string name="event">ইভেন্ট</string>
     <string name="edit_event">ইভেন্ট পরিবর্তন</string>
     <string name="new_event">নতুন ইভেন্ট</string>
@@ -145,7 +142,6 @@
     <string name="default_reminder_1">ডিফল্ট রিমাইন্ডার ১</string>
     <string name="default_reminder_2">ডিফল্ট রিমাইন্ডার ২</string>
     <string name="default_reminder_3">ডিফল্ট রিমাইন্ডার ৩</string>
-    <string name="view_to_open_from_widget">ইভেন্ট তালিকা উইজেট থেকে খোলার জন্য দেখুন</string>
     <string name="last_view">শেষ ভিউ</string>
     <string name="new_events">নতুন ইভেন্ট</string>
     <string name="default_start_time">ডিফল্ট শুরু টাইম</string>

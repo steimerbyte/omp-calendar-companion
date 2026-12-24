@@ -2,7 +2,6 @@
 <resources>
     <string name="simple_event_list">فهرست رویدادهای ساده</string>
     <string name="event">رویداد</string>
-    <string name="app_launcher_name">تقویم</string>
     <string name="edit_event">ویرایش رویداد</string>
     <string name="new_event">رویداد جدید</string>
     <string name="create_new_event">ایجاد رویداد جدید</string>
@@ -26,9 +25,6 @@
     <string name="no_upcoming_events">رویداد پیش‌رویی وجود ندارد.</string>
     <string name="go_to_today">رفتن به امروز</string>
     <string name="go_to_date">رفتن به تاریخ</string>
-    <string name="widget_monthly">تقویم ماهانه</string>
-    <string name="widget_list">فهرست رویدادهای تقویم</string>
-    <string name="widget_todays_date">تاریخ امروز تقویم</string>
     <string name="filter_events_by_type">فیلتر رویدادها بر اساس تقویم</string>
     <string name="please_fill_location">لطفاً مکانی را برای نمایش روی نقشه وارد کنید</string>
     <string name="public_event_notification_text">رویدادی در پیش است</string>
@@ -179,7 +175,6 @@
     <string name="default_reminder_1">یادآوری پیش‌فرض ۱</string>
     <string name="default_reminder_2">یادآوری پیش‌فرض ۲</string>
     <string name="default_reminder_3">یادآوری پیش‌فرض ۳</string>
-    <string name="view_to_open_from_widget">نمای بازشونده از ویجت فهرست رویداد</string>
     <string name="last_view">آخرین نما</string>
     <string name="new_events">رویدادهای جدید</string>
     <string name="default_start_time">زمان شروع پیش‌فرض</string>
@@ -247,7 +242,6 @@
         <item quantity="one">طی %d ماه آینده</item>
         <item quantity="other">طی %d ماه آینده</item>
     </plurals>
-    <string name="show_widget_header">نمایش سرصفحه</string>
     <string name="accessibility_previous_month">رفتن به ماه قبل</string>
     <string name="accessibility_next_month">رفتن به ماه بعد</string>
     <string name="accessibility_previous_day">رفتن به روز قبل</string>

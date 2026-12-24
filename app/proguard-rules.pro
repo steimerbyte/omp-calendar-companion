@@ -1,1 +1,1 @@
--keep class org.fossify.calendar.models.** { *; }
+-keep class com.steimerbyte.ompcalendar.models.** { *; }

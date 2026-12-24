@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Календар</string>
     <string name="change_view">Промени приказ</string>
     <string name="daily_view">Дневни приказ</string>
     <string name="weekly_view">Недељни приказ</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Нема предстојећих догађаја.</string>
     <string name="go_to_today">Иди на данашњи дан</string>
     <string name="go_to_date">Иди на састанак</string>
-    <string name="widget_monthly">Месечни календар</string>
-    <string name="widget_list">Календарска листа догађаја</string>
-    <string name="widget_todays_date">Календарски данашњи датум</string>
     <string name="event">Догађај</string>
     <string name="edit_event">Измени догађај</string>
     <string name="new_event">Нови догађај</string>
@@ -173,7 +169,6 @@
     <string name="default_reminder_1">Подразумевани подсетник 1</string>
     <string name="default_reminder_2">Подразумевани подсетник 2</string>
     <string name="default_reminder_3">Подразумевани подсетник 3</string>
-    <string name="view_to_open_from_widget">Приказ за отварање са виџета листе догађаја</string>
     <string name="last_view">Последњи приказ</string>
     <string name="new_events">Нови догађаји</string>
     <string name="default_start_time">Подразумевано време почетка</string>

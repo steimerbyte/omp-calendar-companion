@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">التقويم</string>
     <string name="change_view">تعديل العرض</string>
     <string name="daily_view">عرض يومي</string>
     <string name="weekly_view">عرض أسبوعي</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">لا توجد أحداث قادمة.</string>
     <string name="go_to_today">اذهب الى اليوم</string>
     <string name="go_to_date">اذهب الى تاريخ</string>
-    <string name="widget_monthly">تقويم شهري</string>
-    <string name="widget_list">لائحة أحداث التقويم</string>
-    <string name="widget_todays_date">تقويم تاريخ اليوم</string>
     <string name="event">حدث</string>
     <string name="edit_event">حرّر الحدث</string>
     <string name="new_event">حدث جديد</string>
@@ -173,7 +169,6 @@
     <string name="default_reminder_1">مذكرة افتراضية ١</string>
     <string name="default_reminder_2">مذكرة افتراضية ٢</string>
     <string name="default_reminder_3">مذكرة افتراضية ٣</string>
-    <string name="view_to_open_from_widget">العرض المفتوح من مربع قائمة الأحداث</string>
     <string name="last_view">العرض الأخير</string>
     <string name="new_events">أحداث جديدة</string>
     <string name="default_start_time">وقت البدأ الافتراضي</string>
@@ -258,7 +253,6 @@
     <string name="faq_5_text">تحقق من إعدادات بطارية جهازك والإشعارات ، إذا لم يكن هناك شيء يمنع التذكيرات ، أو يقتل التطبيق في الخلفية. قد ترغب أيضا في إلقاء نظرة على &lt;a href=https://dontkillmyapp.com&gt;https://dontkillmyapp.com&lt;/a&gt; ، يحتوي على بعض النصائح المفيدة.</string>
     <string name="faq_6_title">كيف يمكنني تعديل تقويم موجود أو حذفه؟</string>
     <string name="faq_6_text">يمكنك القيام بالأمرين معًا من خلال إعدادات التطبيق - إدارة التقاويم. ما عليك سوى النقر على التقويم المطلوب لتغيير الاسم واللون، أو تحديده عبر الضغط عليه مطولاً ثم استخدام أيقونة سلة المهملات في القائمة العلوية لحذفه.</string>
-    <string name="show_widget_header">إظهار العنوان</string>
     <string name="default_calendar_color">اللون الافتراضي للتقويم</string>
     <string name="caldav">كال ديف CalDAV</string>
     <string name="accessibility_previous_day">انتقل إلى اليوم السابق</string>

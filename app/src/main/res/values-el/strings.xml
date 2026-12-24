@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Ημερολόγιο</string>
     <string name="change_view">Αλλαγή προβολής</string>
     <string name="daily_view">Ημερήσια προβολή</string>
     <string name="weekly_view">Εβδομαδιαία προβολή</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Χωρίς επερχόμενες εκδηλώσεις.</string>
     <string name="go_to_today">Μετάβαση στο σήμερα</string>
     <string name="go_to_date">Μετάβαση σε ημερ/νία</string>
-    <string name="widget_monthly">Μηνιαίο ημερολόγιο</string>
-    <string name="widget_list">Λίστα εκδηλώσεων ημερολογίου</string>
-    <string name="widget_todays_date">Σημερινό ημερολόγιο</string>
     <string name="event">Εκδηλώσεις</string>
     <string name="edit_event">Επεξεργασία εκδηλώσεων</string>
     <string name="new_event">Νέα εκδήλωση</string>
@@ -175,7 +171,6 @@
     <string name="default_reminder_1">Προεπιλογή υπενθύμισης 1</string>
     <string name="default_reminder_2">Προεπιλογή υπενθύμισης 2</string>
     <string name="default_reminder_3">Προεπιλογή υπενθύμισης 3</string>
-    <string name="view_to_open_from_widget">Προβολή για άνοιγμα από το widget της λίστας συμβάντων</string>
     <string name="last_view">Τελευταία προβολή</string>
     <string name="new_events">Νέα γεγονότα</string>
     <string name="default_start_time">Προεπιλεγμένη ώρα έναρξης</string>

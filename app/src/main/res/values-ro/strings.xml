@@ -9,9 +9,6 @@
     <string name="simple_event_list">Listă de evenimente simple</string>
     <string name="go_to_today">Treci la ziua de azi</string>
     <string name="go_to_date">Treci la o dată</string>
-    <string name="widget_monthly">Calendar lunar</string>
-    <string name="widget_list">Calendar listă evenimente</string>
-    <string name="widget_todays_date">Calendar data de azi</string>
     <string name="event">Eveniment</string>
     <string name="edit_event">Modifică evenimentul</string>
     <string name="new_event">Eveniment nou</string>
@@ -166,7 +163,6 @@
     <string name="default_reminder_1">Reamintire implicită 1</string>
     <string name="default_reminder_2">Reamintire implicită 2</string>
     <string name="default_reminder_3">Reamintire implicită 3</string>
-    <string name="view_to_open_from_widget">Vizualizare de deschis din widget-ul lista de evenimente</string>
     <string name="last_view">Ultima vizualizare</string>
     <string name="new_events">Evenimente noi</string>
     <string name="default_start_time">Ora de pornire implicită</string>
@@ -243,7 +239,6 @@
     <string name="faq_6_title">Cum pot modifica sau șterge un tip de eveniment existent?</string>
     <string name="faq_6_text">Poți face ambele lucruri în setările aplicației - Gestionează tipurile de evenimente. Trebuie doar să apeși pe cel dorit pentru a schimba eticheta și culoarea sau selectează-l prin apăsare lungă și folosește coșul de gunoi din meniul de sus pentru a-l șterge.</string>
     <string name="export_past_entries">Exportă și intrările trecute</string>
-    <string name="app_launcher_name">Calendar</string>
     <string name="no_upcoming_events">Niciun eveniment următor.</string>
     <string name="everything_filtered_out">Ai eliminat prin filtrare toate tipurile de evenimente</string>
     <string name="event_color">Culoare eveniment</string>
@@ -257,7 +252,6 @@
     <string name="accessibility_next_day">Mergi la ziua următoare</string>
     <string name="default_calendar_color">Culoare calendar implicit</string>
     <string name="task_color">Culoare sarcină</string>
-    <string name="show_widget_header">Afișează antetul</string>
     <string name="access_level_public">Public</string>
     <string name="access_level_private">Privat</string>
     <string name="access_level_confidential">Confidențial</string>

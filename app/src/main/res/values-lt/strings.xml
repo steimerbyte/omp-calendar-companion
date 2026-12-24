@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Kalendorius</string>
     <string name="change_view">Keisti rodinį</string>
     <string name="daily_view">Dienos rodinys</string>
     <string name="weekly_view">Savaitės rodinys</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Nėra artėjančių įvykių.</string>
     <string name="go_to_today">Pereiti į šiandieną</string>
     <string name="go_to_date">Pereiti į datą</string>
-    <string name="widget_monthly">Mėnesio kalendorius</string>
-    <string name="widget_list">Kalendoriaus įvykių sąrašas</string>
-    <string name="widget_todays_date">Kalendoriaus šiandienos data</string>
     <string name="event">Įvykis</string>
     <string name="edit_event">Taisyti įvykį</string>
     <string name="new_event">Naujas įvykis</string>
@@ -171,7 +167,6 @@
     <string name="default_reminder_1">Numatytasis priminimas 1</string>
     <string name="default_reminder_2">Numatytasis priminimas 2</string>
     <string name="default_reminder_3">Numatytasis priminimas 3</string>
-    <string name="view_to_open_from_widget">Kokį rodinį naudoti, kai atveriama iš įvykių sąrašo valdiklio</string>
     <string name="last_view">Paskutinį naudotą rodinį</string>
     <string name="new_events">Nauji įvykiai</string>
     <string name="default_start_time">Numatytasis pradžios laikas</string>

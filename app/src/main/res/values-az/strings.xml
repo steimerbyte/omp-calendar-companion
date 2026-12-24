@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Təqvim</string>
     <string name="change_view">Görünüşü dəyiş</string>
     <string name="daily_view">Günlük görünüş</string>
     <string name="weekly_view">Həftəlik görünüş</string>
@@ -9,8 +8,6 @@
     <string name="yearly_view">İllik görünüş</string>
     <string name="simple_event_list">Sadə hadisələr siyahısı</string>
     <string name="go_to_today">Bugünə get</string>
-    <string name="widget_monthly">Aylıq Təqvim</string>
-    <string name="widget_list">Təqvim hadisə siyahısı</string>
     <string name="event">Hadisə</string>
     <string name="edit_event">Hadisəni Dəyiş</string>
     <string name="new_event">Yeni Hadisə</string>

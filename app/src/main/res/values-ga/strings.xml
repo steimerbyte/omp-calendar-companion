@@ -3,7 +3,6 @@
     <string name="monthly_daily_view">Amharc míosúil agus laethúil</string>
     <string name="yearly_view">Amharc bliantúil</string>
     <string name="simple_event_list">Liosta imeachtaí simplí</string>
-    <string name="app_launcher_name">Féilire</string>
     <string name="change_view">Athraigh an t- amharc</string>
     <string name="daily_view">Amharc laethúil</string>
     <string name="weekly_view">Amharc seachtainiúil</string>
@@ -32,7 +31,6 @@
     <string name="default_reminder_1">Meabhrúchán réamhshocraithe 1</string>
     <string name="default_reminder_2">Meabhrúchán réamhshocraithe 2</string>
     <string name="default_reminder_3">Meabhrúchán réamhshocraithe 3</string>
-    <string name="view_to_open_from_widget">Amharc le hoscailt ón ngiuirléid liosta imeachtaí</string>
     <string name="last_view">Amharc deireanach</string>
     <string name="new_events">Imeachtaí nua</string>
     <string name="default_start_time">Am tosaithe réamhshocraithe</string>
@@ -67,15 +65,12 @@
     <string name="faq_3_text">Ní hamháin go dtaispeántar an meabhrúchán iarbhír, ach tá tionchar mór ag an gcóras ar imirt na fuaime freisin. Mura féidir leat fuaim ar bith a chloisteáil, déan iarracht dul i socruithe na haipe, an rogha \"Sruth fuaime a úsáideann meabhrúcháin\" a bhrú agus é a athrú go luach difriúil. Mura n-oibreoidh sé fós, seiceáil do shocruithe fuaime, mura bhfuil an sruth áirithe muted.</string>
     <string name="faq_4_title">An dtacaíonn an aip le hamchriosanna?</string>
     <string name="faq_5_text">Cuirtear laethanta saoire a cruthaíodh ar an mbealach sin isteach i gcineál nósanna imeachta ar a dtugtar \"Laethanta Saoire\". Is féidir leat dul i Socruithe -&gt; Bainistigh Cineálacha Imeachtaí, brúigh fada ar an gcineál nósanna imeachta a thugtar agus scrios é tríd an mbruscar a roghnú.</string>
-    <string name="widget_list">Liosta na n-imeachtaí féilire</string>
-    <string name="widget_todays_date">Féilire dáta an lae inniu</string>
     <string name="event">Imeacht</string>
     <string name="no_upcoming_events">Níl aon imeachtaí le teacht.</string>
     <string name="edit_event">Cuir Imeacht in Eagar</string>
     <string name="go_to_today">Téigh go dtí an lá atá inniu ann</string>
     <string name="new_event">Imeacht Nua</string>
     <string name="go_to_date">Téigh go dtí seo</string>
-    <string name="widget_monthly">Féilire míosúil</string>
     <string name="create_new_event">Cruthaigh imeacht nua</string>
     <string name="duplicate_event">Teagmhas dúblach</string>
     <string name="title_empty">Ní féidir an teideal a fholmhú</string>
@@ -269,7 +264,6 @@
     <string name="public_holidays">Laethanta saoire poiblí</string>
     <string name="regional_holidays">Laethanta saoire réigiúnacha</string>
     <string name="other_holidays">Laethanta saoire agus deasghnátha eile</string>
-    <string name="show_widget_header">Taispeáin ceanntásc</string>
     <string name="access_level_public">Poiblí</string>
     <string name="access_level_private">Príobháideach</string>
     <string name="access_level_confidential">Rúnda</string>

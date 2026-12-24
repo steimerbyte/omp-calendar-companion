@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Kalender</string>
     <string name="change_view">Skift visning</string>
     <string name="daily_view">Daglig</string>
     <string name="weekly_view">Ugentlig</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Ingen kommende begivenheder.</string>
     <string name="go_to_today">Gå til i dag</string>
     <string name="go_to_date">Gå til dato</string>
-    <string name="widget_monthly">Månedlig kalender</string>
-    <string name="widget_list">Begivenhedsliste</string>
-    <string name="widget_todays_date">Dags dato-kalender</string>
     <string name="event">Begivenhed</string>
     <string name="edit_event">Rediger begivenhed</string>
     <string name="new_event">Ny begivenhed</string>
@@ -175,7 +171,6 @@
     <string name="default_reminder_1">Standardpåmindelse 1</string>
     <string name="default_reminder_2">Standardpåmindelse 2</string>
     <string name="default_reminder_3">Standardpåmindelse 3</string>
-    <string name="view_to_open_from_widget">Visning til brug i widgetten</string>
     <string name="last_view">Seneste visning</string>
     <string name="new_events">Nye begivenheder</string>
     <string name="default_start_time">Standardstarttidspunkt</string>
@@ -254,7 +249,6 @@
     <string name="faq_5_text">Tjek batteriet på din enhed og indstillingerne for meddelelser, om der er noget, der blokerer påmindelserne, eller om appen er slået fra i baggrunden. Du kan også tage et kig på &lt;a href=https://dontkillmyapp.com&gt;https://dontkillmyapp.com&lt;/a&gt;, den har nogle gode tips.</string>
     <string name="faq_6_title">Hvordan kan jeg ændre eller slette en eksisterende kalender?</string>
     <string name="faq_6_text">Du kan gøre begge dele i Indstillinger - Administrér kalendere. Du skal blot klikke på den ønskede begivenhed for at ændre etiketten og farven, eller du kan vælge den ønskede begivenhed ved at trykke længe på den og bruge papirkurven i topmenuen til at slette den.</string>
-    <string name="show_widget_header">Vis header</string>
     <string name="public_holidays">Helligdage</string>
     <string name="regional_holidays">Regionale helligdage</string>
     <string name="other_holidays">Andre helligdage og højtider</string>

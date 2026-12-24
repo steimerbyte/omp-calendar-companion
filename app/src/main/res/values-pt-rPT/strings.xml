@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Calendário</string>
     <string name="no_upcoming_events">Não existem eventos próximos.</string>
     <string name="simple_event_list">Lista de eventos</string>
     <plurals name="within_the_next_weeks">
@@ -150,7 +149,6 @@
     <string name="default_reminder_2">Lembrete 2</string>
     <string name="delete_all_events_and_tasks">Apagar todos os eventos e tarefas</string>
     <string name="default_reminder_3">Lembrete 3</string>
-    <string name="view_to_open_from_widget">Vista a abrir no widget</string>
     <string name="last_view">Última vista utilizada</string>
     <string name="new_events">Novo evento</string>
     <string name="default_start_time">Hora inicial padrão</string>
@@ -229,7 +227,6 @@
     <string name="status_busy">Ocupado</string>
     <string name="fetching_event_failed">Falha ao obter o evento %s</string>
     <string name="faq_2_text">Sim, basta ativar \"Sincronização CalDAV \" nas definições da aplicação e selecionar os calendários que quer sincronizar. No entanto, será necessária outra aplicação para sincronizar o dispositivo com os servidores. Para sincronizar um calendário Google, pode usar a sua aplicação oficial. Para outros calendários, precisará de um adaptador de sincronização de terceiros como, por exemplo, DAVx5.</string>
-    <string name="widget_list">Lista de eventos</string>
     <string name="change_view">Mudar vista</string>
     <string name="daily_view">Vista diária</string>
     <string name="weekly_view">Vista semanal</string>
@@ -238,8 +235,6 @@
     <string name="yearly_view">Vista anual</string>
     <string name="go_to_today">Ir para hoje</string>
     <string name="go_to_date">Ir para data</string>
-    <string name="widget_monthly">Calendário mensal</string>
-    <string name="widget_todays_date">Dia atual</string>
     <string name="event">Evento</string>
     <string name="edit_event">Editar evento</string>
     <string name="new_event">Novo evento</string>
@@ -266,7 +261,6 @@
     <string name="public_holidays">Feriados</string>
     <string name="regional_holidays">Feriados Religiosos</string>
     <string name="other_holidays">Outros Feriados e datas relevantes</string>
-    <string name="show_widget_header">Mostrar cabeçalho</string>
     <string name="allow_alarms_reminders">Deve permitir que a aplicação agende alarmes para que os lembretes funcionem corretamente.</string>
     <string name="offline_never_synced">Offline (nunca sincronizado)</string>
     <string name="manage_holidays">Gerir feriados</string>

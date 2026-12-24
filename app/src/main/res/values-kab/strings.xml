@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Awitay</string>
     <string name="months_raw">n wayyuren</string>
     <string name="years_raw">n iseggasen</string>
     <string name="forever">I lebda</string>
@@ -33,8 +32,6 @@
     <string name="yearly_view">Timeẓri n useggas</string>
     <string name="no_upcoming_events">Ulac tidyanin i d-iteddun.</string>
     <string name="go_to_date">Ddu ɣer uzemz</string>
-    <string name="widget_monthly">Awitay n wayyur</string>
-    <string name="widget_list">Umuɣ n tedyanin n uwitay</string>
     <string name="event">Tadyant</string>
     <string name="edit_event">Ẓreg tadyant</string>
     <string name="create_new_event">Snulfu-d tadyant tamaynut</string>
@@ -64,7 +61,6 @@
     <string name="weekly_view">Taskant n umalas</string>
     <string name="monthly_view">Taskant n waggur</string>
     <string name="simple_event_list">Tabdart n tedyanin tiḥerfiyin</string>
-    <string name="widget_todays_date">Awitay n uzemz n wass-a</string>
     <string name="new_event">Tadyant tamaynut</string>
     <string name="title_empty">Azwel ur yezmir ara ad yili d ilem</string>
     <string name="end_before_start">Tadyant ur tezmir ad tekfu uqbel ad tebdu</string>
@@ -128,7 +124,6 @@
     <string name="default_reminder_1">Asmekti amezwer 1</string>
     <string name="default_reminder_2">Asmekti amezwer 2</string>
     <string name="default_reminder_3">Asmekti amezwer 3</string>
-    <string name="view_to_open_from_widget">Sken-d i wakken ad teldiḍ seg uwiǧit n wumuɣ n tedyant</string>
     <string name="last_view">Taskant taneggarut</string>
     <string name="new_events">Tidyanin timaynutin</string>
     <string name="default_start_time">Akud amezwer n tnekra</string>
@@ -165,7 +160,6 @@
         <item quantity="one">Deg %d waggur i d-iteddun</item>
         <item quantity="other">Deg %d wagguren i d-iteddun</item>
     </plurals>
-    <string name="show_widget_header">Sken inixef</string>
     <string name="accessibility_previous_month">Ddu ɣer waggur yezrin</string>
     <string name="accessibility_next_month">Ddu ɣer waggur ay d-yetteddun</string>
     <string name="accessibility_previous_day">Ddu ɣer wass yezrin</string>

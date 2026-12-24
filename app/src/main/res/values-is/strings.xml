@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Dagatal</string>
     <string name="change_view">Breyta birtingu</string>
     <string name="daily_view">Daglegt yfirlit</string>
     <string name="weekly_view">Vikulegt yfirlit</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Engir viðburðir á döfini.</string>
     <string name="go_to_today">Fara á daginn í dag</string>
     <string name="go_to_date">Fara á dagsetningu</string>
-    <string name="widget_monthly">Mánaðardagatal</string>
-    <string name="widget_list">Dagatal viðburðalisti</string>
-    <string name="widget_todays_date">Dagatal dagsetning í dag</string>
     <string name="event">Viðburður</string>
     <string name="edit_event">Breyta Viðburð</string>
     <string name="new_event">Nýr Viðburður</string>

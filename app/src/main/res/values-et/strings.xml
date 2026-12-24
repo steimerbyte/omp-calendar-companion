@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Kalender</string>
     <string name="change_view">Muuda vaadet</string>
     <string name="daily_view">Päevavaade</string>
     <string name="weekly_view">Nädalavaade</string>
@@ -11,9 +10,6 @@
     <string name="no_upcoming_events">Tulevasi sündmusi pole.</string>
     <string name="go_to_today">Vaata tänast päeva</string>
     <string name="go_to_date">Vaata kuupäeva</string>
-    <string name="widget_monthly">Kalender kuude kaupa</string>
-    <string name="widget_list">Kalendri sündmuste nimekiri</string>
-    <string name="widget_todays_date">Tänane kuupäev kalendris</string>
     <string name="event">Sündmus</string>
     <string name="edit_event">Muuda sündmust</string>
     <string name="new_event">Uus sündmus</string>
@@ -173,7 +169,6 @@
     <string name="default_reminder_1">Vaikimisi meeldetuletus 1</string>
     <string name="default_reminder_2">Vaikimisi meeldetuletus 2</string>
     <string name="default_reminder_3">Vaikimisi meeldetuletus 3</string>
-    <string name="view_to_open_from_widget">Sündmuste loendi vidinast avatav vaade</string>
     <string name="last_view">Viimane vaade</string>
     <string name="new_events">Uued sündmused</string>
     <string name="default_start_time">Vaikimisi algusaeg</string>
@@ -260,7 +255,6 @@
     <string name="public_holidays">Riigipühad</string>
     <string name="regional_holidays">Piirkondlikud pühad</string>
     <string name="other_holidays">Muud pühad ja mälestuspäevad</string>
-    <string name="show_widget_header">Näita päist</string>
     <string name="access_level_private">Isiklik</string>
     <string name="access_level_confidential">Salajane</string>
     <string name="access_level_public">Avalik</string>

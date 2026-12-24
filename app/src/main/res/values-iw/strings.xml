@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">יומן</string>
     <string name="change_view">שינוי תצוגה</string>
     <string name="daily_view">תצוגה יומית</string>
     <string name="weekly_view">תצוגה שבועית</string>
@@ -10,9 +9,6 @@
     <string name="simple_event_list">רשימת אירועים פשוטה</string>
     <string name="go_to_today">עבור להיום</string>
     <string name="go_to_date">עבור לתאריך</string>
-    <string name="widget_monthly">יומן חודשי</string>
-    <string name="widget_list">רשימת אירועי יומן</string>
-    <string name="widget_todays_date">לוח שנה התאריך של היום</string>
     <string name="event">אירוע</string>
     <string name="edit_event">ערוך אירוע</string>
     <string name="new_event">אירוע חדש</string>
@@ -164,7 +160,6 @@
     <string name="default_reminder_1">תזכורת ברירת מחדל 1</string>
     <string name="default_reminder_2">תזכורת ברירת מחדל 2</string>
     <string name="default_reminder_3">תזכורת ברירת מחדל 3</string>
-    <string name="view_to_open_from_widget">הצג לפתיחה מהווידג\'ט של רשימת האירועים</string>
     <string name="last_view">תצוגה אחרונה</string>
     <string name="new_events">אירועים חדשים</string>
     <string name="default_start_time">ברירת מחדל של זמן התחלה</string>
@@ -263,7 +258,6 @@
         <item quantity="two">בתוך %d הימים הבאים</item>
         <item quantity="other">בתוך %d הימים הבאים</item>
     </plurals>
-    <string name="show_widget_header">הצג כותרת</string>
     <string name="access_level_private">פרטי</string>
     <string name="access_level_confidential">חסוי</string>
     <string name="access_level_public">ציבורי</string>
