@@ -322,11 +322,6 @@
     <string name="event_color_warning">Warning</string>
     <string name="event_color_danger">Danger</string>
     <string name="event_color_violet">Violet</string>
-    <string name="event_color_custom">Custom</string>
-    <string name="event_color_hex_title">Custom color</string>
-    <string name="current_color">Current color</string>
-    <string name="color_hex_hint">#RRGGBB</string>
-    <string name="color_hex_invalid">Invalid hex color (e.g. #1A73E8)</string>
     <string name="delete_event">Delete event</string>
     <string name="delete_event_confirmation">Really delete \"%1$s\"?</string>
     <string name="delete_event_confirm">Delete event</string>

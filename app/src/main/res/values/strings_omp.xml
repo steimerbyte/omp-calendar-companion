@@ -25,4 +25,22 @@
     <string name="omp_validation_invalid_end">The end is invalid.</string>
     <string name="omp_validation_end_before_start">The end cannot be before the start.</string>
     <string name="omp_validation_end_not_after_start">The end must be after the start.</string>
+    <string name="omp_color_picker_title">Choose color</string>
+    <string name="omp_color_preview_text">Event</string>
+    <string name="omp_color_hex_hint">#RRGGBB</string>
+    <string name="omp_color_hex_invalid">Invalid hex color (e.g. #1A73E8)</string>
+    <string name="omp_color_hex_input_description">Hex color value</string>
+    <string name="omp_color_red">R</string>
+    <string name="omp_color_green">G</string>
+    <string name="omp_color_blue">B</string>
+    <string name="omp_color_red_description">Red channel</string>
+    <string name="omp_color_green_description">Green channel</string>
+    <string name="omp_color_blue_description">Blue channel</string>
+    <string name="omp_color_quick_colors">Quick colors</string>
+    <string name="omp_color_random">Random color</string>
+    <string name="omp_color_apply">Apply</string>
+    <string name="omp_color_picker_sv_description">Color area: saturation left to right, brightness bottom to top</string>
+    <string name="omp_color_picker_hue_description">Hue</string>
+    <string name="omp_color_row_format">%1$s · %2$s</string>
+    <string name="omp_color_dot_description">Event color: %1$s</string>
 </resources>

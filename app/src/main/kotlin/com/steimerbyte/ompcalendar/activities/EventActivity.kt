@@ -11,9 +11,7 @@ import com.google.android.material.timepicker.MaterialTimePicker.INPUT_MODE_CLOC
 import com.google.android.material.timepicker.TimeFormat
 import com.steimerbyte.ompcalendar.R
 import com.steimerbyte.ompcalendar.databinding.ActivityEventBinding
-import com.steimerbyte.ompcalendar.databinding.DialogEventColorBinding
-import com.steimerbyte.ompcalendar.databinding.DialogEventColorHexBinding
-import com.steimerbyte.ompcalendar.databinding.ItemColorChoiceBinding
+import com.steimerbyte.ompcalendar.dialogs.HexColorPickerDialog
 import com.steimerbyte.ompcalendar.extensions.config
 import com.steimerbyte.ompcalendar.extensions.eventsDB
 import com.steimerbyte.ompcalendar.extensions.eventsHelper
@@ -41,16 +39,13 @@ import com.steimerbyte.ompcalendar.ompweb.OmpColors
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.extensions.addBitIf
 import org.fossify.commons.extensions.beGoneIf
-import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.helpers.getJavaDayOfWeekFromISO
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.isDynamicTheme
-import org.fossify.commons.extensions.onTextChangeListener
 import org.fossify.commons.extensions.setFillWithStroke
-import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -59,6 +54,7 @@ import org.fossify.commons.helpers.SAVE_DISCARD_PROMPT_INTERVAL
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
+import java.util.Locale
 
 class EventActivity : SimpleActivity() {
     companion object {
@@ -379,108 +375,21 @@ class EventActivity : SimpleActivity() {
     }
 
     private fun showEventColorDialog() {
-        val dialogBinding = DialogEventColorBinding.inflate(layoutInflater)
-        val currentColor = normalizedColor(mEventColor)
-        val backgroundColor = getProperBackgroundColor()
-        dialogBinding.eventColorCurrent.setFillWithStroke(currentColor, backgroundColor)
-
-        var dialog: AlertDialog? = null
-        val labels = listOf(
-            R.string.event_color_accent,
-            R.string.event_color_success,
-            R.string.event_color_warning,
-            R.string.event_color_danger,
-            R.string.event_color_violet
-        )
-        val presets = OmpColors.PRESETS
-        labels.forEachIndexed { index, labelId ->
-            val color = presets.getOrNull(index) ?: return@forEachIndexed
-            val itemBinding = ItemColorChoiceBinding.inflate(
-                layoutInflater,
-                dialogBinding.eventColorChoices,
-                false
-            )
-            itemBinding.colorChoiceLabel.setText(labelId)
-            itemBinding.colorChoiceDot.setFillWithStroke(color, backgroundColor)
-            itemBinding.colorChoiceHolder.setOnClickListener {
-                mEventColor = color
-                updateEventColorCircle()
-                dialog?.dismiss()
-            }
-            dialogBinding.eventColorChoices.addView(itemBinding.root)
+        HexColorPickerDialog(this, normalizedColor(mEventColor)) { color ->
+            mEventColor = color
+            updateEventColorCircle()
         }
-
-        val customBinding = ItemColorChoiceBinding.inflate(
-            layoutInflater,
-            dialogBinding.eventColorChoices,
-            false
-        )
-        customBinding.colorChoiceLabel.setText(R.string.event_color_custom)
-        customBinding.colorChoiceDot.setFillWithStroke(currentColor, backgroundColor)
-        customBinding.colorChoiceHolder.setOnClickListener {
-            dialog?.dismiss()
-            showCustomEventColorDialog()
-        }
-        dialogBinding.eventColorChoices.addView(customBinding.root)
-
-        getAlertDialogBuilder()
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .apply {
-                setupDialogStuff(dialogBinding.root, this, R.string.event_color) { alertDialog ->
-                    dialog = alertDialog
-                }
-            }
-    }
-
-    private fun showCustomEventColorDialog() {
-        val hexBinding = DialogEventColorHexBinding.inflate(layoutInflater)
-        val currentColor = normalizedColor(mEventColor)
-        val backgroundColor = getProperBackgroundColor()
-        val textColor = getProperTextColor()
-        val initialHex = OmpColors.toHex(currentColor).lowercase()
-        hexBinding.eventColorHexInput.setText(initialHex)
-        hexBinding.eventColorHexInput.setSelection(initialHex.length)
-
-        getAlertDialogBuilder()
-            .setPositiveButton(org.fossify.commons.R.string.ok, null)
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .apply {
-                setupDialogStuff(hexBinding.root, this, R.string.event_color_hex_title) { alertDialog ->
-                    val okButton = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    fun validate() {
-                        val parsed = OmpColors.parseHex(hexBinding.eventColorHexInput.text.toString())
-                        val valid = parsed != null
-                        hexBinding.eventColorHexError.beVisibleIf(!valid)
-                        if (parsed != null) {
-                            hexBinding.eventColorHexPreview.setFillWithStroke(parsed, backgroundColor)
-                        } else {
-                            hexBinding.eventColorHexPreview.setFillWithStroke(backgroundColor, textColor)
-                        }
-                        okButton?.isEnabled = valid
-                    }
-
-                    hexBinding.eventColorHexInput.onTextChangeListener {
-                        validate()
-                    }
-                    validate()
-
-                    okButton?.setOnClickListener {
-                        val parsed = OmpColors.parseHex(
-                            hexBinding.eventColorHexInput.text.toString()
-                        ) ?: return@setOnClickListener
-                        mEventColor = parsed
-                        updateEventColorCircle()
-                        alertDialog.dismiss()
-                    }
-                }
-            }
     }
 
     private fun updateEventColorCircle() {
-        binding.eventColor.setFillWithStroke(
-            normalizedColor(mEventColor),
-            getProperBackgroundColor()
-        )
+        val color = normalizedColor(mEventColor)
+        val hex = OmpColors.toHex(color).uppercase(Locale.US)
+        binding.eventColor.setFillWithStroke(color, getProperBackgroundColor())
+        val rowText = getString(R.string.omp_color_row_format, getString(R.string.event_color), hex)
+        binding.eventColorText.text = rowText
+        binding.eventColorHolder.contentDescription = rowText
+        binding.eventColor.contentDescription =
+            getString(R.string.omp_color_dot_description, hex)
     }
 
     private fun resetTime() {

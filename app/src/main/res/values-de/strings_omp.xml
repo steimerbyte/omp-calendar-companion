@@ -25,4 +25,22 @@
     <string name="omp_validation_invalid_end">Das Ende ist ungültig.</string>
     <string name="omp_validation_end_before_start">Das Ende darf nicht vor dem Beginn liegen.</string>
     <string name="omp_validation_end_not_after_start">Das Ende muss nach dem Beginn liegen.</string>
+    <string name="omp_color_picker_title">Farbe wählen</string>
+    <string name="omp_color_preview_text">Termin</string>
+    <string name="omp_color_hex_hint">#RRGGBB</string>
+    <string name="omp_color_hex_invalid">Ungültiger Hex-Farbwert (z. B. #1A73E8)</string>
+    <string name="omp_color_hex_input_description">Hex-Farbwert</string>
+    <string name="omp_color_red">R</string>
+    <string name="omp_color_green">G</string>
+    <string name="omp_color_blue">B</string>
+    <string name="omp_color_red_description">Rotanteil</string>
+    <string name="omp_color_green_description">Grünanteil</string>
+    <string name="omp_color_blue_description">Blauanteil</string>
+    <string name="omp_color_quick_colors">Schnellfarben</string>
+    <string name="omp_color_random">Neue Zufallsfarbe</string>
+    <string name="omp_color_apply">Übernehmen</string>
+    <string name="omp_color_picker_sv_description">Farbfläche: Sättigung von links nach rechts, Helligkeit von unten nach oben</string>
+    <string name="omp_color_picker_hue_description">Farbton</string>
+    <string name="omp_color_row_format">%1$s · %2$s</string>
+    <string name="omp_color_dot_description">Terminfarbe: %1$s</string>
 </resources>

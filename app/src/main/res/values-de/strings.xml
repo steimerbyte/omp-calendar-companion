@@ -272,11 +272,6 @@
     <string name="event_color_warning">Warnung</string>
     <string name="event_color_danger">Gefahr</string>
     <string name="event_color_violet">Violett</string>
-    <string name="event_color_custom">Benutzerdefiniert</string>
-    <string name="event_color_hex_title">Benutzerdefinierte Farbe</string>
-    <string name="current_color">Aktuelle Farbe</string>
-    <string name="color_hex_hint">#RRGGBB</string>
-    <string name="color_hex_invalid">Ungültiger Hex-Farbwert (z. B. #1A73E8)</string>
     <string name="delete_event">Termin löschen</string>
     <string name="delete_event_confirmation">„%1$s“ wirklich löschen?</string>
     <string name="delete_event_confirm">Termin löschen</string>

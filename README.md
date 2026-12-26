@@ -46,7 +46,7 @@ flock -w 1800 /tmp/omp-global-build.lock -c \
 - `applicationId`: `com.steimerbyte.ompcalendar` (Debug-Suffix `.debug`)
 - `namespace`: `com.steimerbyte.ompcalendar`
 - Ziel-Build: `fossDebug`
-- Version: `1.13.0-omp.1`
+- Version: `1.14.0-omp.1`
 
 ## Einrichtung
 
